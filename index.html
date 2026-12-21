@@ -9,7 +9,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/font-faces.css">
   <link rel="stylesheet" href="styles.css">
-  <script src="config.js" defer></script>
+  <script>
+    // config.js changes whenever the workday tunnel address changes. A per-load
+    // query avoids GitHub Pages / browser caching the old tunnel URL.
+    document.write('<script src="config.js?ts=' + Date.now() + '"><\/script>');
+  </script>
   <script src="share-core.js" defer></script>
   <script src="app.js" defer></script>
 </head>

@@ -153,8 +153,9 @@ async function waitForPublicHealth(url, timeoutMs = 120000) {
 function writeConfig(url) {
   const configPath = path.join(ROOT, 'config.js');
   const before = fs.readFileSync(configPath, 'utf8');
-  if (!/apiBase:\s*"[^"]*"/.test(before)) throw new Error('config.js 里找不到 apiBase 字段');
-  const after = before.replace(/apiBase:\s*"[^"]*"/, `apiBase: "${url}"`);
+  if (!/^\s*apiBase:\s*"[^"]*"/m.test(before)) throw new Error('config.js 里找不到 apiBase 字段');
+  // Only replace the indented object property, never the example URL in the comment.
+  const after = before.replace(/^(\s*apiBase:\s*)"[^"]*"/m, `$1"${url}"`);
   if (after === before) log('config.js 已经指向当前隧道地址');
   else {
     fs.writeFileSync(configPath, after, 'utf8');
@@ -190,7 +191,8 @@ async function waitForPages(url, timeoutMs = 240000) {
         headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' }
       });
       const text = await response.text();
-      if (response.ok && text.includes(url)) return;
+      const match = text.match(/^\s*apiBase:\s*"([^"]*)"/m);
+      if (response.ok && match && match[1] === url) return;
       last = `HTTP ${response.status}（尚未发布新配置）`;
     } catch (error) { last = error.message; }
     await sleep(3000);
