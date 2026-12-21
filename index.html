@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="星图：极简黑白工作进展看板。支持任务分组、可拖动节点、线性进度与卡片内直接编辑。">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>星图 · 工作进展看板</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/font-faces.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="share-core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-view="chart">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-star4" viewBox="0 0 24 24"><path d="M12 1.7 14.5 9.5 22.3 12 14.5 14.5 12 22.3 9.5 14.5 1.7 12 9.5 9.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4.1 4.1 0 0 0 5.8 0l2.7-2.7a4.1 4.1 0 0 0-5.8-5.8l-1.3 1.3M13.8 10.2a4.1 4.1 0 0 0-5.8 0l-2.7 2.7a4.1 4.1 0 0 0 5.8 5.8l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4L12 15.5 16.5 11M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5.2 9.1A7.6 7.6 0 1 1 4.7 14M5.2 9.1V4.5M5.2 9.1h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.7v5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m5.5 15.5 4.5-7 4 4.5 4.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="15.5" r="1.9" fill="currentColor"/><circle cx="10" cy="8.5" r="1.5" fill="currentColor"/><circle cx="14" cy="13" r="1.9" fill="currentColor"/><circle cx="18.5" cy="6.5" r="1.5" fill="currentColor"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.8" cy="6.5" r="1.2" fill="currentColor"/><circle cx="4.8" cy="12" r="1.2" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.3 4.3L18.8 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="任务分组与演示说明">
+      <div class="rail-head">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/><path d="M24 6.5 27.7 20.3 41.5 24 27.7 27.7 24 41.5 20.3 27.7 6.5 24 20.3 20.3Z" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">星图</span>
+            <span class="brand-sub">工作进展看板</span>
+          </span>
+        </div>
+        <button class="rail-close" id="railClose" type="button" aria-label="收起分组栏">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <nav class="rail-nav" aria-label="任务分组导航">
+        <div class="rail-actions">
+          <button class="rail-action rail-action-primary" id="newTaskBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建任务
+          </button>
+          <button class="rail-action rail-action-secondary" id="newGroupBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加分组
+          </button>
+        </div>
+        <div class="rail-section-head">
+          <h2>任务分组</h2>
+          <span id="groupTotal">3 组</span>
+        </div>
+        <div class="rail-groups">
+          <div class="group-list" id="groupList"></div>
+        </div>
+      </nav>
+
+      <div class="rail-demo">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <p><strong>静态演示</strong><span>演示数据 · 仅保存在当前浏览器</span></p>
+      </div>
+      <button class="rail-reset" id="resetDemo" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+        恢复演示数据
+      </button>
+    </aside>
+
+    <button class="rail-scrim" id="railScrim" type="button" tabindex="-1" aria-label="关闭分组栏"></button>
+    <nav class="nav-menu" id="navMenu" aria-label="任务与分组操作" hidden></nav>
+
+    <div class="shell">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开分组栏" aria-controls="rail" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="mobile-brand" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#i-star4"></use></svg>
+          <span>星图</span>
+        </div>
+        <div class="crumb">
+          <span>当前分组</span>
+          <strong id="crumbGroup">增长实验</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="export-btn" id="exportPdf" type="button" title="导出当前分组到 PDF（在打印窗口选择“另存为 PDF”）">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span>导出任务看板 PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <header class="page-head">
+          <div class="page-head-copy">
+            <div class="title-line">
+              <h1 id="groupTitle">增长实验</h1>
+              <span class="group-period" id="groupPeriod"></span>
+            </div>
+            <textarea class="group-summary-input" id="groupSummary" rows="1" maxlength="240" placeholder="写一句话说明这个分组…" aria-label="分组说明（可直接编辑）" spellcheck="false"></textarea>
+          </div>
+          <div class="page-actions">
+            <div class="view-switch" role="group" aria-label="切换视图">
+              <button type="button" class="view-btn" data-view="chart" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>星图
+              </button>
+              <button type="button" class="view-btn" data-view="list" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>清单
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section class="overview" id="overview" aria-label="分组进展概览"></section>
+
+        <div class="workspace-grid">
+          <section class="map-panel" id="mapPanel" aria-label="任务星图"></section>
+          <section class="linear-panel" id="linearPanel" aria-label="线性进度" hidden></section>
+          <section class="list-panel" id="listPanel" aria-label="节点清单" hidden></section>
+          <aside class="detail-panel" id="detailPanel" aria-label="节点详情（可直接编辑）" tabindex="-1"></aside>
+        </div>
+
+        <footer class="page-foot">
+          <span id="footNotice">静态概念演示 · 所有任务、人物与日期均为虚构</span>
+          <span id="localOnlyNotice">改动仅保存在当前浏览器，不会同步给持有链接的人</span>
+          <span class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden></span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="sheet-dialog" id="nodeDialog" aria-labelledby="nodeDialogTitle">
+    <form id="nodeForm" novalidate>
+      <header class="dialog-head">
+        <div>
+          <h2 id="nodeDialogTitle">新建节点</h2>
+          <p id="nodeDialogHint">把下一步拆成一个清楚的节点，并决定它接在谁后面；新节点默认从待开始起步。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭新建节点窗口">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <div class="form-field form-field-wide">
+          <label for="nodeTitle">节点名称</label>
+          <input id="nodeTitle" name="nodeTitle" type="text" maxlength="28" autocomplete="off" placeholder="比如：法务条款确认">
+          <p class="field-error" id="nodeTitleError" hidden>请填写节点名称。</p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nodeTask">所属任务</label>
+            <select id="nodeTask" name="nodeTask"></select>
+          </div>
+          <div class="form-field">
+            <label for="nodeAfter">前置节点</label>
+            <select id="nodeAfter" name="nodeAfter"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nodeOwner">负责人</label>
+            <input id="nodeOwner" name="nodeOwner" type="text" maxlength="24" autocomplete="off" placeholder="周宁">
+          </div>
+          <div class="form-field">
+            <label for="nodeDue">计划日期</label>
+            <input id="nodeDue" name="nodeDue" type="date">
+          </div>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="nodeDesc">备注 <span>选填</span></label>
+          <textarea id="nodeDesc" name="nodeDesc" rows="3" maxlength="220" placeholder="写下这个节点的备注…"></textarea>
+        </div>
+        <p class="form-error" id="nodeFormError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-ghost" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary" id="nodeSubmitBtn">创建节点</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet-dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" novalidate>
+      <header class="dialog-head">
+        <div>
+          <h2 id="taskDialogTitle">新建任务</h2>
+          <p>一项任务会成为一组星群，之后可以在里面继续添加和调整节点。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭新建任务窗口">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <div class="form-field form-field-wide">
+          <label for="taskName">任务名称</label>
+          <input id="taskName" name="taskName" type="text" maxlength="28" autocomplete="off" placeholder="比如：新用户召回实验">
+          <p class="field-error" id="taskNameError" hidden>请填写任务名称。</p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="taskGroup">所属分组</label>
+            <select id="taskGroup" name="taskGroup"></select>
+          </div>
+          <div class="form-field">
+            <label for="taskDue">目标日期</label>
+            <input id="taskDue" name="taskDue" type="date">
+          </div>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="taskGoal">一句话目标 <span>选填</span></label>
+          <textarea id="taskGoal" name="taskGoal" rows="2" maxlength="120" placeholder="这项任务要达成什么结果？"></textarea>
+        </div>
+        <fieldset class="template-set">
+          <legend>初始节点</legend>
+          <label class="template-option">
+            <input type="radio" name="taskTemplate" value="four" checked>
+            <span class="template-card">
+              <span class="template-title">四步模板</span>
+              <span class="template-desc">需求确认 → 方案设计 → 执行推进 → 验收复盘</span>
+            </span>
+          </label>
+          <label class="template-option">
+            <input type="radio" name="taskTemplate" value="single">
+            <span class="template-card">
+              <span class="template-title">只建起点</span>
+              <span class="template-desc">先放入一个“明确下一步”节点，之后再逐步拆解</span>
+            </span>
+          </label>
+        </fieldset>
+        <p class="form-error" id="taskFormError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-ghost" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary" id="taskSubmitBtn">创建任务</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet-dialog" id="groupDialog" aria-labelledby="groupDialogTitle">
+    <form id="groupForm" novalidate>
+      <header class="dialog-head">
+        <div>
+          <h2 id="groupDialogTitle">添加分组</h2>
+          <p>分组用来收纳同一类任务；创建后可以在左侧导航栏里新建任务或直接开始。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭添加分组窗口">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="dialog-body">
+        <div class="form-field form-field-wide">
+          <label for="groupName">分组名称</label>
+          <input id="groupName" name="groupName" type="text" maxlength="20" autocomplete="off" placeholder="比如：客户交付">
+          <p class="field-error" id="groupNameError" hidden>请填写分组名称。</p>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="groupDesc">一句话说明 <span>选填</span></label>
+          <textarea id="groupDesc" name="groupDesc" rows="3" maxlength="120" placeholder="这个分组主要推进什么？"></textarea>
+        </div>
+        <p class="form-error" id="groupFormError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-ghost" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary" id="groupSubmitBtn">创建分组</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="shared-gate" id="sharedGate" hidden>
+    <div class="shared-gate-card" role="alertdialog" aria-modal="true" aria-labelledby="sharedGateTitle" aria-describedby="sharedGateText" tabindex="-1">
+      <div class="shared-gate-brand">
+        <svg class="icon" aria-hidden="true"><use href="#i-star4"></use></svg>
+        <span>星图 · 工作进展看板</span>
+      </div>
+      <h1 id="sharedGateTitle">正在连接共享看板…</h1>
+      <p id="sharedGateText">正在从共享服务读取最新内容。</p>
+      <button class="export-btn shared-gate-retry" id="sharedRetryBtn" type="button" hidden>重新连接</button>
+      <p class="shared-gate-note" id="sharedGateNote">共享服务运行在一台工作电脑上；电脑关机或服务暂停时，页面会暂时无法读取。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="print-report" id="printReport" aria-label="导出的任务看板内容"></section>
+</body>
+</html>

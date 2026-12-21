@@ -1,0 +1,15 @@
+{
+  "name": "starmap-work-board",
+  "private": true,
+  "description": "星图 · 工作进展看板：静态前端 + 可选的本地共享后端",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "start:shared": "node server/server.mjs",
+    "test:server": "node --test server/tests/server.test.mjs",
+    "test:shared": "python tools/shared_smoke_test.py",
+    "test": "python tools/smoke_test.py"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Local design-review material (not part of the published static page)
+.impeccable/axe.min.js
+.impeccable/reference/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
+
+# Generated scratch input for the font subsetter
+tools/.font-characters.txt
+
+# Shared-board runtime data (SQLite database, access key, WAL files)
+server/data/
+
+# Python test caches and downloaded local tools
+__pycache__/
+*.pyc
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
