@@ -12,6 +12,7 @@
 - 仓库：`https://github.com/daiuuuuu/starmap-board`
 - 现在有两把访问密钥、两条链接：**可编辑链接**（查看 + 编辑）在 `server/data/edit-link.txt`，**只读查看链接**（只能看，所有编辑控件隐藏，服务端拒绝写入）在 `server/data/view-link.txt`；旧 `share-link.txt` 保留为可编辑链接。密钥文件 gitignored，不要写进 README/仓库。
 - 已通过真实 GitHub Pages + Cloudflare Quick Tunnel 验证：打开共享链接、编辑节点标题、服务器 revision 从 1 变 2、恢复原值并回到已同步（见 `docs/preview-live-share.png`）。
+- 只读查看链接也已通过公网验证：进入只读界面（字段只读、状态按钮禁用、新建/更多/删除隐藏），可实时看到可编辑链接的修改；对只读密钥直接发 PUT 返回 403 `read_only`（见 `docs/preview-live-readonly.png`）。
 - 这台电脑的 Startup 文件夹已创建 `星图共享看板.lnk`，登录 Windows 后会自动启动 `start-shared-workday.cmd`（最小化窗口，会换新隧道并自动推送 `config.js`）。关闭该窗口即下线；重新上班双击 `start-shared-workday.cmd` 即可。
 
 ## 直接打开
@@ -132,6 +133,7 @@ docs/
   preview-shared.png      共享模式连接成功后的桌面预览（页脚同步状态）
   preview-shared-offline.png  共享服务离线时的门
   preview-live-share.png  真实 GitHub Pages + 隧道联调后的页面
+  preview-live-readonly.png  只读查看链接在真实 Pages 上的界面
   task-board-export-sample.pdf   示例 PDF 导出（2 页，A4 横向，含四态与多行链接）
   shared-mode.md          共享版部署、HTTPS 隧道、密钥、备份与恢复说明
 tools/
