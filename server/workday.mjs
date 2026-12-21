@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+/* One-command workday launcher:
+ * local board server + no-account Cloudflare quick tunnel + auto-publish the
+ * HTTPS tunnel address into config.js, then wait for GitHub Pages to serve it.
+ * The tunnel URL is random each time cloudflared starts, so config.js is
+ * committed to the repository whenever it changes.
+ */
+import { spawn, execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(SERVER_DIR, '..');
+const DATA_DIR = path.resolve(process.env.STARMAP_DATA_DIR || path.join(SERVER_DIR, 'data'));
+const PORT = Number(process.env.STARMAP_PORT || 8787);
+const PAGES_URL = (process.env.STARMAP_PAGES_URL || 'https://daiuuuuu.github.io/starmap-board/').replace(/\/+$/, '/');
+const CLOUDFLARED = path.join(DATA_DIR, process.platform === 'win32' ? 'cloudflared.exe' : 'cloudflared');
+const CLOUDFLARED_DOWNLOAD = 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe';
+const log = (message) => console.log(`[星图共享] ${message}`);
+
+let serverProc = null;
+let tunnelProc = null;
+let tunnelUrl = null;
+let shuttingDown = false;
+let resolveTunnelUrl;
+const tunnelUrlPromise = new Promise((resolve) => { resolveTunnelUrl = resolve; });
+
+async function fetchWithTimeout(url, timeoutMs = 9000, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function git(args) {
+  return execFileSync('git', args, {
+    cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit']
+  }).trim();
+}
+
+async function ensureCloudflared() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (fs.existsSync(CLOUDFLARED)) return;
+  if (process.platform !== 'win32') throw new Error('自动下载（目前只支持 Windows x64）。请手动安装 cloudflared 到 server/data/cloudflared。');
+  log('第一次运行：正在下载 cloudflared（约 55 MB，仅保存到 server/data/，不会提交到仓库）…');
+  const response = await fetchWithTimeout(CLOUDFLARED_DOWNLOAD, 180000);
+  if (!response.ok) throw new Error(`cloudflared 下载失败：HTTP ${response.status}`);
+  const buffer = Buffer.from(await response.arrayBuffer());
+  const temporary = `${CLOUDFLARED}.download`;
+  fs.writeFileSync(temporary, buffer);
+  fs.renameSync(temporary, CLOUDFLARED);
+  log('cloudflared 下载完成。');
+}
+
+function startServer() {
+  serverProc = spawn(process.execPath, [path.join(SERVER_DIR, 'server.mjs')], {
+    cwd: ROOT, env: { ...process.env, STARMAP_PORT: String(PORT) },
+    stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true
+  });
+  serverProc.stderr.on('data', (chunk) => process.stderr.write(`[board] ${chunk}`));
+  serverProc.on('exit', (code) => {
+    if (!shuttingDown) {
+      log(`本机服务意外退出（${code}）。请确认端口 ${PORT} 没有被其他程序占用。`);
+      void shutdown(1);
+    }
+  });
+}
+
+async function waitLocalHealth() {
+  const deadline = Date.now() + 20000;
+  while (Date.now() < deadline) {
+    if (serverProc && serverProc.exitCode !== null) throw new Error('本机服务没有启动成功');
+    try {
+      const response = await fetchWithTimeout(`http://127.0.0.1:${PORT}/api/health`, 1500);
+      if (response.ok) return;
+    } catch (error) { /* keep waiting */ }
+    await sleep(400);
+  }
+  throw new Error('本机服务健康检查超时');
+}
+
+function cleanLine(line) {
+  return line.replace(/\x1b\[[0-9;]*m/g, '').replace(/\s+$/, '');
+}
+
+function startTunnel() {
+  const logPath = path.join(DATA_DIR, 'tunnel.log');
+  fs.appendFileSync(logPath, `\n--- ${new Date().toISOString()} ---\n`);
+  tunnelProc = spawn(CLOUDFLARED, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], {
+    cwd: ROOT, env: process.env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true
+  });
+  let firstUrlPrinted = false;
+  const consume = (chunk) => {
+    const line = cleanLine(chunk.toString('utf8'));
+    if (!line) return;
+    fs.appendFileSync(logPath, line + '\n');
+    if (!tunnelUrl) {
+      const match = line.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
+      if (match) {
+        tunnelUrl = match[0];
+        resolveTunnelUrl(tunnelUrl);
+      }
+    }
+    if (/trycloudflare\.com|Registered tunnel connection|\b(?:ERR|WRN)\b|failed|error/i.test(line) && !firstUrlPrinted) {
+      console.log(`[tunnel] ${line}`);
+      if (/trycloudflare\.com/.test(line)) firstUrlPrinted = true;
+    }
+  };
+  readline.createInterface({ input: tunnelProc.stdout }).on('line', consume);
+  readline.createInterface({ input: tunnelProc.stderr }).on('line', consume);
+  tunnelProc.on('exit', (code) => {
+    if (!shuttingDown) {
+      log(`隧道进程已退出（${code}）。页面会显示离线；重新运行本脚本即可。`);
+      void shutdown(1);
+    }
+  });
+}
+
+async function waitForTunnelUrl(timeoutMs = 70000) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('等待 cloudflared 分配 HTTPS 地址超时')), timeoutMs);
+  });
+  try { return await Promise.race([tunnelUrlPromise, timeout]); } finally { clearTimeout(timer); }
+}
+
+async function waitForPublicHealth(url, timeoutMs = 120000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = '还没有响应';
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    attempt += 1;
+    try {
+      const response = await fetchWithTimeout(`${url}/api/health`, 9000, { headers: { Accept: 'application/json' } });
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.ok && data.service === 'starmap-board') return;
+      }
+      last = `HTTP ${response.status}`;
+    } catch (error) { last = error.message; }
+    if (attempt === 1 || attempt % 5 === 0) log(`等待公网 DNS/隧道就绪…（${last}）`);
+    await sleep(2000);
+  }
+  throw new Error(`公网 HTTPS 健康检查没有通过（${last}）。这一般是网络阻止了 trycloudflare 或电脑防火墙。`);
+}
+
+function writeConfig(url) {
+  const configPath = path.join(ROOT, 'config.js');
+  const before = fs.readFileSync(configPath, 'utf8');
+  if (!/apiBase:\s*"[^"]*"/.test(before)) throw new Error('config.js 里找不到 apiBase 字段');
+  const after = before.replace(/apiBase:\s*"[^"]*"/, `apiBase: "${url}"`);
+  if (after === before) log('config.js 已经指向当前隧道地址');
+  else {
+    fs.writeFileSync(configPath, after, 'utf8');
+    log(`已写入 config.js 的 apiBase = ${url}`);
+  }
+  return after !== before;
+}
+
+function publishConfig() {
+  const status = git(['status', '--porcelain', '--', 'config.js']);
+  if (!status) {
+    log('config.js 没有变化，无需提交。');
+    return false;
+  }
+  git(['add', '--', 'config.js']);
+  git(['commit', '-m', 'Update shared tunnel URL', '--', 'config.js']);
+  log('已提交新的隧道地址，正在推送到 GitHub…');
+  try {
+    git(['push', 'origin', 'HEAD:main']);
+  } catch (error) {
+    log('git push 失败。页面暂时还不会更新。');
+    throw error;
+  }
+  return true;
+}
+
+async function waitForPages(url, timeoutMs = 240000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = '等待部署';
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetchWithTimeout(`${PAGES_URL}config.js?ts=${Date.now()}`, 10000, {
+        headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' }
+      });
+      const text = await response.text();
+      if (response.ok && text.includes(url)) return;
+      last = `HTTP ${response.status}（尚未发布新配置）`;
+    } catch (error) { last = error.message; }
+    await sleep(3000);
+  }
+  throw new Error(`GitHub Pages 还没显示新的隧道地址（${last}）。可在 GitHub 仓库的 Actions / Pages 页面查看部署状态。`);
+}
+
+async function shutdown(code = 0) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  log('正在停止本机服务和隧道…');
+  try { if (tunnelProc && tunnelProc.exitCode === null) tunnelProc.kill(); } catch (error) { /* ignore */ }
+  try { if (serverProc && serverProc.exitCode === null) serverProc.kill(); } catch (error) { /* ignore */ }
+  setTimeout(() => process.exit(code), 800).unref();
+  if (!serverProc && !tunnelProc) process.exitCode = code;
+}
+
+async function main() {
+  await ensureCloudflared();
+  log('启动本机共享看板服务…');
+  startServer();
+  await waitLocalHealth();
+  let accessKey = process.env.STARMAP_KEY || '';
+  if (!accessKey) {
+    const keyPath = path.join(DATA_DIR, 'access-key.txt');
+    if (fs.existsSync(keyPath)) accessKey = fs.readFileSync(keyPath, 'utf8').trim();
+  }
+  if (!accessKey) throw new Error('没有找到访问密钥 server/data/access-key.txt');
+
+  log('启动 Cloudflare 临时 HTTPS 隧道…');
+  startTunnel();
+  const url = await waitForTunnelUrl();
+  log(`公网后端地址：${url}`);
+  await waitForPublicHealth(url);
+  log('公网后端已经可达。');
+
+  const changed = writeConfig(url);
+  if (changed) {
+    publishConfig();
+    log('GitHub Pages 正在发布新隧道地址（一般需要几十秒到几分钟）…');
+    await waitForPages(url);
+    log('GitHub Pages 已显示新的后端地址。');
+  } else {
+    log('config.js 已指向当前隧道，无需推送。');
+  }
+  const shareLink = `${PAGES_URL}#key=${encodeURIComponent(accessKey)}`;
+  fs.writeFileSync(path.join(DATA_DIR, 'share-link.txt'), shareLink + '\n', 'utf8');
+  console.log('');
+  console.log('============================================================');
+  console.log('  星图共享看板已上线（仅在这台电脑开机且本窗口运行时有效）');
+  console.log('');
+  console.log('  把这个完整链接发给需要查看/编辑的人：');
+  console.log('');
+  console.log(`  ${shareLink}`);
+  console.log('');
+  console.log('  链接同时保存在 server/data/share-link.txt。');
+  console.log('  下班：直接关闭本窗口或关机；页面会显示“共享看板暂时离线”。');
+  console.log('  下次上班：双击 start-shared-workday.cmd，脚本会换新隧道并自动更新 Pages。');
+  console.log('============================================================');
+}
+
+process.on('SIGINT', () => { void shutdown(0); });
+process.on('SIGTERM', () => { void shutdown(0); });
+process.on('SIGHUP', () => { void shutdown(0); });
+
+main().catch((error) => {
+  log(`失败：${error && error.stack ? error.stack : error}`);
+  void shutdown(1);
+});

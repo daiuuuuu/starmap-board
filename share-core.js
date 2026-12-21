@@ -222,6 +222,10 @@
     if (!loc) return { enabled: false, ready: false, apiBase: '', key: '' };
     const hash = new URLSearchParams(String(loc.hash || '').replace(/^#/, ''));
     const key = String(hash.get('key') || cfg.key || '').trim();
+    // A double-clicked local demo must stay a local demo even after config.js
+    // has been filled with a tunnel URL for GitHub Pages. File URLs only enter
+    // shared mode when a key is explicitly present.
+    if (loc.protocol === 'file:' && !key) return { enabled: false, ready: false, apiBase: '', key: '' };
     let apiBase = String(hash.get('api') || cfg.apiBase || '').trim().replace(/\/+$/, '');
     if (!apiBase && key && /^https?:$/i.test(loc.protocol || '')) {
       const loopback = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(loc.hostname);

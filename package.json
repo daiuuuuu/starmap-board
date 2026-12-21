@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node server/server.mjs",
     "start:shared": "node server/server.mjs",
+    "start:workday": "node server/workday.mjs",
     "test:server": "node --test server/tests/server.test.mjs",
     "test:shared": "python tools/shared_smoke_test.py",
     "test": "python tools/smoke_test.py"

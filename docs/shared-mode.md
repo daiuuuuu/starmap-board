@@ -78,8 +78,33 @@ node server/server.mjs
 - 电脑休眠时服务也连不上。建议 Windows 电源设置里把“接通电源时，在此时间后使设备进入睡眠状态”设为“从不”，或者只在下班后手动关机。
 - 想让工作电脑登录 Windows 后自动启动服务：可以用任务计划程序建立“登录时”任务，程序 `node`，参数 `server\server.mjs`，起始于项目目录；更简单的是把 `server/start-board.cmd` 的快捷方式放进 `shell:startup`。
 
-## HTTPS 隧道（二选一）
+## 一键工作日脚本（已配置，最省事）
 
+在项目根目录双击 `start-shared-workday.cmd`，或在 PowerShell 运行：
+
+```powershell
+node server/workday.mjs
+```
+
+它会：
+
+1. 启动 `server/server.mjs`（默认 `127.0.0.1:8787`，数据在 `server/data/board.sqlite`）。
+2. 用 **Cloudflare Quick Tunnel** 打开一个 HTTPS 隧道（无需 Cloudflare 账号）。`server/workday.mjs` 会在第一次运行时把 `cloudflared.exe` 下载到 `server/data/`（不入 Git）。
+3. 等公网 `/api/health` 可达后，把本次随机得到的 `https://….trycloudflare.com` 写进 `config.js` 的 `apiBase`，用 `git` 提交并推送到 `origin/main`。
+4. 轮询 GitHub Pages，直到线上 `config.js` 已指向新地址，然后打印并保存当天的分享链接到 `server/data/share-link.txt`。
+
+注意：
+
+- Quick Tunnel 的地址**每次重启都可能变化**；这是不用注册账号的代价。脚本自动更新 `config.js` 并推送，但 GitHub Pages 部署需要几十秒到几分钟；之后等它打印“已上线”再发链接。浏览器如果刚打开过旧配置，刷新一次即可。
+- 自动推送依赖这台电脑上 `gh auth login` 的 Git 凭据（当前已登录 `daiuuuuu`）以及仓库 `origin` 的写权限。换电脑、把项目拷走后，需要先 `gh auth login` 或手动配置 Git 凭据。
+- Quick Tunnel 适合我们这种“上班时开着、下班关掉”的个人共享；如果某天 `trycloudflare.com` 网络不稳定，可升级为下面带账号的 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。
+- 这个脚本只负责“上班启动”。下班直接关窗口/关机。下一次上班再双击，它会用新地址重新部署并打印新链接（分享链接的 `#key=` 不变）。
+- 如需开机后自动启动，可把 `start-shared-workday.cmd` 的快捷方式放进 `shell:startup`（会弹出运行窗口，可最小化）。服务运行期间不要合盖休眠。
+
+## 手动 HTTPS 隧道（可选，二选一）
+
+> 上面的 Quick Tunnel 已经是自动方案。下面的两种更稳定，但需要账号/域名，一次性配置后地址固定：
+>
 > GitHub Pages 是 HTTPS 页面；浏览器会拦截它去请求 `http://` 地址。因此必须有 **HTTPS 的隧道地址**，不能直接把 `http://192.168.x.x:8787` 填进 `config.js`。隧道是从电脑主动连出去的，无需公网 IP，也无需开放路由器端口。
 
 ### 方案 A：Tailscale Funnel（不用买域名）

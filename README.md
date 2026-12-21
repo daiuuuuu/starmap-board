@@ -10,7 +10,7 @@
 
 - 双击 <code>index.html</code>：字体与样式已内嵌，不联网、不构建也能看。
 - 或在本目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
-- **共享版**：运行 `node server/server.mjs` 启动本机后端；按 [docs/shared-mode.md](docs/shared-mode.md) 配置 HTTPS 隧道与 `config.js`；使用带 `#key=…` 的完整链接打开。没有配置后端时，页面仍是原来的本地演示模式。
+- **共享版（一键工作日脚本）**：双击 `start-shared-workday.cmd`（或 `npm run start:workday`）。脚本会启动本机后端、打开 Cloudflare 临时 HTTPS 隧道、把新地址写进 `config.js` 并推送到 GitHub Pages，最后打印当天的完整共享链接。已部署页面：`https://daiuuuuu.github.io/starmap-board/`。没有运行脚本时，双击 `index.html` 仍是原来的本地演示模式。
 
 窄屏与手机布局已适配；页面主要组件（侧栏、右侧卡片、标题、星图高度、线性列宽）会随窗口大小流式缩放。小于等于 1160px 时改为单列（星图 → 线性进度 → 卡片），980px 以下导航收进抽屉。
 
@@ -58,10 +58,11 @@
 ```
 
 - **启动**：`node server/server.mjs`（或 `server/start-board.cmd`）。Node 22.13+（本机用 Node 24），无需安装依赖；首次启动会在 `server/data/` 生成 SQLite 数据库和随机访问密钥。
+- **一键上线**：`start-shared-workday.cmd` 会启动后端 + `cloudflared` 临时隧道，用当前登录的 GitHub 凭据推送 `config.js` 的新 `apiBase`，等 GitHub Pages 生效后打印共享链接（同时保存到 `server/data/share-link.txt`）。Cloudflare 临时隧道每次启动地址会变，所以每天/每次重启要跑这个脚本；它只接受本机请求，不需要 Cloudflare 账号，也不开路由器端口。首次运行会把 `cloudflared.exe` 下载到 gitignored 的 `server/data/`。
 - **访问控制**：密钥只放在分享链接的 `#key=…` 里，前端通过 `X-Board-Key` 请求头发给本机后端；`config.js` 只填 HTTPS 隧道的 `apiBase`。拿到完整链接、且电脑在线的人都能看和改。
 - **日常**：上班保持电脑唤醒、服务和隧道在线；下班直接关机。晚上/周末或服务停掉时，页面显示“共享看板暂时离线”，不读取旧数据，也不能编辑。不做只读快照。
 - **数据**：看板内容、拖动位置、归档、历史版本都在 `server/data/board.sqlite`。每次保存生成一个新版本（保留最近 2000 个），可用 `node server/restore.mjs --list` / `--to <版本号>` 恢复。`server/data/` 已在 `.gitignore`，**不要提交**。
-- **详细准备步骤**（GitHub Pages、Tailscale Funnel / Cloudflare Tunnel、开机自启、备份、换密钥）见 [docs/shared-mode.md](docs/shared-mode.md)。
+- **详细准备步骤**（GitHub Pages、Cloudflare Quick Tunnel 自动方案、可选的 Tailscale Funnel / 命名隧道、开机自启、备份、换密钥）见 [docs/shared-mode.md](docs/shared-mode.md)。
 
 ### 共享同步的行为约定
 
@@ -129,6 +130,7 @@ tools/
   shared_smoke_test.py     18 项双浏览器共享端到端测试（跨域前端 + 本机后端）
 server/
   server.mjs               本机服务入口：Node HTTP + SQLite，默认 127.0.0.1:8787
+  workday.mjs              一键工作日：后端 + Quick Tunnel + 自动更新并推送 config.js
   app.mjs                  /api/board、/api/health、CORS、静态白名单
   store.mjs                SQLite 持久化、版本历史、三路合并
   validate.mjs             看板字段/长度/状态的严格校验
@@ -137,6 +139,7 @@ server/
   tests/server.test.mjs    9 项 Node 服务/API/合并/校验/历史测试
   start-board.cmd          双击启动本机服务
   start-tailscale-funnel.cmd  用 Tailscale Funnel 暴露 8787（可选）
+start-shared-workday.cmd   双击启动共享看板（本机 + 隧道 + 自动发布 Pages）
 package.json               仅脚本与 Node 版本要求，无第三方依赖
 PRODUCT.md                 十轮确认事实与待定产品决策
 DESIGN.md                  从这一版实现提取的四态配色设计系统
@@ -190,4 +193,5 @@ node --test server/tests/server.test.mjs
 1. **准备隧道账号/地址**（一次性）：没有域名就选 Tailscale Funnel；有 Cloudflare 域名可走 Cloudflare Tunnel。把 HTTPS 地址填入 `config.js` 并提交。
 2. **把代码推到 GitHub 并开启 Pages**：本项目目前仍只是本地目录，不是 Git 仓库；需要由你决定仓库/账号后上传。访问密钥不要提交。
 3. **备份习惯**：定期复制 `server/data/`；可用 `node server/restore.mjs --list/--to` 回滚最近 2000 个版本。
-4. **后续可以再加**：个人账号/成员权限、只读链接、在线用户、云端备份。这些不在当前约定范围内。
+4. **稳定性升级（可选）**：当前一键脚本用的是无需账号的 Cloudflare Quick Tunnel，隧道地址每次启动都可能变化，脚本会自动提交到 `config.js` 并等待 Pages 部署；如要永久固定地址，可后续配 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。GitHub 凭据目前来自这台电脑已登录的 `gh`；不要在未登录的电脑上双击脚本后期待自动推送。
+5. **后续可以再加**：个人账号/成员权限、只读链接、在线用户、云端备份。这些不在当前约定范围内。
