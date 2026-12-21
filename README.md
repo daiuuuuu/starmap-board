@@ -6,6 +6,14 @@
 
 ![星图工作看板桌面预览（极简黑白）](docs/preview-desktop.png)
 
+## 已上线
+
+- GitHub Pages：`https://daiuuuuu.github.io/starmap-board/`
+- 仓库：`https://github.com/daiuuuuu/starmap-board`
+- 实际可编辑的分享链接带访问密钥，见这台电脑上的 `server/data/share-link.txt`（gitignored；不要把密钥写进 README/仓库）。
+- 已通过真实 GitHub Pages + Cloudflare Quick Tunnel 验证：打开共享链接、编辑节点标题、服务器 revision 从 1 变 2、恢复原值并回到已同步（见 `docs/preview-live-share.png`）。
+- 这台电脑的 Startup 文件夹已创建 `星图共享看板.lnk`，登录 Windows 后会自动启动 `start-shared-workday.cmd`（最小化窗口，会换新隧道并自动推送 `config.js`）。关闭该窗口即下线；重新上班双击 `start-shared-workday.cmd` 即可。
+
 ## 直接打开
 
 - 双击 <code>index.html</code>：字体与样式已内嵌，不联网、不构建也能看。
@@ -122,6 +130,7 @@ docs/
   preview-mobile.png
   preview-shared.png      共享模式连接成功后的桌面预览（页脚同步状态）
   preview-shared-offline.png  共享服务离线时的门
+  preview-live-share.png  真实 GitHub Pages + 隧道联调后的页面
   task-board-export-sample.pdf   示例 PDF 导出（2 页，A4 横向，含四态与多行链接）
   shared-mode.md          共享版部署、HTTPS 隧道、密钥、备份与恢复说明
 tools/
