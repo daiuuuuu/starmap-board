@@ -949,6 +949,25 @@ body[data-view="list"] .workspace-grid {
   .shared-gate h1 { font-size: 28px; }
 }
 
+/* ---------- Read-only shared link ---------- */
+html.is-readonly .rail-actions,
+html.is-readonly .new-node-btn,
+html.is-readonly .nav-more-btn,
+html.is-readonly .archive-action,
+html.is-readonly .detail-footer-actions { display: none !important; }
+html.is-readonly .group-summary-input { cursor: default; }
+html.is-readonly .group-summary-input:hover { border-color: transparent; background: transparent; }
+html.is-readonly [data-node-field] { cursor: default; }
+html.is-readonly .detail-title-input:hover,
+html.is-readonly .detail-desc-input:hover,
+html.is-readonly .detail-link-input:hover,
+html.is-readonly .meta-input:hover { border-color: transparent; background: transparent; }
+html.is-readonly .meta-date::-webkit-calendar-picker-indicator { display: none; }
+html.is-readonly .status-option:disabled { opacity: 1; cursor: default; }
+html.is-readonly .status-option:disabled:hover { border-color: var(--state-border, #c5c5bf); background: var(--state-soft, var(--paper-raised)); }
+html.is-readonly .status-option[aria-pressed="true"]:disabled:hover { background: var(--state-ink, var(--ink)); border-color: var(--state-ink, var(--ink)); }
+html.is-readonly .map-node { cursor: default; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

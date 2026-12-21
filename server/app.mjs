@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { BoardStore, BoardTooLargeError, loadOrCreateAccessKey } from './store.mjs';
+import { BoardStore, BoardTooLargeError, loadOrCreateAccessKey, loadOrCreateViewKey } from './store.mjs';
 import { ValidationError, validateBoard, validateRev } from './validate.mjs';
 
 const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -82,11 +82,14 @@ export function createBoardApp(options = {}) {
   const keepHistory = options.keepHistory || 2000;
   const store = new BoardStore({ dataDir, seedPath, keepHistory });
   const accessKey = String(options.key || loadOrCreateAccessKey(dataDir, process.env.STARMAP_KEY)).trim();
+  const viewKey = String(options.viewKey || process.env.STARMAP_VIEW_KEY || loadOrCreateViewKey(dataDir)).trim();
+  if (viewKey === accessKey) throw new Error('viewKey must be different from the edit key');
   const allowedOrigins = options.allowedOrigins
     ?? (process.env.STARMAP_ALLOWED_ORIGINS || '*').split(',').map((item) => item.trim()).filter(Boolean);
   const allowAllOrigins = allowedOrigins === '*' || (Array.isArray(allowedOrigins) && allowedOrigins.includes('*'));
   const allowedList = Array.isArray(allowedOrigins) ? allowedOrigins : [];
   const keyBuffer = Buffer.from(accessKey, 'utf8');
+  const viewKeyBuffer = Buffer.from(viewKey, 'utf8');
   const log = options.log || (() => {});
 
   function originAllowed(origin) {
@@ -106,9 +109,11 @@ export function createBoardApp(options = {}) {
     return headers;
   }
 
-  function authorized(req) {
+  function keyRole(req) {
     const supplied = Buffer.from(String(req.headers['x-board-key'] || ''), 'utf8');
-    return supplied.length === keyBuffer.length && crypto.timingSafeEqual(supplied, keyBuffer);
+    if (supplied.length === keyBuffer.length && crypto.timingSafeEqual(supplied, keyBuffer)) return 'edit';
+    if (supplied.length === viewKeyBuffer.length && crypto.timingSafeEqual(supplied, viewKeyBuffer)) return 'view';
+    return null;
   }
 
   function handleApi(req, res, pathname, base) {
@@ -128,14 +133,16 @@ export function createBoardApp(options = {}) {
       }, base);
     }
     if (!pathname.startsWith('/api/')) return false;
-    if (!authorized(req)) return json(res, 401, { error: 'unauthorized' }, base);
+    const role = keyRole(req);
+    if (!role) return json(res, 401, { error: 'unauthorized' }, base);
 
     if (pathname === '/api/board') {
       if (req.method === 'GET') {
         const current = store.getCurrent();
-        return json(res, 200, { ...current, serverTime: new Date().toISOString() }, base);
+        return json(res, 200, { ...current, role, serverTime: new Date().toISOString() }, base);
       }
       if (req.method === 'PUT') {
+        if (role !== 'edit') return json(res, 403, { error: 'read_only' }, base);
         return readJson(req).then((body) => {
           if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'invalid request');
           if (Object.keys(body).some((key) => !['baseRevision', 'board'].includes(key))) throw new HttpError(400, 'unknown request field');
@@ -156,6 +163,7 @@ export function createBoardApp(options = {}) {
       return json(res, 405, { error: 'method_not_allowed' }, base);
     }
     if (pathname === '/api/revisions' && req.method === 'GET') {
+      if (role !== 'edit') return json(res, 403, { error: 'read_only' }, base);
       return json(res, 200, { revisions: store.listRevisions(50) }, base);
     }
     return json(res, 404, { error: 'not_found' }, base);
@@ -227,7 +235,7 @@ export function createBoardApp(options = {}) {
     store.close();
   }
 
-  return { server, store, accessKey, dataDir, close };
+  return { server, store, accessKey, viewKey, dataDir, close };
 }
 
 export function startBoardServer(options = {}) {
@@ -243,7 +251,8 @@ export function startBoardServer(options = {}) {
         ...app,
         host, port: address.port,
         url: publicOrigin.replace(/\/+$/, ''),
-        localUrl: `http://127.0.0.1:${address.port}/#key=${encodeURIComponent(app.accessKey)}`
+        localUrl: `http://127.0.0.1:${address.port}/#key=${encodeURIComponent(app.accessKey)}`,
+        localViewUrl: `http://127.0.0.1:${address.port}/#key=${encodeURIComponent(app.viewKey)}`
       });
     });
   });

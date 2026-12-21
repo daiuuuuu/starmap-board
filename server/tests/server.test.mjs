@@ -33,8 +33,8 @@ async function readBoard(app) {
   return response.json();
 }
 
-async function save(app, baseRevision, board) {
-  const response = await boardRequest(app, { method: 'PUT', body: JSON.stringify({ baseRevision, board }) });
+async function save(app, baseRevision, board, key = KEY) {
+  const response = await boardRequest(app, { method: 'PUT', headers: { 'X-Board-Key': key }, body: JSON.stringify({ baseRevision, board }) });
   return { status: response.status, data: await response.json() };
 }
 
@@ -44,6 +44,7 @@ test('shared server: auth, health, and a private static allowlist', async () => 
     assert.equal((await fetch(`${app.url}/api/board`)).status, 401);
     assert.equal((await fetch(`${app.url}/api/board`, { headers: { 'X-Board-Key': 'wrong' } })).status, 401);
     const first = await readBoard(app);
+    assert.equal(first.role, 'edit');
     assert.equal(first.revision, 1);
     assert.equal(first.board.groups.length, 3);
     assert.equal(first.board.archivedGroups.length, 0);
@@ -57,6 +58,20 @@ test('shared server: auth, health, and a private static allowlist', async () => 
     const script = await fetch(`${app.url}/share-core.js`);
     assert.equal(script.status, 200);
     assert.match(script.headers.get('content-type') || '', /javascript/);
+
+    // The view link can read the same board (role=view) but can never write.
+    const viewResponse = await fetch(`${app.url}/api/board`, { headers: { 'X-Board-Key': app.viewKey } });
+    assert.equal(viewResponse.status, 200);
+    const viewBoard = await viewResponse.json();
+    assert.equal(viewBoard.role, 'view');
+    assert.deepEqual(viewBoard.board, first.board);
+    const viewWrite = await save(app, first.revision, first.board, app.viewKey);
+    assert.equal(viewWrite.status, 403);
+    assert.equal(viewWrite.data.error, 'read_only');
+    const viewRevisions = await fetch(`${app.url}/api/revisions`, { headers: { 'X-Board-Key': app.viewKey } });
+    assert.equal(viewRevisions.status, 403);
+    assert.equal((await readBoard(app)).revision, 1);
+    assert.notEqual(app.viewKey, app.accessKey);
   });
 });
 

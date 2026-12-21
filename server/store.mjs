@@ -185,11 +185,11 @@ export class BoardStore {
   }
 }
 
-export function loadOrCreateAccessKey(dataDir, explicitKey) {
+function loadOrCreateKeyFile(dataDir, filename, explicitKey) {
   const dir = path.resolve(dataDir);
   fs.mkdirSync(dir, { recursive: true });
   if (explicitKey && String(explicitKey).trim()) return String(explicitKey).trim();
-  const keyPath = path.join(dir, 'access-key.txt');
+  const keyPath = path.join(dir, filename);
   if (fs.existsSync(keyPath)) {
     const stored = fs.readFileSync(keyPath, 'utf8').trim();
     if (stored) return stored;
@@ -197,4 +197,13 @@ export function loadOrCreateAccessKey(dataDir, explicitKey) {
   const key = crypto.randomBytes(28).toString('base64url');
   fs.writeFileSync(keyPath, key + '\n', { encoding: 'utf8', mode: 0o600 });
   return key;
+}
+
+/** The edit key keeps the original access-key.txt name for the first shared link. */
+export function loadOrCreateAccessKey(dataDir, explicitKey) {
+  return loadOrCreateKeyFile(dataDir, 'access-key.txt', explicitKey);
+}
+
+export function loadOrCreateViewKey(dataDir, explicitKey) {
+  return loadOrCreateKeyFile(dataDir, 'view-key.txt', explicitKey);
 }

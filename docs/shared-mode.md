@@ -1,6 +1,6 @@
 # 共享看板：GitHub Pages 前端 + 本机后端
 
-这套模式让**任何人从外网打开 GitHub Pages 链接就能查看并编辑同一块看板**，但数据不放在云端数据库：所有读写都经过 HTTPS 隧道，存进这台电脑上的 SQLite。
+这套模式让**拿到链接的人从外网打开 GitHub Pages 就能查看同一块看板**，数据不放在云端数据库：所有读写都经过 HTTPS 隧道，存进这台电脑上的 SQLite。链接分两种：**可编辑链接**（查看 + 编辑）和**只读查看链接**（只能查看）。
 
 上班时电脑开机并运行服务即可使用；下班关闭电脑后，页面会显示“共享看板暂时离线”，不显示旧数据，也不能编辑。这是约定好的行为，不做下班后的只读快照。
 
@@ -8,7 +8,7 @@
 
 ```text
 任何地方的浏览器
-  │ https://<你的 GitHub Pages 地址>/#key=<访问密钥>
+  │ https://<你的 GitHub Pages 地址>/#key=<可编辑或只读密钥>
   ▼
 GitHub Pages：index.html / styles.css / app.js / share-core.js / config.js / assets
   │ HTTPS 请求（X-Board-Key 请求头，CORS 到 GitHub Pages 来源）
@@ -19,7 +19,7 @@ Cloudflare Tunnel 或 Tailscale Funnel（固定 HTTPS 地址）
 你这台电脑：Node.js 服务（默认 127.0.0.1:8787）+ server/data/board.sqlite
 ```
 
-- 前端从 `config.js` 读取公用的 `apiBase`；**访问密钥只放在分享链接的 `#key=…` 后面**，不会经过 GitHub Pages 的服务器。
+- 前端从 `config.js` 读取公用的 `apiBase`；**访问密钥只放在分享链接的 `#key=…` 后面**，不会经过 GitHub Pages 的服务器。密钥对应的角色由后端判定：编辑密钥可 GET/PUT，只读密钥只可 GET，PUT 与历史接口返回 403 `read_only`。
 - 没有访问密钥或密钥错误时，页面只显示对应的提示，不下载看板数据。
 - 服务端是单进程 Node 22.13+（内置 `node:sqlite` 无需实验开关），不需要安装 npm 依赖。
 - 每个浏览器只记住自己看到哪个分组/任务/视图（`localStorage` 的 `starmap-ui-v6`），看板内容以本机数据库为准。
@@ -35,7 +35,8 @@ Cloudflare Tunnel 或 Tailscale Funnel（固定 HTTPS 地址）
    - `server/data/` 已在 `.gitignore` 里（数据库和访问密钥），**不要提交它**。
 3. **在电脑上启动服务**（见下一节）。第一次启动会生成：
    - `server/data/board.sqlite`：看板数据库，包含初始演示内容以及之后的所有保存版本；
-   - `server/data/access-key.txt`：本次共享的访问密钥。
+   - `server/data/access-key.txt`：**可编辑链接**的访问密钥；
+   - `server/data/view-key.txt`：**只读查看链接**的访问密钥（两把密钥自动生成且不同）。
 4. **配置 HTTPS 隧道**（Tailscale Funnel 或 Cloudflare Tunnel，二选一，见下文），拿到一个固定的 `https://…` 地址。
 5. **把地址填进 GitHub 仓库的 `config.js`**：
    ```js
@@ -68,7 +69,8 @@ node server/server.mjs
 |---|---|---|
 | `STARMAP_PORT` | `8787` | 本机服务端口；Tailscale/Cloudflare 的入口目标要一致 |
 | `STARMAP_DATA_DIR` | `server/data` | SQLite 和密钥文件所在目录；备份时复制这个目录 |
-| `STARMAP_KEY` | 自动生成到 `access-key.txt` | 显式指定访问密钥；不设置时用文件里的密钥 |
+| `STARMAP_KEY` | 自动生成到 `access-key.txt` | 显式指定可编辑链接的访问密钥；不设置时用文件里的密钥 |
+| `STARMAP_VIEW_KEY` | 自动生成到 `view-key.txt` | 显式指定只读查看链接的访问密钥；必须与编辑密钥不同 |
 | `STARMAP_ALLOWED_ORIGINS` | `*` | 允许的前端来源，多个用逗号分隔；建议上线后改成 `https://<账号>.github.io`（自定义域名也要加上） |
 
 ### 上班开机、下班关机的日常
@@ -91,7 +93,7 @@ node server/workday.mjs
 1. 启动 `server/server.mjs`（默认 `127.0.0.1:8787`，数据在 `server/data/board.sqlite`）。
 2. 用 **Cloudflare Quick Tunnel** 打开一个 HTTPS 隧道（无需 Cloudflare 账号）。`server/workday.mjs` 会在第一次运行时把 `cloudflared.exe` 下载到 `server/data/`（不入 Git）。
 3. 等公网 `/api/health` 可达后，把本次随机得到的 `https://….trycloudflare.com` 写进 `config.js` 的 `apiBase`，用 `git` 提交并推送到 `origin/main`。
-4. 轮询 GitHub Pages，直到线上 `config.js` 已指向新地址，然后打印并保存当天的分享链接到 `server/data/share-link.txt`。
+4. 轮询 GitHub Pages，直到线上 `config.js` 已指向新地址，然后打印并保存当天的两条链接：可编辑到 `server/data/edit-link.txt`、只读到 `server/data/view-link.txt`（旧 `share-link.txt` 保留为可编辑链接）。
 
 注意：
 
@@ -143,15 +145,19 @@ node server/workday.mjs
 
 ## 分享链接
 
-前端配好后，同事打开的完整链接是：
+前端配好后，有两条完整链接（同一块看板）：
 
 ```text
-https://<账号>.github.io/<仓库>/#key=<server/data/access-key.txt 里的密钥>
+可编辑：https://<账号>.github.io/<仓库>/#key=<server/data/access-key.txt / edit-link.txt 里的密钥>
+只读查看：https://<账号>.github.io/<仓库>/#key=<server/data/view-key.txt / view-link.txt 里的密钥>
 ```
 
-访问密钥只放在 `#` 后面的片段里，浏览器不会把它发给 GitHub Pages；页面脚本会用它作为 `X-Board-Key` 请求头发给本机后端。**任何同时拥有这个完整链接且电脑在线的人都能查看和编辑**，所以不要把它当只读链接发到公开群/公开网页。
+访问密钥只放在 `#` 后面的片段里，浏览器不会把它发给 GitHub Pages；页面脚本会用它作为 `X-Board-Key` 请求头发给本机后端。
 
-- 链接失效/要换密钥时：停止服务，删除 `server/data/access-key.txt`（或在启动前设置新的 `STARMAP_KEY`），重新启动，把新密钥放进分享链接。旧链接随即失效；数据不变。
+- **可编辑链接**：任何同时拥有它且电脑在线的人都能查看和编辑；它是完整权限，不要当成只读链接发到公开群/公开网页。
+- **只读查看链接**：打开后看到同一块看板并实时同步编辑链接的修改，但不能修改。界面会隐藏“新建任务 / 添加分组 / 新建节点”、任务和分组的“⋯”菜单、归档/恢复/永久删除、删除节点；标题、备注、工作链接、分组说明、负责人、计划日期变为只读，状态按钮禁用，节点不能拖动，页脚显示“只读查看 · 已同步 · 时:分”。即使绕过界面直接用只读密钥发 PUT 或读历史，服务端也会返回 403 `read_only`。只读页面仍可选择节点、切换任务/视图和导出 PDF。
+
+- 链接失效/要换密钥时：停止服务，删除 `server/data/view-key.txt` 可单独换只读链接；删除 `server/data/access-key.txt`（或在启动前设置新的 `STARMAP_KEY`）会换可编辑密钥；重新启动后把新密钥放进对应链接。旧链接随即失效；数据不变。若只还原可编辑密钥而不还原 `view-key.txt`，需要同步更新只读链接。
 - 不建议把密钥写进 `config.js` 或提交到仓库；链接里的 `#key=` 可以正常复制/粘贴。
 
 ## 数据、备份和恢复
@@ -165,15 +171,15 @@ https://<账号>.github.io/<仓库>/#key=<server/data/access-key.txt 里的密�
   ```
   `--to` 会把第 12 个版本的内容保存成一个新的最新版本（历史不会被删除），所有打开的页面下一次轮询会读到恢复后的内容。
 - 不要提交 `server/data/`。如果误删这个目录，下一次启动会用 `server/seed-board.json` 重新建一个只有初始演示数据的看板；密钥也会重新生成。
-- 已知边界：单机 SQLite，无账号体系；访问控制是“分享链接里的密钥”。所有访问者在电脑在线时都可以编辑；下线即不可读、不可改。没有下班快照，也没有云备份，电脑硬盘损坏只能靠你自己做的备份恢复。
+- 已知边界：单机 SQLite，无账号体系；访问控制是“链接里的密钥”，只有编辑/只读两级，不能逐人撤销或识别是谁编辑。可编辑链接的持有人都可以编辑，只读链接只可查看；下线即不可读、不可改。没有下班快照，也没有云备份，电脑硬盘损坏只能靠你自己做的备份恢复。
 - 保存大小：HTTP 请求体上限 2,000,000 字节；看板 JSON 序列化后上限 1,500,000 字节。超限时服务端返回 413 `board_too_large`，页面会显示“看板内容超过了大小上限”的专门提示，不会进入无限自动重试；点“重新连接”会放弃未保存的超大修改并载入服务器上的最新版本。
 
 ## 验证
 
 ```powershell
 node --test server/tests/server.test.mjs      # 9 项 API / 合并 / 校验 / 历史测试
-python tools\shared_smoke_test.py             # 18 项双浏览器共享端到端测试
+python tools\shared_smoke_test.py             # 20 项多浏览器共享端到端测试
 python tools\smoke_test.py                    # 149 项静态演示模式回归
 ```
 
-共享端到端测试会自动启动临时后端和两个浏览器上下文：验证外网形态的跨域连接、A 改 B 不用刷新即可见、新浏览器读取服务器持久化数据、正在输入时不被远端更新覆盖、同字段冲突提示、保存失败/服务停机时的离线锁与重试、自动重连、离线门会关闭节点/任务/分组三个原生弹窗、413 超大提示与手动重连恢复、错误密钥和缺失密钥提示。
+共享端到端测试会自动启动临时后端和多个浏览器上下文：验证外网形态的跨域连接、A 改 B 不用刷新即可见、新浏览器读取服务器持久化数据、正在输入时不被远端更新覆盖、同字段冲突提示、保存失败/服务停机时的离线锁与重试、自动重连、离线门会关闭节点/任务/分组三个原生弹窗、413 超大提示与手动重连恢复；只读查看链接的只读界面、实时看到可编辑链接的修改、用只读密钥 PUT 返回 403 `read_only`；以及错误密钥和缺失密钥提示。

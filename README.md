@@ -10,7 +10,7 @@
 
 - GitHub Pages：`https://daiuuuuu.github.io/starmap-board/`
 - 仓库：`https://github.com/daiuuuuu/starmap-board`
-- 实际可编辑的分享链接带访问密钥，见这台电脑上的 `server/data/share-link.txt`（gitignored；不要把密钥写进 README/仓库）。
+- 现在有两把访问密钥、两条链接：**可编辑链接**（查看 + 编辑）在 `server/data/edit-link.txt`，**只读查看链接**（只能看，所有编辑控件隐藏，服务端拒绝写入）在 `server/data/view-link.txt`；旧 `share-link.txt` 保留为可编辑链接。密钥文件 gitignored，不要写进 README/仓库。
 - 已通过真实 GitHub Pages + Cloudflare Quick Tunnel 验证：打开共享链接、编辑节点标题、服务器 revision 从 1 变 2、恢复原值并回到已同步（见 `docs/preview-live-share.png`）。
 - 这台电脑的 Startup 文件夹已创建 `星图共享看板.lnk`，登录 Windows 后会自动启动 `start-shared-workday.cmd`（最小化窗口，会换新隧道并自动推送 `config.js`）。关闭该窗口即下线；重新上班双击 `start-shared-workday.cmd` 即可。
 
@@ -31,6 +31,7 @@
 | 分组与分组下的全部任务 | 左侧竖向导航树；分组带展开箭头、任务缩进；当前分组浅灰、当前任务黑底白字 |
 | **分组说明可直接编辑** | 分组标题下方那句说明现在是长在页面里的文字输入框：点击即可改，失焦、按 Enter 或 Tab 自动保存，刷新保留；同时已删除原来的“本周重点”整行及数据 |
 | **可选共享看板** | 配置好后，打开 GitHub Pages 共享链接就是同一块在线看板：所有人可查看、可直接编辑；改动自动保存到本机 SQLite，并在其他浏览器里自动出现（约 1.5 秒内）。没有共享密钥或服务离线时页面只显示连接提示，不展示看板、不显示旧数据 |
+| **可编辑链接 / 只读查看链接** | 同一块看板有两种 `#key=` 链接。可编辑链接可查看并修改；只读查看链接进入只读模式：标题、备注、链接、负责人、日期、分组说明都只读，状态按钮禁用，新建任务/分组/节点、节点拖动、删除、归档/恢复与永久删除全部不出现，页脚显示“只读查看 · 已同步 · 时:分”。只读密钥在服务端 GET 可读、PUT/ revisions 一律 403 `read_only`，不只是界面遮挡；编辑链接的修改仍实时同步到只读页面 |
 | **同步状态与冲突提示** | 页脚显示“正在保存… / 已同步 · 时:分 / 共享服务离线”；他人更新时不覆盖正在输入的字段，并提示“正在输入的内容已保留”；同时改同一字段时最后保存者生效，并给双方提示；保存失败不报成功，服务恢复后自动重试未保存的修改 |
 | **导出任务看板 PDF** | 顶栏右侧现在是“导出任务看板 PDF”按钮（原“复制演示链接”和圆形头像已移除）。点击后在当前分组生成打印版看板并打开浏览器打印窗口，选择“另存为 PDF”即可；导出内容是**当前分组的概览 + 全部活动任务**（每个节点的状态、负责人、计划日期、创建/状态更改时间、备注、工作链接），按 A4 横向分页；已归档内容不导出 |
 | **新建任务、添加分组** | 左侧导航顶部两个全宽按钮（上下排列）；添加分组支持名称必填与一句话说明 |
@@ -65,9 +66,9 @@
         → 你这个项目里的 Node 服务（默认 127.0.0.1:8787）→ server/data/board.sqlite
 ```
 
-- **启动**：`node server/server.mjs`（或 `server/start-board.cmd`）。Node 22.13+（本机用 Node 24），无需安装依赖；首次启动会在 `server/data/` 生成 SQLite 数据库和随机访问密钥。
-- **一键上线**：`start-shared-workday.cmd` 会启动后端 + `cloudflared` 临时隧道，用当前登录的 GitHub 凭据推送 `config.js` 的新 `apiBase`，等 GitHub Pages 生效后打印共享链接（同时保存到 `server/data/share-link.txt`）。Cloudflare 临时隧道每次启动地址会变，所以每天/每次重启要跑这个脚本；它只接受本机请求，不需要 Cloudflare 账号，也不开路由器端口。首次运行会把 `cloudflared.exe` 下载到 gitignored 的 `server/data/`。
-- **访问控制**：密钥只放在分享链接的 `#key=…` 里，前端通过 `X-Board-Key` 请求头发给本机后端；`config.js` 只填 HTTPS 隧道的 `apiBase`。拿到完整链接、且电脑在线的人都能看和改。
+- **启动**：`node server/server.mjs`（或 `server/start-board.cmd`）。Node 22.13+（本机用 Node 24），无需安装依赖；首次启动会在 `server/data/` 生成 SQLite 数据库、可编辑密钥 `access-key.txt` 和只读密钥 `view-key.txt`。
+- **一键上线**：`start-shared-workday.cmd` 会启动后端 + `cloudflared` 临时隧道，用当前登录的 GitHub 凭据推送 `config.js` 的新 `apiBase`，等 GitHub Pages 生效后打印两条共享链接（并保存到 `server/data/edit-link.txt` / `view-link.txt`）。Cloudflare 临时隧道每次启动地址会变，所以每天/每次重启要跑这个脚本；它只接受本机请求，不需要 Cloudflare 账号，也不开路由器端口。首次运行会把 `cloudflared.exe` 下载到 gitignored 的 `server/data/`。
+- **访问控制**：密钥只放在分享链接的 `#key=…` 里，前端通过 `X-Board-Key` 请求头发给本机后端；`config.js` 只填 HTTPS 隧道的 `apiBase`。可编辑链接拿到即可看和改；只读链接只可看，服务端按角色（`role: "edit" | "view"`）拒绝用只读密钥写入（403 `read_only`）。两条链接都要求查看看板；这不是登录账号，只是链接级权限。
 - **日常**：上班保持电脑唤醒、服务和隧道在线；下班直接关机。晚上/周末或服务停掉时，页面显示“共享看板暂时离线”，不读取旧数据，也不能编辑。不做只读快照。
 - **数据**：看板内容、拖动位置、归档、历史版本都在 `server/data/board.sqlite`。每次保存生成一个新版本（保留最近 2000 个），可用 `node server/restore.mjs --list` / `--to <版本号>` 恢复。`server/data/` 已在 `.gitignore`，**不要提交**。
 - **详细准备步骤**（GitHub Pages、Cloudflare Quick Tunnel 自动方案、可选的 Tailscale Funnel / 命名隧道、开机自启、备份、换密钥）见 [docs/shared-mode.md](docs/shared-mode.md)。
@@ -81,7 +82,7 @@
 - 保存失败或服务断开：应用内容会被 `inert` 锁住并显示共享离线门；未保存的修改留在内存里，点“重新连接”或服务恢复后的自动重试会继续提交（不是丢弃后假装保存）。
 - “恢复演示数据”在共享版隐藏，所有破坏性操作仍先确认。原始 `tools/smoke_test.py` 的本地演示回归测试仍全部保留。
 
-本轮没有账号登录、只读链接、组织成员权限或云端备份；多人编辑安全边界是“知道完整共享链接的人”。如果需要个人账号/权限，可在后续阶段加。
+本轮没有个人账号登录、成员级权限或云端备份；权限粒度是两条随链接携带的密钥：可编辑链接、只读查看链接。知悉可编辑链接且电脑在线的人都可修改；如需“某个人的只读/编辑权限”或逐人撤销，需要后续账号体系。
 
 ## 十轮反馈对应关系
 
@@ -111,7 +112,7 @@
 - **本地演示模式**（默认双击打开、未配置 `apiBase`）：编辑、拖拽、状态更改、添加分组与新建任务、归档/恢复/删除都保存在当前浏览器的 `localStorage`（键名 `starmap-demo-v5`）；刷新还在，但不会同步给别人。这是无后端时的回退形态。
 - **共享模式**（配置了 HTTPS 隧道并带正确 `#key=` 打开）：数据只写进电脑上的 `server/data/board.sqlite`，通过本机 Node 服务和 HTTPS 隧道共享；电脑关机、服务停止或密钥不对时不能读取/编辑。不是云服务，没有离线查看或离线编辑。
 - 顶栏不再有“复制演示链接”；导出 PDF 使用浏览器自带的打印窗口（选择“另存为 PDF”），PDF 是当时当前分组活动任务的快照，不含已归档内容，也不会随此后修改自动更新。实际交付文件尺寸/分页取决于浏览器打印设置。
-- 共享版没有账号/成员级权限，访问控制是分享链接内的随机密钥（拿到完整链接且电脑在线的人都能编辑）；密钥轮换靠删除 `access-key.txt` 并重启。没有云端数据库、云端备份或自动 HTTPS 配置——隧道与 GitHub Pages 需要按文档一次性设置，备份由电脑主人负责。所有编辑者看到同一个视角，没有“老板视角/编辑视角”切换。
+- 共享版没有账号/成员级权限，访问控制是链接内的随机密钥：编辑链接可读写，只读查看链接只可读，服务端会拒绝只读密钥的写入与历史接口。轮换密钥需删除 `access-key.txt`（编辑）或 `view-key.txt`（只读）并重启；只删其中一把不影响另一把。没有云端数据库、云端备份或自动 HTTPS 配置——隧道与 GitHub Pages 按文档设置，备份由电脑主人负责。所有人看到同一个视角，只读是权限，不是另一套“老板视角”界面。
 - 演示内容全部为虚构；“周宁”“数据组”等名称不是真实人员或组织；所有初始创建时间/状态时间均为演示数据。
 
 ## 文件
@@ -136,7 +137,7 @@ docs/
 tools/
   build_fonts.py           按页面用字重建字体子集与 font-faces.css
   smoke_test.py            149 项浏览器冒烟测试（Playwright）
-  shared_smoke_test.py     18 项双浏览器共享端到端测试（跨域前端 + 本机后端）
+  shared_smoke_test.py     20 项双浏览器共享端到端测试（跨域前端 + 本机后端）
 server/
   server.mjs               本机服务入口：Node HTTP + SQLite，默认 127.0.0.1:8787
   workday.mjs              一键工作日：后端 + Quick Tunnel + 自动更新并推送 config.js
@@ -176,8 +177,8 @@ node --test server/tests/server.test.mjs
 三套测试都在无头 Chrome / Chromium 中实际驱动页面和服务：
 
 - `python tools/smoke_test.py` → **149 / 149**：本地演示模式完整回归，覆盖十轮全部界面、交互与可访问性。共享相关代码通过配置分支隔离，没有破坏本地演示。
-- `node --test server/tests/server.test.mjs` → **9 / 9**：共享服务鉴权、静态白名单（私钥/SQLite/服务端源码不被静态暴露）、保存与持久化、过期基线的三路合并、并发新增节点+状态修改、同字段冲突报告、归档/恢复作为同一集合合并（避免重复 ID）、非法数据拒绝、超大看板返回 413 `board_too_large`、CORS 限制、历史列表与恢复。
-- `python tools/shared_smoke_test.py` → **18 / 18**：临时复制静态前端到独立 HTTP 来源（模拟 GitHub Pages 跨域形态）并启动真实 Node 服务，再开两个浏览器上下文：A 改 B 不刷新即可见、新上下文读到服务器数据、正在输入的备注不被远端状态更新冲掉、同字段冲突双方提示、保存失败时的离线锁与待保存恢复、停服后的离线门与重启自动重连、离线门会关闭三个原生对话框、413 超大提示与手动重连恢复、错误密钥/缺失密钥提示；共享模式不写 `starmap-demo-v5`。
+- `node --test server/tests/server.test.mjs` → **9 / 9**：共享服务鉴权（编辑/只读两把密钥）、静态白名单（私钥/SQLite/服务端源码不被静态暴露）、保存与持久化、过期基线的三路合并、并发新增节点+状态修改、同字段冲突报告、归档/恢复作为同一集合合并（避免重复 ID）、非法数据拒绝、超大看板返回 413 `board_too_large`、CORS 限制、历史列表与恢复；只读密钥 PUT/历史列表均被拒绝。
+- `python tools/shared_smoke_test.py` → **20 / 20**：临时复制静态前端到独立 HTTP 来源（模拟 GitHub Pages 跨域形态）并启动真实 Node 服务，再开多个浏览器上下文：A 改 B 不刷新即可见、新上下文读到服务器数据、正在输入的备注不被远端状态更新冲掉、同字段冲突双方提示、保存失败时的离线锁与待保存恢复、停服后的离线门与重启自动重连、离线门会关闭三个原生对话框、413 超大提示与手动重连恢复、错误密钥/缺失密钥提示；只读查看链接进入只读模式（输入框只读、状态按钮禁用、新建/菜单/删除控件隐藏）、实时看到编辑链接的修改、其 PUT 返回 403 `read_only`；共享模式不写 `starmap-demo-v5`。
 
 机械检测没有发现阻断问题。提示级发现以 `DESIGN.md` 的 “Known ceilings in this build” 为准。
 
@@ -193,14 +194,13 @@ node --test server/tests/server.test.mjs
 2. 仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，Branch 选 `main` 与 `/ (root)`，保存。
 3. 打开 Pages 给出的地址，通常是 `https://<用户名>.github.io/<仓库名>/`。
 
-**要共享编辑**，再按 [docs/shared-mode.md](docs/shared-mode.md)：启动本机 `node server/server.mjs` → 配好 Tailscale Funnel（或 Cloudflare Tunnel）→ 把 HTTPS 地址填进 `config.js` 的 `apiBase` → 用 `https://<Pages 地址>/#key=<access-key>` 打开并发送给同事。`server/data/` 被 `.gitignore` 排除，不能提交；`.nojekyll` 让 Pages 直接发布静态文件。
+**共享版已上线**：`https://daiuuuuu.github.io/starmap-board/`。当前使用 Workday 脚本（本机 Node + Cloudflare Quick Tunnel + 自动更新 `config.js`），两条带 `#key=` 的链接见 `server/data/edit-link.txt`（可编辑）与 `view-link.txt`（只读查看）。`server/data/` 被 `.gitignore` 排除，不能提交；`.nojekyll` 让 Pages 直接发布静态文件。
 
 `.impeccable/` 中的评审素材与第三方参考图片被 `.gitignore` 排除，不会随页面发布；`.impeccable/surfaces/` 与 `.impeccable/design.json` 属于可提交的设计记录。
 
-## 下一步需要你完成 / 决定
+## 已完成与仍需注意
 
-1. **准备隧道账号/地址**（一次性）：没有域名就选 Tailscale Funnel；有 Cloudflare 域名可走 Cloudflare Tunnel。把 HTTPS 地址填入 `config.js` 并提交。
-2. **把代码推到 GitHub 并开启 Pages**：本项目目前仍只是本地目录，不是 Git 仓库；需要由你决定仓库/账号后上传。访问密钥不要提交。
-3. **备份习惯**：定期复制 `server/data/`；可用 `node server/restore.mjs --list/--to` 回滚最近 2000 个版本。
-4. **稳定性升级（可选）**：当前一键脚本用的是无需账号的 Cloudflare Quick Tunnel，隧道地址每次启动都可能变化，脚本会自动提交到 `config.js` 并等待 Pages 部署；如要永久固定地址，可后续配 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。GitHub 凭据目前来自这台电脑已登录的 `gh`；不要在未登录的电脑上双击脚本后期待自动推送。
-5. **后续可以再加**：个人账号/成员权限、只读链接、在线用户、云端备份。这些不在当前约定范围内。
+1. **已完成**：仓库已推送、Pages 已开启；登录后自启动快捷方式与桌面快捷方式已创建；`start-shared-workday.cmd` 自动换隧道并更新 Pages。
+2. **备份习惯**：定期复制 `server/data/`；可用 `node server/restore.mjs --list/--to` 回滚最近 2000 个版本。
+3. **稳定性升级（可选）**：当前一键脚本用的是无需账号的 Cloudflare Quick Tunnel，隧道地址每次启动都可能变化，脚本会自动提交到 `config.js` 并等待 Pages 部署；如要永久固定地址，可后续配 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。GitHub 凭据目前来自这台电脑已登录的 `gh`；不要在未登录的电脑上双击脚本后期待自动推送。
+4. **后续可以再加**：个人账号/成员级权限、在线用户、云端备份。这些不在当前约定范围内。

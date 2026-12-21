@@ -16,6 +16,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -105,12 +106,17 @@ class Stack:
     def link(self) -> str:
         return f"{self.page_url}#key={KEY}"
 
+    @property
+    def view_link(self) -> str:
+        return f"{self.page_url}#key={self.view_key}"
+
     def start_api(self) -> None:
         self.api = subprocess.Popen(
             ["node", "server/server.mjs"], cwd=ROOT, env=self.api_env,
             stdout=self.api_log, stderr=subprocess.STDOUT,
         )
         wait_health(self.api_port)
+        self.view_key = (self.api_dir / "view-key.txt").read_text(encoding="utf-8").strip()
 
     def stop_api(self) -> None:
         if self.api and self.api.poll() is None:
@@ -394,6 +400,76 @@ def main() -> int:
                 page_a.locator("#detailTitle").input_value() == pending_title
                 and "已同步" in page_a.locator("#syncStatus").inner_text(),
             )
+
+            # 5d. A view link renders the same board as read-only, keeps live
+            # updates, and its key cannot write even if someone bypasses the UI.
+            ctx_view, page_view = open_page(browser, stack.view_link, errors, "view")
+            wait_connected(page_view)
+            page_view.wait_for_timeout(350)
+            view_state = page_view.evaluate(
+                """() => ({
+                  sync: document.querySelector('#syncStatus').innerText,
+                  foot: document.querySelector('#footNotice').innerText,
+                  railTitle: document.querySelector('.rail-demo strong').innerText,
+                  railCopy: document.querySelector('.rail-demo span').innerText,
+                  readonlyClass: document.documentElement.classList.contains('is-readonly'),
+                  titleRO: document.querySelector('#detailTitle').readOnly,
+                  descRO: document.querySelector('#nodeDescInput').readOnly,
+                  linksRO: document.querySelector('#nodeLinkInput').readOnly,
+                  summaryRO: document.querySelector('#groupSummary').readOnly,
+                  statuses: document.querySelectorAll('.status-option').length,
+                  enabledStatuses: document.querySelectorAll('.status-option:not([disabled])').length,
+                  visibleMores: [...document.querySelectorAll('.nav-more-btn')].filter((el) => getComputedStyle(el).display !== 'none').length,
+                  visibleNewNodes: [...document.querySelectorAll('.new-node-btn')].filter((el) => getComputedStyle(el).display !== 'none').length,
+                  railActions: getComputedStyle(document.querySelector('.rail-actions')).display,
+                  deleteDisplay: getComputedStyle(document.querySelector('#deleteNodeBtn')).display
+                })"""
+            )
+            check(
+                "the view link opens read-only: fields readonly, status buttons disabled, create/more/delete controls hidden",
+                view_state["readonlyClass"] and "只读查看" in view_state["sync"] and view_state["foot"] == "共享看板 · 只读查看"
+                and view_state["railTitle"] == "只读查看" and view_state["railCopy"] == "编辑请使用可编辑链接"
+                and view_state["titleRO"] and view_state["descRO"] and view_state["linksRO"] and view_state["summaryRO"]
+                and view_state["statuses"] == 4 and view_state["enabledStatuses"] == 0
+                and view_state["visibleMores"] == 0 and view_state["visibleNewNodes"] == 0
+                and view_state["railActions"] == "none" and view_state["deleteDisplay"] == "none",
+                {k: v for k, v in view_state.items() if k in ("sync", "statuses", "enabledStatuses", "visibleMores", "visibleNewNodes")},
+            )
+            # The view key is a real read-only credential, not just a CSS trick.
+            current_before_view_put = api_request(stack.api_port)
+            view_put_request = urllib.request.Request(
+                f"http://127.0.0.1:{stack.api_port}/api/board",
+                data=json.dumps({"baseRevision": current_before_view_put["revision"], "board": current_before_view_put["board"]}).encode(),
+                headers={"X-Board-Key": stack.view_key, "Content-Type": "application/json"}, method="PUT",
+            )
+            try:
+                urllib.request.urlopen(view_put_request, timeout=3)
+                view_put_status, view_put_error = 200, ""
+            except urllib.error.HTTPError as error:
+                view_put_status, view_put_error = error.code, json.loads(error.read()).get("error", "")
+            # Now prove the view link still receives edits from the editable link.
+            page_a.locator(".map-node[data-node-id='n-align']").click()
+            page_a.wait_for_timeout(160)
+            old_view_title = page_view.locator("#detailTitle").input_value()
+            live_marker = "只读同步验证"
+            page_a.locator("#detailTitle").focus()
+            page_a.locator("#detailTitle").fill(live_marker)
+            page_a.locator("#detailTitle").press("Enter")
+            page_view.wait_for_function("(value) => document.querySelector('#detailTitle').value === value", arg=live_marker, timeout=6000)
+            page_a.locator("#detailTitle").focus()
+            page_a.locator("#detailTitle").fill(old_view_title)
+            page_a.locator("#detailTitle").press("Enter")
+            page_view.wait_for_function("(value) => document.querySelector('#detailTitle').value === value", arg=old_view_title, timeout=6000)
+            check(
+                "the view link receives live edits from the editable link, while its own PUT is rejected with 403 read_only",
+                view_put_status == 403 and view_put_error == "read_only"
+                and api_request(stack.api_port)["revision"] >= current_before_view_put["revision"] + 2
+                and "只读查看 · 已同步" in page_view.locator("#syncStatus").inner_text()
+                and page_view.locator("#detailTitle").input_value() == old_view_title,
+                (view_put_status, view_put_error, old_view_title),
+            )
+            page_view.screenshot(path=str(SHOTS / "shared-readonly.png"))
+            ctx_view.close()
 
             # 6. Bad links and missing keys are explained, without hitting the server for a board.
             ctx_bad, page_bad = open_page(browser, f"{stack.page_url}#key=wrong-key", errors, "bad-key")

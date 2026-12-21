@@ -12,7 +12,8 @@ try {
   });
   console.log('');
   console.log('星图共享看板 · 本机服务已启动');
-  console.log(`本机打开：${app.localUrl}`);
+  console.log(`本机可编辑打开：${app.localUrl}`);
+  console.log(`本机只读查看打开：${app.localViewUrl}`);
   console.log(`监听地址：${app.host}:${app.port}`);
   console.log(`数据文件：${path.join(app.dataDir, 'board.sqlite')}`);
   console.log('');

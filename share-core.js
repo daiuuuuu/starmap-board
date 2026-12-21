@@ -248,7 +248,8 @@
       try { data = await response.json(); } catch (error) { data = null; }
       if (!response.ok) {
         const error = new Error((data && data.error) || `HTTP ${response.status}`);
-        error.code = response.status === 401 || response.status === 403 ? 'unauthorized'
+        error.code = response.status === 403 && data && data.error === 'read_only' ? 'read_only'
+          : response.status === 401 || response.status === 403 ? 'unauthorized'
           : response.status === 409 ? 'stale' : response.status === 400 ? 'invalid'
             : response.status === 413 ? 'too_large' : 'server';
         error.status = response.status;

@@ -221,6 +221,12 @@ async function main() {
     if (fs.existsSync(keyPath)) accessKey = fs.readFileSync(keyPath, 'utf8').trim();
   }
   if (!accessKey) throw new Error('没有找到访问密钥 server/data/access-key.txt');
+  let viewKey = process.env.STARMAP_VIEW_KEY || '';
+  if (!viewKey) {
+    const viewKeyPath = path.join(DATA_DIR, 'view-key.txt');
+    if (fs.existsSync(viewKeyPath)) viewKey = fs.readFileSync(viewKeyPath, 'utf8').trim();
+  }
+  if (!viewKey) throw new Error('没有找到只读访问密钥 server/data/view-key.txt');
 
   log('启动 Cloudflare 临时 HTTPS 隧道…');
   startTunnel();
@@ -238,17 +244,25 @@ async function main() {
   } else {
     log('config.js 已指向当前隧道，无需推送。');
   }
-  const shareLink = `${PAGES_URL}#key=${encodeURIComponent(accessKey)}`;
-  fs.writeFileSync(path.join(DATA_DIR, 'share-link.txt'), shareLink + '\n', 'utf8');
+  const editLink = `${PAGES_URL}#key=${encodeURIComponent(accessKey)}`;
+  const viewLink = `${PAGES_URL}#key=${encodeURIComponent(viewKey)}`;
+  fs.writeFileSync(path.join(DATA_DIR, 'edit-link.txt'), editLink + '\n', 'utf8');
+  fs.writeFileSync(path.join(DATA_DIR, 'view-link.txt'), viewLink + '\n', 'utf8');
+  // Older docs pointed at share-link.txt; keep it as the edit link for compatibility.
+  fs.writeFileSync(path.join(DATA_DIR, 'share-link.txt'), editLink + '\n', 'utf8');
   console.log('');
   console.log('============================================================');
   console.log('  星图共享看板已上线（仅在这台电脑开机且本窗口运行时有效）');
   console.log('');
-  console.log('  把这个完整链接发给需要查看/编辑的人：');
+  console.log('  可编辑链接（任何拿到它的人都能查看并编辑）：');
   console.log('');
-  console.log(`  ${shareLink}`);
+  console.log(`  ${editLink}`);
   console.log('');
-  console.log('  链接同时保存在 server/data/share-link.txt。');
+  console.log('  只读查看链接（只能查看，不能修改）：');
+  console.log('');
+  console.log(`  ${viewLink}`);
+  console.log('');
+  console.log('  两条链接分别保存在 server/data/edit-link.txt 与 view-link.txt。');
   console.log('  下班：直接关闭本窗口或关机；页面会显示“共享看板暂时离线”。');
   console.log('  下次上班：双击 start-shared-workday.cmd，脚本会换新隧道并自动更新 Pages。');
   console.log('============================================================');

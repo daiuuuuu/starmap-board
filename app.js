@@ -1054,7 +1054,7 @@
           <div class="legend-items" aria-label="节点状态图例">
             ${STATUS_ORDER.map((status) => `<span class="legend-item status-${status}">${starMark(status, 'night')}${STATUS[status].label}</span>`).join('')}
           </div>
-          <span class="legend-hint">拖动节点调整位置 · 点击查看进展</span>
+          <span class="legend-hint">${isReadOnlyView() ? '只读查看 · 点击节点查看进展' : '拖动节点调整位置 · 点击查看进展'}</span>
         </div>
       </div>`;
     ephemeral.hasRevealed = true;
@@ -1296,7 +1296,7 @@
       <div class="list-head">
         <div>
           <h2>节点清单</h2>
-          <p class="list-sub">共 ${total} 个节点 · 按任务排列，点击任意节点在右侧直接编辑</p>
+          <p class="list-sub">共 ${total} 个节点 · ${isReadOnlyView() ? '只读查看，点击任意节点在右侧查看详情' : '按任务排列，点击任意节点在右侧直接编辑'}</p>
         </div>
         <button type="button" class="new-node-btn" data-open-new-node>
           <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建节点
@@ -1311,9 +1311,11 @@
     if (!task || !node) {
       const emptyTask = Boolean(task && task.nodes.length === 0);
       const heading = emptyTask ? '还没有节点' : (task ? '选择一个节点' : '还没有节点');
-      const copy = emptyTask
-        ? '点击星图或清单右上角的「新建节点」添加第一步，或在左侧任务「⋯」里删除这项任务。'
-        : (task ? '在星图、线性进度或清单里点选任意节点，右侧会显示并可以直接编辑它的信息。' : '点击左侧导航栏的「新建任务」，创建这项分组的第一组节点。');
+      const copy = isReadOnlyView()
+        ? (emptyTask ? '这个任务还没有节点。' : (task ? '在星图、线性进度或清单里点选任意节点，右侧会显示它的信息。' : '这个分组还没有任务。'))
+        : (emptyTask
+          ? '点击星图或清单右上角的「新建节点」添加第一步，或在左侧任务「⋯」里删除这项任务。'
+          : (task ? '在星图、线性进度或清单里点选任意节点，右侧会显示并可以直接编辑它的信息。' : '点击左侧导航栏的「新建任务」，创建这项分组的第一组节点。'));
       detailPanel.innerHTML = `<div class="detail-empty"><h2>${heading}</h2><p>${copy}</p></div>`;
       return;
     }
@@ -1395,6 +1397,7 @@
       });
     }
     scheduleEdges();
+    applyReadOnlyUi();
   }
 
   function scheduleRecentClear() {
@@ -2024,6 +2027,7 @@
   }
 
   function openNodeDialog() {
+    if (isReadOnlyView()) return;
     const group = getGroup();
     const task = getTask(group);
     if (!task) {
@@ -2122,6 +2126,7 @@
 
   /* ---------- Task dialog ---------- */
   function openTaskDialog() {
+    if (isReadOnlyView()) return;
     fillSelect($('#taskGroup'), state.groups.map((group) => ({ value: group.id, label: group.name })));
     $('#taskGroup').value = state.selectedGroupId;
     $('#taskName').value = '';
@@ -2210,6 +2215,7 @@
 
   /* ---------- Group dialog ---------- */
   function openGroupDialog() {
+    if (isReadOnlyView()) return;
     $('#groupName').value = '';
     $('#groupDesc').value = '';
     $('#groupNameError').hidden = true;
@@ -2399,6 +2405,39 @@
   }
 
   /* ---------- Shared board sync (optional local backend) ---------- */
+  function isReadOnlyView() {
+    return Boolean(shared && shared.role === 'view');
+  }
+
+  function applySharedRoleChrome() {
+    const readOnly = isReadOnlyView();
+    document.documentElement.classList.toggle('is-readonly', readOnly);
+    if (!shared || !shared.ready) return;
+    footNotice.textContent = readOnly ? '共享看板 · 只读查看' : '共享看板 · 改动实时保存并同步给所有访问者';
+    railDemoTitle.textContent = readOnly ? '只读查看' : '共享看板';
+    railDemoText.textContent = readOnly ? '编辑请使用可编辑链接' : '改动实时保存给所有访问者';
+    applyReadOnlyUi();
+  }
+
+  function applyReadOnlyUi() {
+    const readOnly = isReadOnlyView();
+    document.documentElement.classList.toggle('is-readonly', readOnly);
+    groupSummary.readOnly = readOnly;
+    groupSummary.setAttribute('aria-label', readOnly ? '分组说明（只读）' : '分组说明（可直接编辑）');
+    detailPanel.setAttribute('aria-label', readOnly ? '节点详情（只读）' : '节点详情（可直接编辑）');
+    for (const field of detailPanel.querySelectorAll('[data-node-field]')) field.readOnly = readOnly;
+    for (const button of detailPanel.querySelectorAll('.status-option')) button.disabled = readOnly;
+    const descField = $('#nodeDescInput');
+    if (descField) descField.placeholder = readOnly ? '暂无备注' : '填写这个节点的备注…';
+    const linksField = $('#nodeLinkInput');
+    if (linksField) linksField.placeholder = readOnly ? '暂无工作链接或文字' : '可粘贴工作链接或文字…';
+    groupSummary.placeholder = readOnly ? '暂无分组说明' : '写一句话说明这个分组…';
+    const statusGroup = detailPanel.querySelector('.status-options');
+    if (statusGroup) statusGroup.setAttribute('aria-label', readOnly ? '节点状态（只读）' : '更改节点状态');
+    const deleteButton = $('#deleteNodeBtn');
+    if (deleteButton) deleteButton.hidden = readOnly;
+  }
+
   function sharedBoardSnapshot() {
     return { groups: shareApi.clone(state.groups), archivedGroups: shareApi.clone(state.archivedGroups || []) };
   }
@@ -2420,13 +2459,16 @@
     if (!syncStatus) return;
     syncStatus.dataset.state = kind;
     const time = nowStamp().split(' ').pop();
-    syncStatus.textContent = ({
+    let text = ({
       connecting: '正在连接共享服务…',
       saving: '正在保存…',
       synced: `已同步 · ${time}`,
       offline: '共享服务离线 · 修改尚未保存',
       missing: '等待共享链接'
     })[kind] || '正在连接共享服务…';
+    if (isReadOnlyView() && kind === 'synced') text = `只读查看 · 已同步 · ${time}`;
+    if (isReadOnlyView() && kind === 'offline') text = '共享服务离线 · 只读查看不可用';
+    syncStatus.textContent = text;
   }
 
   function showSharedGate(kind) {
@@ -2493,6 +2535,7 @@
   }
 
   function captureSharedActiveField() {
+    if (isReadOnlyView()) return null;
     const active = document.activeElement;
     if (!active) return null;
     const selection = () => {
@@ -2567,7 +2610,7 @@
   }
 
   function sharedQueueLocalBoard() {
-    if (!shared || !shared.ready) return;
+    if (!shared || !shared.ready || shared.role === 'view') return;
     const snapshot = sharedBoardSnapshot();
     if (shared.pendingBoard) {
       if (shareApi.boardsEqual(snapshot, shared.pendingBoard)) return;
@@ -2627,6 +2670,18 @@
         shared.pendingBoard = sentBoard;
         shared.pendingVersion = sentVersion;
       }
+      if (error.code === 'read_only') {
+        shared.role = 'view';
+        shared.pendingBoard = null;
+        shared.connected = true;
+        shared.offline = false;
+        shared.blockedError = false;
+        applySharedRoleChrome();
+        hideSharedGate();
+        setSyncStatus('synced');
+        showToast('这是只读链接，不能保存修改');
+        return;
+      }
       if (error.code === 'stale' && error.data && error.data.board) {
         shared.pendingBoard = null;
         shared.revision = error.data.revision;
@@ -2684,11 +2739,13 @@
           const res = await shareApi.fetchBoard(shared.config, 5000);
           shared.revision = res.revision;
           shared.baseBoard = res.board;
+          shared.role = res.role === 'view' ? 'view' : 'edit';
           shared.connected = true;
           shared.offline = false;
           shared.authFailed = false;
           shared.blockedError = false;
           shared.loading = false;
+          applySharedRoleChrome();
           sharedApplyServerBoard(res.board, { origin: 'poll', conflicts: [] });
           hideSharedGate();
           setSyncStatus('synced');
@@ -2710,6 +2767,10 @@
     try {
       const res = await shareApi.fetchBoard(shared.config, 4000);
       if (!shared.connected || shared.sending || shared.loading || shared.retrying || shared.pendingBoard) return;
+      if ((res.role === 'view' ? 'view' : 'edit') !== shared.role) {
+        shared.role = res.role === 'view' ? 'view' : 'edit';
+        applySharedRoleChrome();
+      }
       if (res.revision > shared.revision) {
         shared.revision = res.revision;
         shared.baseBoard = res.board;
@@ -2741,6 +2802,8 @@
       shared.loading = false;
       shared.revision = res.revision;
       shared.baseBoard = res.board;
+      shared.role = res.role === 'view' ? 'view' : 'edit';
+      applySharedRoleChrome();
       shared.connected = true;
       shared.offline = false;
       sharedApplyServerBoard(res.board, { origin: 'poll', conflicts: [] });
@@ -2766,7 +2829,7 @@
       config: shareConfig, revision: 0, baseBoard: null,
       pendingBoard: null, pendingVersion: 0, sending: false, inflightBoard: null,
       loading: false, retrying: false, connected: false, offline: false,
-      authFailed: false, blockedError: false, ready: Boolean(shareConfig.ready)
+      authFailed: false, blockedError: false, role: null, ready: Boolean(shareConfig.ready)
     };
     if (!shared.ready) {
       showSharedGate(shareConfig.reason === 'missing-api' ? 'missing-api' : 'missing-key');
@@ -2790,6 +2853,7 @@
 
   /* ---------- Dragging nodes ---------- */
   function beginNodeDrag(event, button) {
+    if (isReadOnlyView()) return;
     const stage = $('#chartStage');
     if (!stage || ephemeral.drag) return;
     const stageRect = stage.getBoundingClientRect();
