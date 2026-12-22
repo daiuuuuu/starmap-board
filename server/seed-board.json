@@ -4,7 +4,7 @@
       "id": "group-a",
       "name": "A｜AI 视频生产 skill 链",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "主线的生产支撑",
       "tasks": [
         {
@@ -17,7 +17,7 @@
               "id": "n-a1-1",
               "name": "问题分类与需求拆解",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -39,7 +39,7 @@
               "id": "n-a1-2",
               "name": "2446 条需求库合并",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -63,7 +63,7 @@
               "id": "n-a1-3",
               "name": "数字与来源核验",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -86,8 +86,8 @@
             {
               "id": "n-a1-4",
               "name": "真实客户语料补齐",
-              "status": "todo",
-              "owner": "周宁",
+              "status": "blocked",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -103,7 +103,7 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-10-20 18:00",
-              "statusChangedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-22 10:57",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\脚本解构\\07_需求库"
             }
@@ -119,7 +119,7 @@
               "id": "n-a2-1",
               "name": "四层病因拆解",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -141,7 +141,7 @@
               "id": "n-a2-2",
               "name": "8 类需求法与四拍结构",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -165,7 +165,7 @@
               "id": "n-a2-3",
               "name": "创意算子与硬广流水线",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -189,7 +189,7 @@
               "id": "n-a2-4",
               "name": "硬广作战手册 v1 与四步过堂",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -213,7 +213,7 @@
               "id": "n-a2-5",
               "name": "成片实测与投放验证",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -245,7 +245,7 @@
               "id": "n-a3-1",
               "name": "外部剧本 skill 调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -267,7 +267,7 @@
               "id": "n-a3-2",
               "name": "六道工序 screenplay-pipeline",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -291,7 +291,7 @@
               "id": "n-a3-3",
               "name": "去 AI 味规则与角色卡",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -315,7 +315,7 @@
               "id": "n-a3-4",
               "name": "打包 v2 并试写",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -339,7 +339,7 @@
               "id": "n-a3-5",
               "name": "真片验证与反馈回流",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -371,7 +371,7 @@
               "id": "n-a4-1",
               "name": "《我认房》90 秒多版试写",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -393,7 +393,7 @@
               "id": "n-a4-2",
               "name": "《关灯》90 秒 v1",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -417,7 +417,7 @@
               "id": "n-a4-3",
               "name": "要求清单 23 条与压力测试",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -441,7 +441,7 @@
               "id": "n-a4-4",
               "name": "真实拍摄与投放验证",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -473,7 +473,7 @@
               "id": "n-a5-1",
               "name": "从 V4 拆出制作独立包",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -495,7 +495,7 @@
               "id": "n-a5-2",
               "name": "三阶段协议 + 门禁 + 测试",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -519,7 +519,7 @@
               "id": "n-a5-3",
               "name": "拆音频 / 去 Hypit / 独立仓库",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -543,7 +543,7 @@
               "id": "n-a5-4",
               "name": "纯文本干跑抓漏",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -567,7 +567,7 @@
               "id": "n-a5-5",
               "name": "真实生成前卡在账号/画布",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -599,7 +599,7 @@
               "id": "n-a6-1",
               "name": "静态审阅与修补",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -621,7 +621,7 @@
               "id": "n-a6-2",
               "name": "真片实跑暴露 4 缺口",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -645,7 +645,7 @@
               "id": "n-a6-3",
               "name": "三源融合 + 表达层 + 工具",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -669,7 +669,7 @@
               "id": "n-a6-4",
               "name": "接入审片工作台做读片",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -693,7 +693,7 @@
               "id": "n-a6-5",
               "name": "官方主读取与契约补全",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -725,7 +725,7 @@
               "id": "n-a7-1",
               "name": "独立项目与基础工具",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -747,7 +747,7 @@
               "id": "n-a7-2",
               "name": "源文切片与素材来源收紧",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -771,7 +771,7 @@
               "id": "n-a7-3",
               "name": "15 个剧本 + IP 批量交付",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -795,7 +795,7 @@
               "id": "n-a7-4",
               "name": "苏州四哥四条修改 + 尾音返工",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -819,7 +819,7 @@
               "id": "n-a7-5",
               "name": "190 响指空镜交付；规则入 skill",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -851,7 +851,7 @@
               "id": "n-a8-1",
               "name": "从视频制作拆出独立单元",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -873,7 +873,7 @@
               "id": "n-a8-2",
               "name": "工具链与标签体系",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -897,7 +897,7 @@
               "id": "n-a8-3",
               "name": "依赖边界与打包文档",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -921,7 +921,7 @@
               "id": "n-a8-4",
               "name": "真实项目默认入口验证",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -953,7 +953,7 @@
               "id": "n-a9-1",
               "name": "技术路线调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -975,7 +975,7 @@
               "id": "n-a9-2",
               "name": "定路线：语义决策 + ffmpeg + 混音",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -999,7 +999,7 @@
               "id": "n-a9-3",
               "name": "方案 v0.3 与三次实测推翻",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1023,7 +1023,7 @@
               "id": "n-a9-4",
               "name": "semantic-sfx 技能与样片",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1055,7 +1055,7 @@
               "id": "n-a10-1",
               "name": "43 篇归档全量下载",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1077,7 +1077,7 @@
               "id": "n-a10-2",
               "name": "规范四版迭代",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1101,7 +1101,7 @@
               "id": "n-a10-3",
               "name": "硬校验 + 回写原 docx",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1125,7 +1125,7 @@
               "id": "n-a10-4",
               "name": "过稿包与审核报告",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1149,7 +1149,7 @@
               "id": "n-a10-5",
               "name": "残余绑定待确认",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1181,7 +1181,7 @@
               "id": "n-a11-1",
               "name": "AI 视频内容资料盘点",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1203,7 +1203,7 @@
               "id": "n-a11-2",
               "name": "上限与「从拍片到做图」",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1227,7 +1227,7 @@
               "id": "n-a11-3",
               "name": "家居 AI 视频文本拆解",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1251,7 +1251,7 @@
               "id": "n-a11-4",
               "name": "一休老王 19 条实操拆解",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1275,7 +1275,7 @@
               "id": "n-a11-5",
               "name": "内容策略落地成培训/发布",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1317,7 +1317,7 @@
               "id": "n-b1-1",
               "name": "调研质检体系与运维原标准",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1339,7 +1339,7 @@
               "id": "n-b1-2",
               "name": "三层 174 条标准",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1363,7 +1363,7 @@
               "id": "n-b1-3",
               "name": "多轮盲测与标准修订",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1387,7 +1387,7 @@
               "id": "n-b1-4",
               "name": "把标准落到判片引擎",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1411,7 +1411,7 @@
               "id": "n-b1-5",
               "name": "未覆盖与口径待定",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1443,7 +1443,7 @@
               "id": "n-b2-1",
               "name": "工作台 MVP 到稳定包",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1465,7 +1465,7 @@
               "id": "n-b2-2",
               "name": "4 人试用反馈归因",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1489,7 +1489,7 @@
               "id": "n-b2-3",
               "name": "7 项 P0 已改",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1513,7 +1513,7 @@
               "id": "n-b2-4",
               "name": "自查补漏 + 231 断言",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1537,7 +1537,7 @@
               "id": "n-b2-5",
               "name": "P0 复核与剩余 7 条反馈",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1569,7 +1569,7 @@
               "id": "n-b3-1",
               "name": "技能加密防转发可行性",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1591,7 +1591,7 @@
               "id": "n-b3-2",
               "name": "浏览器工作台与防泄漏边界",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1615,7 +1615,7 @@
               "id": "n-b3-3",
               "name": "review-desk 原型",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1639,7 +1639,7 @@
               "id": "n-b3-4",
               "name": "接真实引擎、授权与发送",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1681,7 +1681,7 @@
               "id": "n-c1-1",
               "name": "本地推接口路线确认",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1703,7 +1703,7 @@
               "id": "n-c1-2",
               "name": "三段取数跑通",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1727,7 +1727,7 @@
               "id": "n-c1-3",
               "name": "第一批报表与读数",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1751,7 +1751,7 @@
               "id": "n-c1-4",
               "name": "封装 local-push-data-pull skill 交运维",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1775,7 +1775,7 @@
               "id": "n-c1-5",
               "name": "运维跑通回传与 OAuth",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1807,7 +1807,7 @@
               "id": "n-c2-1",
               "name": "18_SZ 成本与回传口径",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1829,7 +1829,7 @@
               "id": "n-c2-2",
               "name": "项目结构 / 预算与样本",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1853,7 +1853,7 @@
               "id": "n-c2-3",
               "name": "素材诊断与同源测试",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1877,7 +1877,7 @@
               "id": "n-c2-4",
               "name": "三篇报告交付",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1901,7 +1901,7 @@
               "id": "n-c2-5",
               "name": "建议落地与 7 天复测",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1933,7 +1933,7 @@
               "id": "n-c3-1",
               "name": "苏州四哥账号盘点与 30 天拉数",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1955,7 +1955,7 @@
               "id": "n-c3-2",
               "name": "留资榜与高留资内容共性",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -1979,7 +1979,7 @@
               "id": "n-c3-3",
               "name": "三户体检与素材拆解样张",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2003,7 +2003,7 @@
               "id": "n-c3-4",
               "name": "单条视频归因与低成本检查",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2027,7 +2027,7 @@
               "id": "n-c3-5",
               "name": "剩余 27 户体检与长期复盘",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2059,7 +2059,7 @@
               "id": "n-c4-1",
               "name": "账号体检 v1（素材层预留）",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2081,7 +2081,7 @@
               "id": "n-c4-2",
               "name": "补素材层 v2",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2105,7 +2105,7 @@
               "id": "n-c4-3",
               "name": "时间维度 v3",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2129,7 +2129,7 @@
               "id": "n-c4-4",
               "name": "6 条成片原片试读与视频诊断",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2153,7 +2153,7 @@
               "id": "n-c4-5",
               "name": "诊断建议执行与复测",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2185,7 +2185,7 @@
               "id": "n-c5-1",
               "name": "明确单条视频口径",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2207,7 +2207,7 @@
               "id": "n-c5-2",
               "name": "字段 / 公式 / 单位 / 示例",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2231,7 +2231,7 @@
               "id": "n-c5-3",
               "name": "Excel 五页签与限制",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2255,7 +2255,7 @@
               "id": "n-c5-4",
               "name": "口径复核与后续维护",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2287,7 +2287,7 @@
               "id": "n-c6-1",
               "name": "目的—方法总表",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2309,7 +2309,7 @@
               "id": "n-c6-2",
               "name": "漏斗 8 环节定位表",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2333,7 +2333,7 @@
               "id": "n-c6-3",
               "name": "术语与参考结构样张",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2357,7 +2357,7 @@
               "id": "n-c6-4",
               "name": "用框架跑常规复盘",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2399,7 +2399,7 @@
               "id": "n-d1-1",
               "name": "全国地域倾向调查",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2421,7 +2421,7 @@
               "id": "n-d1-2",
               "name": "城市级分析系统与方法论",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2445,7 +2445,7 @@
               "id": "n-d1-3",
               "name": "苏州 / 成都样本与缺口审计",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2469,7 +2469,7 @@
               "id": "n-d1-4",
               "name": "数据缺口补齐",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2501,7 +2501,7 @@
               "id": "n-d2-1",
               "name": "GEO 原理 / 边界 / 正常做法",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2523,7 +2523,7 @@
               "id": "n-d2-2",
               "name": "服务商 24 份报告尽调",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2547,7 +2547,7 @@
               "id": "n-d2-3",
               "name": "调研结论成型",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2579,7 +2579,7 @@
               "id": "n-d3-1",
               "name": "20 件事与 6 份执行文件",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2601,7 +2601,7 @@
               "id": "n-d3-2",
               "name": "官网 / 语料 / 渠道落地路径",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2625,7 +2625,7 @@
               "id": "n-d3-3",
               "name": "科奕特克第一轮执行表",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2649,7 +2649,7 @@
               "id": "n-d3-4",
               "name": "事实手册 / 基线 / owner 缺口",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2681,7 +2681,7 @@
               "id": "n-d4-1",
               "name": "VI 手册 v1.0（老板确认版）",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2703,7 +2703,7 @@
               "id": "n-d4-2",
               "name": "VI v2 排版与应用修订",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2727,7 +2727,7 @@
               "id": "n-d4-3",
               "name": "VI 与对外物料 / 官网统一",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2759,7 +2759,7 @@
               "id": "n-d5-1",
               "name": "定位 / 结构 / 文案",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2781,7 +2781,7 @@
               "id": "n-d5-2",
               "name": "五导航站开发与验证",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2805,7 +2805,7 @@
               "id": "n-d5-3",
               "name": "上线预览与检查",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2829,7 +2829,7 @@
               "id": "n-d5-4",
               "name": "ICP 备案与正式域名切换",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2861,7 +2861,7 @@
               "id": "n-d6-1",
               "name": "11 月市场数据核验",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2883,7 +2883,7 @@
               "id": "n-d6-2",
               "name": "政策与生意影响",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2907,7 +2907,7 @@
               "id": "n-d6-3",
               "name": "月报蓝图（6 节 / 1,800 字）",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2931,7 +2931,7 @@
               "id": "n-d6-4",
               "name": "成稿与发布",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2963,7 +2963,7 @@
               "id": "n-d7-1",
               "name": "省级分析模板与 30 省",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -2985,7 +2985,7 @@
               "id": "n-d7-2",
               "name": "11 城投放优先级",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3009,7 +3009,7 @@
               "id": "n-d7-3",
               "name": "41 篇地域调研报道体",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3033,7 +3033,7 @@
               "id": "n-d7-4",
               "name": "入草稿箱 / 发布",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3065,7 +3065,7 @@
               "id": "n-d8-1",
               "name": "商家库底表清洗",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3087,7 +3087,7 @@
               "id": "n-d8-2",
               "name": "省 / 市 / 县归位与全覆盖清单",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3111,7 +3111,7 @@
               "id": "n-d8-3",
               "name": "商家库与投放口径核对",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3143,7 +3143,7 @@
               "id": "n-d9-1",
               "name": "公众号定位与发布计划",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3165,7 +3165,7 @@
               "id": "n-d9-2",
               "name": "前 6 篇内容与封面",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3189,7 +3189,7 @@
               "id": "n-d9-3",
               "name": "自动回复与基准报告",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3213,7 +3213,7 @@
               "id": "n-d9-4",
               "name": "官方 API 接入",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3245,7 +3245,7 @@
               "id": "n-d10-1",
               "name": "AI 视频产品说明 / 对客版",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3267,7 +3267,7 @@
               "id": "n-d10-2",
               "name": "产品手册与演示稿",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3291,7 +3291,7 @@
               "id": "n-d10-3",
               "name": "20 页案例册定稿",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3315,7 +3315,7 @@
               "id": "n-d10-4",
               "name": "对外使用前补齐",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3357,7 +3357,7 @@
               "id": "n-e1-1",
               "name": "读飞书妙记、梳理 19 环节",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3379,7 +3379,7 @@
               "id": "n-e1-2",
               "name": "AI 切入点分级与候选流程",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3403,7 +3403,7 @@
               "id": "n-e1-3",
               "name": "运维 AI 化实施计划",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3427,7 +3427,7 @@
               "id": "n-e1-4",
               "name": "单点专项落地",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3451,7 +3451,7 @@
               "id": "n-e1-5",
               "name": "全流程系统化 / owner 确认",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3483,7 +3483,7 @@
               "id": "n-e2-1",
               "name": "商家文档批量下载",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3505,7 +3505,7 @@
               "id": "n-e2-2",
               "name": "167 项主表迭代",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3529,7 +3529,7 @@
               "id": "n-e2-3",
               "name": "六路采集 + 商家访谈 SOP",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3553,7 +3553,7 @@
               "id": "n-e2-4",
               "name": "285 家档案产出",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3577,7 +3577,7 @@
               "id": "n-e2-5",
               "name": "覆盖率提升与访谈补齐",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3609,7 +3609,7 @@
               "id": "n-e3-1",
               "name": "状态字段不可信",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3631,7 +3631,7 @@
               "id": "n-e3-2",
               "name": "四段 SLA 与完成度算法",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3655,7 +3655,7 @@
               "id": "n-e3-3",
               "name": "汇总卡与五步落地",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3679,7 +3679,7 @@
               "id": "n-e3-4",
               "name": "运维确认与上线",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3711,7 +3711,7 @@
               "id": "n-e4-1",
               "name": "派单业务与企微能力调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3733,7 +3733,7 @@
               "id": "n-e4-2",
               "name": "三张核心表定稿",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3757,7 +3757,7 @@
               "id": "n-e4-3",
               "name": "经理确认→轮询→群卡片 实测",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3781,7 +3781,7 @@
               "id": "n-e4-4",
               "name": "派单值守服务化",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3813,7 +3813,7 @@
               "id": "n-e5-1",
               "name": "商业 / 开源方案调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3835,7 +3835,7 @@
               "id": "n-e5-2",
               "name": "场景与评分卡 v2",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3859,7 +3859,7 @@
               "id": "n-e5-3",
               "name": "20 条判据细则 + 7 份交付文档",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3883,7 +3883,7 @@
               "id": "n-e5-4",
               "name": "κ 一致性实测",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3925,7 +3925,7 @@
               "id": "n-f1-1",
               "name": "代码视频路线与《二手吃掉新房》开工",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3947,7 +3947,7 @@
               "id": "n-f1-2",
               "name": "v1 → v7 制作迭代",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3971,7 +3971,7 @@
               "id": "n-f1-3",
               "name": "系列化：苏州 / 宁夏调查片",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -3995,7 +3995,7 @@
               "id": "n-f1-4",
               "name": "发布与数据回看",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4027,7 +4027,7 @@
               "id": "n-f2-1",
               "name": "事实表与正式稿",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4049,7 +4049,7 @@
               "id": "n-f2-2",
               "name": "11 段播报 + 76 字幕 + 宁夏重画",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4073,7 +4073,7 @@
               "id": "n-f2-3",
               "name": "渲染验收",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4097,7 +4097,7 @@
               "id": "n-f2-4",
               "name": "子代理 402 中断与接手",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4121,7 +4121,7 @@
               "id": "n-f2-5",
               "name": "观感与发布回看",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4163,7 +4163,7 @@
               "id": "n-g1-1",
               "name": "CLI 环境与多应用 profile",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4185,7 +4185,7 @@
               "id": "n-g1-2",
               "name": "应用身份与权限边界",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4209,7 +4209,7 @@
               "id": "n-g1-3",
               "name": "批量文档导出与档案流水线",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4233,7 +4233,7 @@
               "id": "n-g1-4",
               "name": "运维端口授权未闭环",
               "status": "blocked",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4265,7 +4265,7 @@
               "id": "n-g2-1",
               "name": "飞书机器人定时能力调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4287,7 +4287,7 @@
               "id": "n-g2-2",
               "name": "Agent 定时任务可行性验证",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4311,7 +4311,7 @@
               "id": "n-g2-3",
               "name": "风险与落地方案",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4335,7 +4335,7 @@
               "id": "n-g2-4",
               "name": "实际配置一个定时任务",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4367,7 +4367,7 @@
               "id": "n-g3-1",
               "name": "DSH 与 Claude Code / Codex 对比",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4389,7 +4389,7 @@
               "id": "n-g3-2",
               "name": "插件 / Skill 管理与项目隔离",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4413,7 +4413,7 @@
               "id": "n-g3-3",
               "name": "全量会话导出与迁移包",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4437,7 +4437,7 @@
               "id": "n-g3-4",
               "name": "持续选型：模型 / CLI / 工具",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4469,7 +4469,7 @@
               "id": "n-g4-1",
               "name": "拆解对标 App：起号吧",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4491,7 +4491,7 @@
               "id": "n-g4-2",
               "name": "HTML 交互原型 → uni-app",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4515,7 +4515,7 @@
               "id": "n-g4-3",
               "name": "五类页面 / 行为与逐按钮验证",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4539,7 +4539,7 @@
               "id": "n-g4-4",
               "name": "真机预览与 AI 后端",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4571,7 +4571,7 @@
               "id": "n-g5-1",
               "name": "飞书自动打卡与远程控制调研",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4593,7 +4593,7 @@
               "id": "n-g5-2",
               "name": "剧情类硬广属性冲突探讨",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4617,7 +4617,7 @@
               "id": "n-g5-3",
               "name": "员工手册、C 盘清理、Bot 咨询",
               "status": "done",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4641,7 +4641,7 @@
               "id": "n-g5-4",
               "name": "两人飞书自动打卡脚本",
               "status": "todo",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
@@ -4665,7 +4665,7 @@
               "id": "n-g5-5",
               "name": "日常零散咨询继续随手归档",
               "status": "doing",
-              "owner": "周宁",
+              "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
