@@ -98,6 +98,7 @@ node server/workday.mjs
 注意：
 
 - Quick Tunnel 的地址**每次重启都可能变化**；这是不用注册账号的代价。脚本自动更新 `config.js` 并推送，但 GitHub Pages 部署需要几十秒到几分钟；之后等它打印“已上线”再发链接。浏览器如果刚打开过旧配置，刷新一次即可。
+- **重复启动自动接管**：如果双击启动时 `127.0.0.1:8787` 已有旧的本机看板服务（例如之前的启动窗口还开着，或旧实例留在后台），脚本会检测到 `starmap-board` 的 `/api/health`，先用 PowerShell 确认占用 8787 的进程是本项目的 `node server.mjs`，停掉旧服务并等端口释放，再启动新的服务和隧道。启动日志会出现“检测到旧的本机看板服务仍在 8787 端口运行，正在先停掉旧实例并重新启动…”。这样不会出现 `listen EADDRINUSE: address already in use 127.0.0.1:8787`；若端口被其他程序占用，仍会失败并提示确认。
 - **自动自愈**：Quick Tunnel 是临时隧道，Cloudflare 可能在约一天后回收（日志出现 `Tunnel not found`），或 cloudflared 进程退出。workday 脚本每 15 秒检查公网 `/api/health`：日志出现 `Tunnel not found`（或进程退出）会立即重建；连续两次健康检查失败（约 30 秒）也会重建。重建后脚本重新写 `config.js`、`git push` 并等 GitHub Pages 生效；分享链接的 `#key=` 两把密钥不变，但已打开的标签页需要刷新才会读新的 `apiBase`。期间会短暂离线 1–3 分钟。
 - 如果 `Tunnel not found` 后脚本的输出显示“自动重建隧道第 N 次失败”，通常是本机到 GitHub/Cloudflare 的网络暂时断了；脚本会在网络恢复后继续重试，不需要重新发链接。
 - 自动推送依赖这台电脑上 `gh auth login` 的 Git 凭据（当前已登录 `daiuuuuu`）以及仓库 `origin` 的写权限。换电脑、把项目拷走后，需要先 `gh auth login` 或手动配置 Git 凭据。

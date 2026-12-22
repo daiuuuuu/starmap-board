@@ -82,13 +82,79 @@ async function waitLocalHealth() {
   const deadline = Date.now() + 20000;
   while (Date.now() < deadline) {
     if (serverProc && serverProc.exitCode !== null) throw new Error('本机服务没有启动成功');
+    let healthy = false;
     try {
       const response = await fetchWithTimeout(`http://127.0.0.1:${PORT}/api/health`, 1500);
-      if (response.ok) return;
+      if (response.ok) {
+        const data = await response.json().catch(() => null);
+        if (data && data.ok && data.service === 'starmap-board') healthy = true;
+      }
     } catch (error) { /* keep waiting */ }
+    if (healthy) {
+      // Give a just-spawned server a moment to settle; this avoids treating an
+      // older instance on the same port as proof that our new child is healthy.
+      await sleep(200);
+      if (serverProc && serverProc.exitCode !== null) throw new Error('本机服务没有启动成功（端口可能被占用）');
+      return;
+    }
     await sleep(400);
   }
   throw new Error('本机服务健康检查超时');
+}
+
+async function localBoardHealth(timeoutMs = 1500) {
+  try {
+    const response = await fetchWithTimeout(`http://127.0.0.1:${PORT}/api/health`, timeoutMs, { headers: { Accept: 'application/json' } });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data && data.ok && data.service === 'starmap-board' ? data : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+async function stopOldBoardIfRunning() {
+  if (!(await localBoardHealth())) return false;
+  log(`检测到旧的本机看板服务仍在 ${PORT} 端口运行，正在先停掉旧实例并重新启动…`);
+  if (process.platform !== 'win32') {
+    throw new Error(`端口 ${PORT} 被旧的本机看板服务占用；请先结束旧进程再启动。`);
+  }
+  const script = String.raw`
+    $ErrorActionPreference = 'Stop'
+    $conn = Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $conn) { Write-Output 'NO_LISTENER'; exit 0 }
+    $ownerId = [int]$conn.OwningProcess
+    $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$ownerId"
+    if (-not $proc) { Write-Output 'NO_PROCESS'; exit 1 }
+    if ($proc.Name -ne 'node.exe' -or $proc.CommandLine -notmatch 'server[\\/]+server\.mjs') {
+      Write-Output ('NOT_STARMAP ' + $proc.Name)
+      exit 1
+    }
+    Stop-Process -Id $ownerId -Force
+    Write-Output ('STOPPED ' + $ownerId)
+  `;
+  let output = '';
+  try {
+    output = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+      encoding: 'utf8', windowsHide: true
+    }).trim();
+  } catch (error) {
+    const detail = String(error.stderr || error.stdout || error.message || '').trim();
+    throw new Error(`自动停止旧实例失败：${detail || '未知错误'}`);
+  }
+  if (!/^STOPPED \d+$/m.test(output)) {
+    throw new Error(`自动停止旧实例失败（${output || '没有输出'}）。请确认端口 ${PORT} 被哪个程序占用。`);
+  }
+  const deadline = Date.now() + 12000;
+  while (Date.now() < deadline) {
+    if (!(await localBoardHealth(800))) {
+      await sleep(500);
+      log('旧实例已停止，继续启动新的共享看板。');
+      return true;
+    }
+    await sleep(250);
+  }
+  throw new Error(`旧实例未在预期时间内释放端口 ${PORT}。`);
 }
 
 function cleanLine(line) {
@@ -300,6 +366,7 @@ async function shutdown(code = 0) {
 
 async function main() {
   await ensureCloudflared();
+  await stopOldBoardIfRunning();
   log('启动本机共享看板服务…');
   startServer();
   await waitLocalHealth();
