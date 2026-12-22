@@ -8,7 +8,7 @@
     ? shareApi.resolveConfig(window.STARMAP_CONFIG || {}, window.location)
     : { enabled: false, ready: false, apiBase: '', key: '' };
   let shared = null;
-  const USER = '周宁';
+const USER = '孔得宇';
   const STATUS_ORDER = ['done', 'doing', 'blocked', 'todo'];
   const STATUS = {
     done: { label: '已完成' },

@@ -156,3 +156,5 @@ related_targets: []
 - 文档补充：PRODUCT 第十四轮、README、surface brief（本段）。未改 UI/CSS；`docs/preview-new-tasks-board.png` 更新为 4 节点过程版首屏。测试辅助旧演示 fixture 不变，149/9/20 记录沿用（本轮未改代码逻辑，未重跑完整测试）。
 
 - 2026-12-22 用户要求“负责人全部换成孔得宇”：通过编辑链接 API 将 182 个节点 owner 全部由周宁改为孔得宇（revision 13→14），保留用户自己刚改的 A1 末节点 status=blocked 与 group A updated=刚刚；`server/seed-board.json` 同步；预览图重拍显示孔得宇。
+
+- 2026-12-22 用户补充“负责人默认是孔得宇”：`app.js` 的 `USER` 常量改为 `孔得宇`（新建节点表单 `#nodeOwner` 默认值、新建任务模板节点 owner、空负责人回退均走此常量），`index.html` `#nodeOwner` placeholder 同步；回归 149/149、20/20，浏览器实测新建节点默认负责人显示孔得宇。原演示种子里的字面量「周宁 / 数据组」等仍为 demo fixture；线上 182 节点全部已是孔得宇。
