@@ -13,6 +13,7 @@
 - 现在有两把访问密钥、两条链接：**可编辑链接**（查看 + 编辑）在 `server/data/edit-link.txt`，**只读查看链接**（只能看，所有编辑控件隐藏，服务端拒绝写入）在 `server/data/view-link.txt`；旧 `share-link.txt` 保留为可编辑链接。密钥文件 gitignored，不要写进 README/仓库。
 - 已通过真实 GitHub Pages + Cloudflare Quick Tunnel 验证：打开共享链接、编辑节点标题、服务器 revision 从 1 变 2、恢复原值并回到已同步（见 `docs/preview-live-share.png`）。
 - 只读查看链接也已通过公网验证：进入只读界面（字段只读、状态按钮禁用、新建/更多/删除隐藏），可实时看到可编辑链接的修改；对只读密钥直接发 PUT 返回 403 `read_only`（见 `docs/preview-live-readonly.png`）。
+- 当前共享看板数据已替换为用户的 A–G 工作清单：**7 个分组、42 个任务**（A1–A11、B1–B3、C1–C6、D1–D10、E1–E5、F1–F2、G1–G5）。旧演示的 8 个任务及归档均已从活动看板移除；每个任务暂配 1 个同名起始节点（全部“待开始”、负责人“未分配”、无日期），可直接改状态/补充步骤（见 `docs/preview-new-tasks-board.png`）。旧看板 JSON 备份保存在 gitignored 的 `server/data/board-backup-before-ag-tasks.json`，SQLite 历史版本仍可回滚。
 - 这台电脑的 Startup 文件夹已创建 `星图共享看板.lnk`，登录 Windows 后会自动启动 `start-shared-workday.cmd`（最小化窗口，会换新隧道并自动推送 `config.js`）。关闭该窗口即下线；重新上班双击 `start-shared-workday.cmd` 即可。
 
 ## 直接打开
@@ -135,12 +136,13 @@ docs/
   preview-shared-offline.png  共享服务离线时的门
   preview-live-share.png  真实 GitHub Pages + 隧道联调后的页面
   preview-live-readonly.png  只读查看链接在真实 Pages 上的界面
+  preview-new-tasks-board.png  A–G 42 项任务的新看板首屏
   task-board-export-sample.pdf   示例 PDF 导出（2 页，A4 横向，含四态与多行链接）
   shared-mode.md          共享版部署、HTTPS 隧道、密钥、备份与恢复说明
 tools/
   build_fonts.py           按页面用字重建字体子集与 font-faces.css
   smoke_test.py            149 项浏览器冒烟测试（Playwright）
-  shared_smoke_test.py     20 项双浏览器共享端到端测试（跨域前端 + 本机后端）
+  shared_smoke_test.py     20 项多浏览器共享端到端测试（跨域前端 + 本机后端）
 server/
   server.mjs               本机服务入口：Node HTTP + SQLite，默认 127.0.0.1:8787
   workday.mjs              一键工作日：后端 + Quick Tunnel + 自动更新并推送 config.js
@@ -148,7 +150,8 @@ server/
   store.mjs                SQLite 持久化、版本历史、三路合并
   validate.mjs             看板字段/长度/状态的严格校验
   restore.mjs              查看历史版本、回滚为新版本
-  seed-board.json          首次启动时的初始演示数据
+  seed-board.json          首次启动及当前共享看板的初始任务（A–G 共 7 组 42 项）
+  tests/fixture-board.json 旧演示看板 fixture；Node 与共享 E2E 测试通过 seedPath / STARMAP_SEED_PATH 使用它
   tests/server.test.mjs    9 项 Node 服务/API/合并/校验/历史测试
   start-board.cmd          双击启动本机服务
   start-tailscale-funnel.cmd  用 Tailscale Funnel 暴露 8787（可选）

@@ -78,7 +78,7 @@ function resolvePublicFile(projectRoot, pathname) {
 export function createBoardApp(options = {}) {
   const projectRoot = path.resolve(options.projectRoot || PROJECT_ROOT);
   const dataDir = path.resolve(options.dataDir || DEFAULT_DATA_DIR);
-  const seedPath = path.resolve(options.seedPath || path.join(SERVER_DIR, 'seed-board.json'));
+  const seedPath = path.resolve(options.seedPath || process.env.STARMAP_SEED_PATH || path.join(SERVER_DIR, 'seed-board.json'));
   const keepHistory = options.keepHistory || 2000;
   const store = new BoardStore({ dataDir, seedPath, keepHistory });
   const accessKey = String(options.key || loadOrCreateAccessKey(dataDir, process.env.STARMAP_KEY)).trim();

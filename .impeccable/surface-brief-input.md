@@ -135,3 +135,9 @@
 ## 十二轮后运行维护：Quick Tunnel 过期自愈
 - 2026-12-22 早晨用户未关机但页面离线；本机 workday/server 进程仍在，cloudflared 日志循环 `ERR Register tunnel error ... Unauthorized: Tunnel not found`。原因：Cloudflare Quick Tunnel 是临时隧道，约一天后会被回收，旧 URL 不再有效，而之前的 workday 只在上线时发布一次。
 - `server/workday.mjs` 已加入看门狗：15 秒一次公网 `/api/health`；日志出现 `Tunnel not found` 立即 `rotateTunnel()`，cloudflared 进程意外退出或连续两次公网健康检查失败也触发；自动 kill 旧隧道、新建 Quick Tunnel、等公网健康、写 `config.js`、git commit/push、等 GitHub Pages 显示新 apiBase，然后继续。两把 `#key` 不变，分享链接不变；已打开标签页需刷新读取新 config.js。期间短暂离线 1–3 分钟。源码 `workday.mjs` `startWatchdog/rotateTunnel/publishUrl`；README 与 docs/shared-mode 已补充说明。页面 UI/读写逻辑/role 不变，测试计数仍 149/9/20；这是一个部署运维修复，不新增视觉。
+
+## 十三轮：替换看板数据为 A–G 工作清单
+- 用户给出 A–G 共 42 项任务，要求“帮我把这些任务上看板，之前展示的任务全部删掉”。
+- 已通过编辑链接 API PUT 新 board（revision 8→9）：7 个组 A–G、42 个任务、每个任务 1 个同名起始节点（全部 todo/未分配/空日期），旧 8 个任务和归档清空。组名、任务名保留编号；组说明取破折号后文字；任务标题原样保留（含 B2 括号说明等）。旧 board JSON 备份在 `server/data/board-backup-before-ag-tasks.json`；SQLite 历史仍保留。
+- `server/seed-board.json` 替换为新数据；旧演示种子移至 `server/tests/fixture-board.json`，Node 测试以 `seedPath`、shared E2E 以 `STARMAP_SEED_PATH` 继续用 fixture，149/9/20 计数不变。`server/app.mjs` 支持 `STARMAP_SEED_PATH`。
+- 共享模式（edit 与 view）隐藏 `.sample-tag`（旧“示例数据 · Sample”），星图角标改为“工作星群 · Work map”；本地 demo 保持示例标签与旧演示节点（149 测试所依赖）。新 board 首屏截图 `docs/preview-new-tasks-board.png`；view 链接仍只读。没有新设计 token/组件；数据变更。

@@ -1045,7 +1045,7 @@
       <div class="chart-zone">
         <div class="chart-stage ${reveal ? 'is-revealing' : ''}" id="chartStage" style="--mobile-height:${height}px" role="group" aria-label="${esc(task.name)}的节点依赖图">
           ${skyMarkup()}
-          <span class="plate-label" aria-hidden="true">工作星群 · Sample data</span>
+          <span class="plate-label" aria-hidden="true">工作星群 · ${shared ? 'Work map' : 'Sample data'}</span>
           <span class="plate-label plate-stats" aria-hidden="true">${task.nodes.length} 个节点 / ${edgeCount} 条依赖</span>
           <svg class="chart-edges" id="edgeLayer" aria-hidden="true"></svg>
           ${nodesMarkup}

@@ -8,10 +8,11 @@ import share from '../../share-core.js';
 
 const KEY = 'test-board-key';
 const clone = (value) => JSON.parse(JSON.stringify(value));
+const FIXTURE_SEED = path.join(import.meta.dirname, 'fixture-board.json');
 
 async function withServer(fn, extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'starmap-server-test-'));
-  const app = await startBoardServer({ port: 0, dataDir: dir, key: KEY, log: () => {}, ...extra });
+  const app = await startBoardServer({ port: 0, dataDir: dir, key: KEY, seedPath: FIXTURE_SEED, log: () => {}, ...extra });
   try {
     return await fn(app);
   } finally {

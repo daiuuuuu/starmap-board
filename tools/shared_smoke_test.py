@@ -78,6 +78,7 @@ class Stack:
             "STARMAP_PORT": str(self.api_port),
             "STARMAP_DATA_DIR": str(self.api_dir),
             "STARMAP_KEY": KEY,
+            "STARMAP_SEED_PATH": str(ROOT / "server" / "tests" / "fixture-board.json"),
         })
         self.api: subprocess.Popen | None = None
         self.static: subprocess.Popen | None = None

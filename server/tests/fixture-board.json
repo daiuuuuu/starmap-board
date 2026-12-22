@@ -1,0 +1,1023 @@
+{
+  "groups": [
+    {
+      "id": "growth",
+      "name": "增长实验",
+      "period": "12月15日 — 1月9日",
+      "updated": "12月21日 09:42",
+      "summary": "验证新用户首周激活路径，为下一季度留存方案提供依据。",
+      "tasks": [
+        {
+          "id": "onboarding",
+          "name": "新用户引导优化",
+          "goal": "让新用户在 3 分钟内完成第一个关键动作，提升首周激活率。",
+          "due": "2027-01-09",
+          "nodes": [
+            {
+              "id": "n-align",
+              "name": "需求对齐",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-15",
+              "pos": {
+                "w": [
+                  104,
+                  246
+                ]
+              },
+              "deps": [],
+              "desc": "与增长、产品对齐激活口径：新用户注册后 24 小时内完成首个项目创建，即视为激活。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:00",
+              "statusChangedAt": "2026-12-14 09:00",
+              "updatedAt": "2026-12-14 09:00",
+              "links": ""
+            },
+            {
+              "id": "n-interview",
+              "name": "用户访谈",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-17",
+              "pos": {
+                "w": [
+                  270,
+                  406
+                ]
+              },
+              "deps": [
+                "n-align"
+              ],
+              "desc": "访谈 5 位上周注册的新用户，梳理首次创建项目时卡住的步骤。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:09",
+              "statusChangedAt": "2026-12-14 09:09",
+              "updatedAt": "2026-12-14 09:09",
+              "links": ""
+            },
+            {
+              "id": "n-prototype",
+              "name": "引导原型",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-18",
+              "pos": {
+                "w": [
+                  292,
+                  108
+                ]
+              },
+              "deps": [
+                "n-align"
+              ],
+              "desc": "完成 3 步引导原型，采用“模板优先”入口并保留空白创建。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:18",
+              "statusChangedAt": "2026-12-14 09:18",
+              "updatedAt": "2026-12-14 09:18",
+              "links": ""
+            },
+            {
+              "id": "n-entry",
+              "name": "入口设计",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-19",
+              "pos": {
+                "w": [
+                  450,
+                  398
+                ]
+              },
+              "deps": [
+                "n-interview"
+              ],
+              "desc": "确定注册完成页的主入口与次级入口，让“用模板开始”成为默认路径。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:27",
+              "statusChangedAt": "2026-12-14 09:27",
+              "updatedAt": "2026-12-14 09:27",
+              "links": ""
+            },
+            {
+              "id": "n-copy",
+              "name": "引导文案",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  530,
+                  124
+                ]
+              },
+              "deps": [
+                "n-prototype",
+                "n-entry"
+              ],
+              "desc": "把 3 步引导压缩成清楚的动作提示：选模板、建项目、邀请同事。",
+              "next": "12月23日前完成两轮文案压缩，并用 5 位新用户做快速可读性验证。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:36",
+              "statusChangedAt": "2026-12-14 09:36",
+              "updatedAt": "2026-12-14 09:36",
+              "links": ""
+            },
+            {
+              "id": "n-track",
+              "name": "埋点方案确认",
+              "status": "todo",
+              "owner": "周宁 / 数据组",
+              "due": "2026-12-24",
+              "pos": {
+                "w": [
+                  624,
+                  386
+                ]
+              },
+              "deps": [
+                "n-prototype"
+              ],
+              "desc": "确认关键事件口径与上报时机，避免上线后无法判断每一步的转化。",
+              "next": "12月23日前锁定埋点口径。",
+              "waiting": "数据组确认「模板选择」上报口径。",
+              "impact": "灰度期无法拆分转化来源，联调顺延 1 天。",
+              "createdAt": "2026-12-14 09:45",
+              "statusChangedAt": "2026-12-14 09:45",
+              "updatedAt": "2026-12-14 09:45",
+              "links": ""
+            },
+            {
+              "id": "n-dev",
+              "name": "开发联调",
+              "status": "todo",
+              "owner": "周宁 / 前端",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  738,
+                  236
+                ]
+              },
+              "deps": [
+                "n-copy",
+                "n-track"
+              ],
+              "desc": "前端接入引导组件，完成文案、埋点与跳转的联调。",
+              "next": "等文案定稿和埋点口径确认后开始联调，预计 2 个工作日。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 09:54",
+              "statusChangedAt": "2026-12-14 09:54",
+              "updatedAt": "2026-12-14 09:54",
+              "links": ""
+            },
+            {
+              "id": "n-rollout",
+              "name": "灰度验收",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-06",
+              "pos": {
+                "w": [
+                  838,
+                  98
+                ]
+              },
+              "deps": [
+                "n-dev"
+              ],
+              "desc": "先向 10% 新用户开放，核对激活率与分步转化，再全量发布。",
+              "next": "上线前先锁定灰度名单和验收口径，观察 3 天转化数据再决定是否全量。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 10:03",
+              "statusChangedAt": "2026-12-14 10:03",
+              "updatedAt": "2026-12-14 10:03",
+              "links": ""
+            }
+          ]
+        },
+        {
+          "id": "invite",
+          "name": "邀请有礼 2.0",
+          "goal": "把老带新从一次性活动变成可持续的邀请链路。",
+          "due": "2027-01-16",
+          "nodes": [
+            {
+              "id": "iv-review",
+              "name": "方案复盘",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-12",
+              "pos": {
+                "w": [
+                  104,
+                  254
+                ]
+              },
+              "deps": [],
+              "desc": "复盘第一版邀请活动的参与率与奖励成本，找出拉新后未激活的原因。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 14:00",
+              "statusChangedAt": "2026-12-11 14:00",
+              "updatedAt": "2026-12-11 14:00",
+              "links": ""
+            },
+            {
+              "id": "iv-cost",
+              "name": "成本测算",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-17",
+              "pos": {
+                "w": [
+                  294,
+                  394
+                ]
+              },
+              "deps": [
+                "iv-review"
+              ],
+              "desc": "测算双向奖励在不同参与规模下的成本上限。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 14:09",
+              "statusChangedAt": "2026-12-11 14:09",
+              "updatedAt": "2026-12-11 14:09",
+              "links": ""
+            },
+            {
+              "id": "iv-config",
+              "name": "活动配置",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-24",
+              "pos": {
+                "w": [
+                  334,
+                  124
+                ]
+              },
+              "deps": [
+                "iv-review",
+                "iv-cost"
+              ],
+              "desc": "配置邀请关系绑定、奖励发放条件与防刷规则。",
+              "next": "先把“被邀请人激活后 7 天”的发放条件配完，再用测试账号走一遍全链路。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 14:18",
+              "statusChangedAt": "2026-12-11 14:18",
+              "updatedAt": "2026-12-11 14:18",
+              "links": ""
+            },
+            {
+              "id": "iv-share",
+              "name": "分享链路开发",
+              "status": "todo",
+              "owner": "周宁 / 前端",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  560,
+                  344
+                ]
+              },
+              "deps": [
+                "iv-config"
+              ],
+              "desc": "实现分享海报、邀请码识别与注册后的邀请关系回填。",
+              "next": "奖励规则锁定后进入开发，先打通邀请码识别与邀请关系回填。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 14:27",
+              "statusChangedAt": "2026-12-11 14:27",
+              "updatedAt": "2026-12-11 14:27",
+              "links": ""
+            },
+            {
+              "id": "iv-test",
+              "name": "小流量测试",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-08",
+              "pos": {
+                "w": [
+                  774,
+                  152
+                ]
+              },
+              "deps": [
+                "iv-share"
+              ],
+              "desc": "邀请 50 位老用户参与测试，观察邀请、注册、激活与奖励领取的每一步转化。",
+              "next": "测试前准备好埋点看板与问题反馈入口，目标回收 30 份有效反馈。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 14:36",
+              "statusChangedAt": "2026-12-11 14:36",
+              "updatedAt": "2026-12-11 14:36",
+              "links": ""
+            }
+          ]
+        },
+        {
+          "id": "attribution",
+          "name": "渠道归因看板",
+          "goal": "让每个渠道带来的注册与激活都能被看见，为投放决策提供依据。",
+          "due": "2027-01-23",
+          "nodes": [
+            {
+              "id": "at-inventory",
+              "name": "数据源盘点",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-14",
+              "pos": {
+                "w": [
+                  108,
+                  250
+                ]
+              },
+              "deps": [],
+              "desc": "列出官网、内容平台与活动页的全部线索来源，确认哪些能拿到 UTM 参数。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-13 15:00",
+              "statusChangedAt": "2026-12-13 15:00",
+              "updatedAt": "2026-12-13 15:00",
+              "links": ""
+            },
+            {
+              "id": "at-metric",
+              "name": "指标口径对齐",
+              "status": "todo",
+              "owner": "周宁 / 运营",
+              "due": "2026-12-26",
+              "pos": {
+                "w": [
+                  318,
+                  124
+                ]
+              },
+              "deps": [
+                "at-inventory"
+              ],
+              "desc": "统一定义来源、注册、激活与有效线索四个指标的口径。",
+              "next": "12月25日前开一次 30 分钟口径会，把“有效线索”的判定与行业拆分方式定下来。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-13 15:09",
+              "statusChangedAt": "2026-12-13 15:09",
+              "updatedAt": "2026-12-13 15:09",
+              "links": ""
+            },
+            {
+              "id": "at-dashboard",
+              "name": "看板搭建",
+              "status": "todo",
+              "owner": "周宁 / 数据组",
+              "due": "2027-01-06",
+              "pos": {
+                "w": [
+                  540,
+                  330
+                ]
+              },
+              "deps": [
+                "at-metric"
+              ],
+              "desc": "把来源、注册、激活与留存串成按周可看的渠道看板。",
+              "next": "口径定稿后先出“来源—周—转化”三张表的最小版本，再补图表。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-13 15:18",
+              "statusChangedAt": "2026-12-13 15:18",
+              "updatedAt": "2026-12-13 15:18",
+              "links": ""
+            },
+            {
+              "id": "at-accept",
+              "name": "验收",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-13",
+              "pos": {
+                "w": [
+                  754,
+                  160
+                ]
+              },
+              "deps": [
+                "at-dashboard"
+              ],
+              "desc": "与增长负责人逐页验收，确认每张图都能回答一个渠道问题。",
+              "next": "验收时带上三个真实渠道案例，逐项核对数字与筛选条件。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-13 15:27",
+              "statusChangedAt": "2026-12-13 15:27",
+              "updatedAt": "2026-12-13 15:27",
+              "links": ""
+            }
+          ]
+        }
+      ],
+      "archivedTasks": []
+    },
+    {
+      "id": "website",
+      "name": "官网改版",
+      "period": "12月8日 — 1月16日",
+      "updated": "12月20日 17:30",
+      "summary": "重写首页叙事与案例库，让第一次到访的客户更快理解我们能做什么。",
+      "tasks": [
+        {
+          "id": "home-narrative",
+          "name": "首页叙事重写",
+          "goal": "用一条清晰的价值主线，重写首页从首屏到行动召唤的叙事。",
+          "due": "2027-01-08",
+          "nodes": [
+            {
+              "id": "hn-audit",
+              "name": "内容盘点",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-10",
+              "pos": {
+                "w": [
+                  106,
+                  252
+                ]
+              },
+              "deps": [],
+              "desc": "梳理现有首页、产品页与销售话术，找出重复和互相矛盾的价值表达。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-09 10:30",
+              "statusChangedAt": "2026-12-09 10:30",
+              "updatedAt": "2026-12-09 10:30",
+              "links": ""
+            },
+            {
+              "id": "hn-outline",
+              "name": "叙事大纲",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-16",
+              "pos": {
+                "w": [
+                  290,
+                  118
+                ]
+              },
+              "deps": [
+                "hn-audit"
+              ],
+              "desc": "确定“问题—做法—证据—行动”的首页主线，并给每屏分配一个信息任务。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-09 10:39",
+              "statusChangedAt": "2026-12-09 10:39",
+              "updatedAt": "2026-12-09 10:39",
+              "links": ""
+            },
+            {
+              "id": "hn-copy",
+              "name": "首屏文案",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  322,
+                  402
+                ]
+              },
+              "deps": [
+                "hn-outline"
+              ],
+              "desc": "重写首屏标题、副标题与主按钮，让访客在 10 秒内理解我们为谁解决什么问题。",
+              "next": "12月23日前完成两版标题，并邀请 5 位非团队同事做一次快速盲测。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-09 10:48",
+              "statusChangedAt": "2026-12-09 10:48",
+              "updatedAt": "2026-12-09 10:48",
+              "links": ""
+            },
+            {
+              "id": "hn-design",
+              "name": "首页设计稿",
+              "status": "todo",
+              "owner": "周宁 / 设计",
+              "due": "2026-12-29",
+              "pos": {
+                "w": [
+                  566,
+                  262
+                ]
+              },
+              "deps": [
+                "hn-copy"
+              ],
+              "desc": "把定稿文案落入首屏与三大能力区，完成桌面端设计稿。",
+              "next": "等首屏文案定稿后开始，优先完成桌面端，再适配移动端。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-09 10:57",
+              "statusChangedAt": "2026-12-09 10:57",
+              "updatedAt": "2026-12-09 10:57",
+              "links": ""
+            },
+            {
+              "id": "hn-review",
+              "name": "评审定稿",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-06",
+              "pos": {
+                "w": [
+                  762,
+                  132
+                ]
+              },
+              "deps": [
+                "hn-design"
+              ],
+              "desc": "与创始人、销售负责人走查设计稿，确认后交付开发。",
+              "next": "提前一天发出评审材料，会上只记录待改项与负责人。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-09 11:06",
+              "statusChangedAt": "2026-12-09 11:06",
+              "updatedAt": "2026-12-09 11:06",
+              "links": ""
+            }
+          ]
+        },
+        {
+          "id": "case-library",
+          "name": "案例库重构",
+          "goal": "把散落的案例整理成可筛选、可复用的内容库。",
+          "due": "2027-01-12",
+          "nodes": [
+            {
+              "id": "cl-audit",
+              "name": "案例盘点",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-09",
+              "pos": {
+                "w": [
+                  110,
+                  260
+                ]
+              },
+              "deps": [],
+              "desc": "整理现有 18 个案例的行业、场景、结果与可公开程度。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-08 15:00",
+              "statusChangedAt": "2026-12-08 15:00",
+              "updatedAt": "2026-12-08 15:00",
+              "links": ""
+            },
+            {
+              "id": "cl-ia",
+              "name": "信息架构",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-22",
+              "pos": {
+                "w": [
+                  310,
+                  392
+                ]
+              },
+              "deps": [
+                "cl-audit"
+              ],
+              "desc": "按行业、场景与结果三种入口，重新定义案例库的导航与筛选。",
+              "next": "先用 5 张旧案例卡片做一次分类验证，再决定第二层筛选是“场景”还是“结果”。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-08 15:09",
+              "statusChangedAt": "2026-12-08 15:09",
+              "updatedAt": "2026-12-08 15:09",
+              "links": ""
+            },
+            {
+              "id": "cl-template",
+              "name": "模板设计",
+              "status": "todo",
+              "owner": "周宁 / 设计",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  540,
+                  140
+                ]
+              },
+              "deps": [
+                "cl-ia"
+              ],
+              "desc": "设计统一案例模板，突出客户问题、做法与可验证的结果。",
+              "next": "等信息架构确认后开始，先做详情页模板，再做列表页。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-08 15:18",
+              "statusChangedAt": "2026-12-08 15:18",
+              "updatedAt": "2026-12-08 15:18",
+              "links": ""
+            },
+            {
+              "id": "cl-migrate",
+              "name": "内容迁移",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-09",
+              "pos": {
+                "w": [
+                  746,
+                  318
+                ]
+              },
+              "deps": [
+                "cl-template"
+              ],
+              "desc": "按新模板迁移并校对 18 个案例，补齐缺图的旧案例。",
+              "next": "迁移前先锁定首批 6 个重点案例，分批完成并逐条校对。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-08 15:27",
+              "statusChangedAt": "2026-12-08 15:27",
+              "updatedAt": "2026-12-08 15:27",
+              "links": ""
+            }
+          ]
+        },
+        {
+          "id": "mobile-review",
+          "name": "移动端走查",
+          "goal": "在真实手机上走通首页、案例库与联系页，修掉会影响转化的体验问题。",
+          "due": "2027-01-09",
+          "nodes": [
+            {
+              "id": "mr-list",
+              "name": "走查清单",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-12",
+              "pos": {
+                "w": [
+                  108,
+                  250
+                ]
+              },
+              "deps": [],
+              "desc": "整理首页、案例库、联系页在手机上的关键路径与验收项。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 09:30",
+              "statusChangedAt": "2026-12-11 09:30",
+              "updatedAt": "2026-12-11 09:30",
+              "links": ""
+            },
+            {
+              "id": "mr-first",
+              "name": "首轮走查",
+              "status": "todo",
+              "owner": "周宁 / 设计",
+              "due": "2026-12-18",
+              "pos": {
+                "w": [
+                  318,
+                  116
+                ]
+              },
+              "deps": [
+                "mr-list"
+              ],
+              "desc": "用 390px 与 360px 两种宽度走一遍完整路径，记录阻断裂点。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 09:39",
+              "statusChangedAt": "2026-12-11 09:39",
+              "updatedAt": "2026-12-11 09:39",
+              "links": ""
+            },
+            {
+              "id": "mr-fix",
+              "name": "问题修复",
+              "status": "todo",
+              "owner": "周宁 / 前端",
+              "due": "2026-12-27",
+              "pos": {
+                "w": [
+                  538,
+                  330
+                ]
+              },
+              "deps": [
+                "mr-first"
+              ],
+              "desc": "修复导航遮挡、案例图裁切和表单键盘遮挡三类问题。",
+              "next": "优先处理阻断提交表单的键盘遮挡，再修视觉裁切。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 09:48",
+              "statusChangedAt": "2026-12-11 09:48",
+              "updatedAt": "2026-12-11 09:48",
+              "links": ""
+            },
+            {
+              "id": "mr-retest",
+              "name": "复测上线",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-05",
+              "pos": {
+                "w": [
+                  754,
+                  160
+                ]
+              },
+              "deps": [
+                "mr-fix"
+              ],
+              "desc": "在真机上复测修复项，确认后合并发布。",
+              "next": "等修复完成后，约产品在 iOS 与 Android 各复测一遍。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-11 09:57",
+              "statusChangedAt": "2026-12-11 09:57",
+              "updatedAt": "2026-12-11 09:57",
+              "links": ""
+            }
+          ]
+        }
+      ],
+      "archivedTasks": []
+    },
+    {
+      "id": "delivery",
+      "name": "客户交付",
+      "period": "12月1日 — 1月20日",
+      "updated": "12月20日 19:30",
+      "summary": "完成青禾保险数据迁移，并做好上线后的回访与验收。",
+      "tasks": [
+        {
+          "id": "migration",
+          "name": "青禾保险数据迁移",
+          "goal": "把历史保单与理赔数据无损迁移到新工作台，并完成双轨核对。",
+          "due": "2026-12-28",
+          "nodes": [
+            {
+              "id": "mg-scope",
+              "name": "迁移范围确认",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-03",
+              "pos": {
+                "w": [
+                  108,
+                  248
+                ]
+              },
+              "deps": [],
+              "desc": "确认首批迁移的保单、理赔与客户资料范围，并标记不迁移的历史附件。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-02 10:00",
+              "statusChangedAt": "2026-12-02 10:00",
+              "updatedAt": "2026-12-02 10:00",
+              "links": ""
+            },
+            {
+              "id": "mg-clean",
+              "name": "数据清洗",
+              "status": "todo",
+              "owner": "周宁 / 数据组",
+              "due": "2026-12-08",
+              "pos": {
+                "w": [
+                  286,
+                  396
+                ]
+              },
+              "deps": [
+                "mg-scope"
+              ],
+              "desc": "去重客户记录、统一日期与金额格式，生成可核对的清洗报告。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-02 10:09",
+              "statusChangedAt": "2026-12-02 10:09",
+              "updatedAt": "2026-12-02 10:09",
+              "links": ""
+            },
+            {
+              "id": "mg-map",
+              "name": "映射校验",
+              "status": "todo",
+              "owner": "周宁 / 数据组",
+              "due": "2026-12-11",
+              "pos": {
+                "w": [
+                  306,
+                  120
+                ]
+              },
+              "deps": [
+                "mg-scope"
+              ],
+              "desc": "把旧系统字段映射到新工作台，抽样 200 条做双向校验。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-02 10:18",
+              "statusChangedAt": "2026-12-02 10:18",
+              "updatedAt": "2026-12-02 10:18",
+              "links": ""
+            },
+            {
+              "id": "mg-rehearsal",
+              "name": "演练迁移",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-17",
+              "pos": {
+                "w": [
+                  532,
+                  270
+                ]
+              },
+              "deps": [
+                "mg-clean",
+                "mg-map"
+              ],
+              "desc": "在预发环境完整演练一次，记录耗时、失败条目和回滚步骤。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-02 10:27",
+              "statusChangedAt": "2026-12-02 10:27",
+              "updatedAt": "2026-12-02 10:27",
+              "links": ""
+            },
+            {
+              "id": "mg-cutover",
+              "name": "正式切换",
+              "status": "todo",
+              "owner": "周宁 / 数据组",
+              "due": "2026-12-24",
+              "pos": {
+                "w": [
+                  760,
+                  128
+                ]
+              },
+              "deps": [
+                "mg-rehearsal"
+              ],
+              "desc": "在周四 22:00 的维护窗口执行正式切换，并在 2 小时内完成首轮核对。",
+              "next": "12月23日 18:00 前冻结旧系统写入，切换前再核对一次 12 条异常记录的修正结果。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-02 10:36",
+              "statusChangedAt": "2026-12-02 10:36",
+              "updatedAt": "2026-12-02 10:36",
+              "links": ""
+            }
+          ]
+        },
+        {
+          "id": "handover",
+          "name": "上线回访与验收",
+          "goal": "收集首批用户的真实反馈，完成上线后的验收闭环。",
+          "due": "2027-01-15",
+          "nodes": [
+            {
+              "id": "ho-guide",
+              "name": "回访提纲",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-15",
+              "pos": {
+                "w": [
+                  110,
+                  252
+                ]
+              },
+              "deps": [],
+              "desc": "围绕首次使用体验、数据核对与待解决问题，准备 6 个开放式问题。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 14:00",
+              "statusChangedAt": "2026-12-14 14:00",
+              "updatedAt": "2026-12-14 14:00",
+              "links": ""
+            },
+            {
+              "id": "ho-calls",
+              "name": "首批回访",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2026-12-29",
+              "pos": {
+                "w": [
+                  314,
+                  384
+                ]
+              },
+              "deps": [
+                "ho-guide"
+              ],
+              "desc": "回访 5 位首批使用者，记录真实阻碍与可复用的经验。",
+              "next": "本周完成 3 位已接通用户的回访，剩余 2 位约在 12月28日。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 14:09",
+              "statusChangedAt": "2026-12-14 14:09",
+              "updatedAt": "2026-12-14 14:09",
+              "links": ""
+            },
+            {
+              "id": "ho-list",
+              "name": "问题清单",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-06",
+              "pos": {
+                "w": [
+                  548,
+                  150
+                ]
+              },
+              "deps": [
+                "ho-calls"
+              ],
+              "desc": "把回访中发现的问题按影响范围与紧急程度整理成清单。",
+              "next": "每完成一次回访当天补录问题，避免周五集中回忆。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 14:18",
+              "statusChangedAt": "2026-12-14 14:18",
+              "updatedAt": "2026-12-14 14:18",
+              "links": ""
+            },
+            {
+              "id": "ho-accept",
+              "name": "验收归档",
+              "status": "todo",
+              "owner": "周宁",
+              "due": "2027-01-13",
+              "pos": {
+                "w": [
+                  764,
+                  320
+                ]
+              },
+              "deps": [
+                "ho-list"
+              ],
+              "desc": "与客户确认验收范围，归档交付文档与回访结论。",
+              "next": "提前准备验收清单，把未关闭问题逐项标明负责人和时间。",
+              "waiting": "",
+              "impact": "",
+              "createdAt": "2026-12-14 14:27",
+              "statusChangedAt": "2026-12-14 14:27",
+              "updatedAt": "2026-12-14 14:27",
+              "links": ""
+            }
+          ]
+        }
+      ],
+      "archivedTasks": []
+    }
+  ],
+  "archivedGroups": []
+}

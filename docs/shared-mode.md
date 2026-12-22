@@ -34,7 +34,7 @@ Cloudflare Tunnel 或 Tailscale Funnel（固定 HTTPS 地址）
    - 可以把整个项目放到仓库根目录，Pages 的 Source 选 `Deploy from a branch` → `main` → `/ (root)`。
    - `server/data/` 已在 `.gitignore` 里（数据库和访问密钥），**不要提交它**。
 3. **在电脑上启动服务**（见下一节）。第一次启动会生成：
-   - `server/data/board.sqlite`：看板数据库，包含初始演示内容以及之后的所有保存版本；
+   - `server/data/board.sqlite`：看板数据库，包含当前工作清单（A–G 42 项）以及之后的所有保存版本；
    - `server/data/access-key.txt`：**可编辑链接**的访问密钥；
    - `server/data/view-key.txt`：**只读查看链接**的访问密钥（两把密钥自动生成且不同）。
 4. **配置 HTTPS 隧道**（Tailscale Funnel 或 Cloudflare Tunnel，二选一，见下文），拿到一个固定的 `https://…` 地址。
@@ -172,7 +172,7 @@ node server/workday.mjs
   node server/restore.mjs --to 12
   ```
   `--to` 会把第 12 个版本的内容保存成一个新的最新版本（历史不会被删除），所有打开的页面下一次轮询会读到恢复后的内容。
-- 不要提交 `server/data/`。如果误删这个目录，下一次启动会用 `server/seed-board.json` 重新建一个只有初始演示数据的看板；密钥也会重新生成。
+- 不要提交 `server/data/`。如果误删这个目录，下一次启动会用 `server/seed-board.json` 重新建一个包含当前 A–G 42 项任务的看板；密钥也会重新生成。旧演示看板只保留在 `server/tests/fixture-board.json` 供 Node/共享 E2E 测试使用（通过 `seedPath` / `STARMAP_SEED_PATH`），不会回到线上看板。
 - 已知边界：单机 SQLite，无账号体系；访问控制是“链接里的密钥”，只有编辑/只读两级，不能逐人撤销或识别是谁编辑。可编辑链接的持有人都可以编辑，只读链接只可查看；下线即不可读、不可改。没有下班快照，也没有云备份，电脑硬盘损坏只能靠你自己做的备份恢复。
 - 保存大小：HTTP 请求体上限 2,000,000 字节；看板 JSON 序列化后上限 1,500,000 字节。超限时服务端返回 413 `board_too_large`，页面会显示“看板内容超过了大小上限”的专门提示，不会进入无限自动重试；点“重新连接”会放弃未保存的超大修改并载入服务器上的最新版本。
 
