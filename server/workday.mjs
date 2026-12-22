@@ -3,7 +3,9 @@
  * local board server + no-account Cloudflare quick tunnel + auto-publish the
  * HTTPS tunnel address into config.js, then wait for GitHub Pages to serve it.
  * The tunnel URL is random each time cloudflared starts, so config.js is
- * committed to the repository whenever it changes.
+ * committed to the repository whenever it changes. A watchdog recreates an
+ * expired quick tunnel (Cloudflare may retire these after roughly a day) and
+ * republishes config.js without touching the users' #key share links.
  */
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -25,8 +27,12 @@ let serverProc = null;
 let tunnelProc = null;
 let tunnelUrl = null;
 let shuttingDown = false;
-let resolveTunnelUrl;
-const tunnelUrlPromise = new Promise((resolve) => { resolveTunnelUrl = resolve; });
+let tunnelUrlPromise = null;
+let resolveTunnelUrl = null;
+let rotatingTunnel = false;
+let watchdogTimer = null;
+let watchdogBusy = false;
+let watchdogFailures = 0;
 
 async function fetchWithTimeout(url, timeoutMs = 9000, options = {}) {
   const controller = new AbortController();
@@ -90,16 +96,20 @@ function cleanLine(line) {
 }
 
 function startTunnel() {
+  tunnelUrl = null;
+  tunnelUrlPromise = new Promise((resolve) => { resolveTunnelUrl = resolve; });
   const logPath = path.join(DATA_DIR, 'tunnel.log');
   fs.appendFileSync(logPath, `\n--- ${new Date().toISOString()} ---\n`);
-  tunnelProc = spawn(CLOUDFLARED, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], {
+  const proc = spawn(CLOUDFLARED, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], {
     cwd: ROOT, env: process.env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true
   });
+  tunnelProc = proc;
   let firstUrlPrinted = false;
   const consume = (chunk) => {
     const line = cleanLine(chunk.toString('utf8'));
     if (!line) return;
     fs.appendFileSync(logPath, line + '\n');
+    if (tunnelProc !== proc) return;
     if (!tunnelUrl) {
       const match = line.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
       if (match) {
@@ -111,14 +121,16 @@ function startTunnel() {
       console.log(`[tunnel] ${line}`);
       if (/trycloudflare\.com/.test(line)) firstUrlPrinted = true;
     }
-  };
-  readline.createInterface({ input: tunnelProc.stdout }).on('line', consume);
-  readline.createInterface({ input: tunnelProc.stderr }).on('line', consume);
-  tunnelProc.on('exit', (code) => {
-    if (!shuttingDown) {
-      log(`隧道进程已退出（${code}）。页面会显示离线；重新运行本脚本即可。`);
-      void shutdown(1);
+    if (/Tunnel not found/i.test(line) && !rotatingTunnel) {
+      void rotateTunnel('cloudflared 报告 Tunnel not found');
     }
+  };
+  readline.createInterface({ input: proc.stdout }).on('line', consume);
+  readline.createInterface({ input: proc.stderr }).on('line', consume);
+  proc.on('exit', (code) => {
+    if (shuttingDown || tunnelProc !== proc) return;
+    log(`隧道进程已退出（${code}），正在自动重建…`);
+    void rotateTunnel('cloudflared 进程退出');
   });
 }
 
@@ -200,9 +212,85 @@ async function waitForPages(url, timeoutMs = 240000) {
   throw new Error(`GitHub Pages 还没显示新的隧道地址（${last}）。可在 GitHub 仓库的 Actions / Pages 页面查看部署状态。`);
 }
 
+async function publishUrl(url) {
+  const changed = writeConfig(url);
+  if (changed) {
+    publishConfig();
+    log('GitHub Pages 正在发布新隧道地址（一般需要几十秒到几分钟）…');
+    await waitForPages(url);
+    log('GitHub Pages 已显示新的后端地址。');
+  } else {
+    log('config.js 已指向当前隧道，无需推送。');
+  }
+}
+
+async function rotateTunnel(reason) {
+  if (shuttingDown || rotatingTunnel) return;
+  rotatingTunnel = true;
+  watchdogFailures = 0;
+  log(`公网隧道不可用（${reason}），正在自动新建隧道并更新 GitHub Pages…`);
+  const oldProc = tunnelProc;
+  tunnelProc = null;
+  if (oldProc && oldProc.exitCode === null) {
+    try { oldProc.kill(); } catch (error) { /* ignore */ }
+  }
+  let attempt = 0;
+  while (!shuttingDown) {
+    attempt += 1;
+    try {
+      startTunnel();
+      const url = await waitForTunnelUrl();
+      log(`新公网后端地址：${url}`);
+      await waitForPublicHealth(url);
+      await publishUrl(url);
+      log('隧道已自动恢复，GitHub Pages 已更新；分享链接不变（刷新页面即可）。');
+      rotatingTunnel = false;
+      return;
+    } catch (error) {
+      log(`自动重建隧道第 ${attempt} 次失败：${error.message}`);
+      const failedProc = tunnelProc;
+      tunnelProc = null;
+      if (failedProc && failedProc.exitCode === null) {
+        try { failedProc.kill(); } catch (killError) { /* ignore */ }
+      }
+      await sleep(5000);
+    }
+  }
+  rotatingTunnel = false;
+}
+
+function startWatchdog() {
+  if (watchdogTimer) clearInterval(watchdogTimer);
+  watchdogTimer = setInterval(async () => {
+    if (shuttingDown || rotatingTunnel || watchdogBusy || !tunnelUrl) return;
+    watchdogBusy = true;
+    const checkingUrl = tunnelUrl;
+    try {
+      const response = await fetchWithTimeout(`${checkingUrl}/api/health`, 9000, { headers: { Accept: 'application/json' } });
+      if (checkingUrl !== tunnelUrl) return;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!data || !data.ok || data.service !== 'starmap-board') throw new Error('健康检查内容不对');
+      watchdogFailures = 0;
+    } catch (error) {
+      if (checkingUrl !== tunnelUrl) return;
+      watchdogFailures += 1;
+      log(`公网隧道健康检查失败 ${watchdogFailures}/2：${error.message}`);
+      if (watchdogFailures >= 2) {
+        watchdogFailures = 0;
+        void rotateTunnel('连续两次公网健康检查失败');
+      }
+    } finally {
+      watchdogBusy = false;
+    }
+  }, 15000);
+  if (typeof watchdogTimer.unref === 'function') watchdogTimer.unref();
+}
+
 async function shutdown(code = 0) {
   if (shuttingDown) return;
   shuttingDown = true;
+  if (watchdogTimer) clearInterval(watchdogTimer);
   log('正在停止本机服务和隧道…');
   try { if (tunnelProc && tunnelProc.exitCode === null) tunnelProc.kill(); } catch (error) { /* ignore */ }
   try { if (serverProc && serverProc.exitCode === null) serverProc.kill(); } catch (error) { /* ignore */ }
@@ -235,15 +323,7 @@ async function main() {
   await waitForPublicHealth(url);
   log('公网后端已经可达。');
 
-  const changed = writeConfig(url);
-  if (changed) {
-    publishConfig();
-    log('GitHub Pages 正在发布新隧道地址（一般需要几十秒到几分钟）…');
-    await waitForPages(url);
-    log('GitHub Pages 已显示新的后端地址。');
-  } else {
-    log('config.js 已指向当前隧道，无需推送。');
-  }
+  await publishUrl(url);
   const editLink = `${PAGES_URL}#key=${encodeURIComponent(accessKey)}`;
   const viewLink = `${PAGES_URL}#key=${encodeURIComponent(viewKey)}`;
   fs.writeFileSync(path.join(DATA_DIR, 'edit-link.txt'), editLink + '\n', 'utf8');
@@ -266,6 +346,7 @@ async function main() {
   console.log('  下班：直接关闭本窗口或关机；页面会显示“共享看板暂时离线”。');
   console.log('  下次上班：双击 start-shared-workday.cmd，脚本会换新隧道并自动更新 Pages。');
   console.log('============================================================');
+  startWatchdog();
 }
 
 process.on('SIGINT', () => { void shutdown(0); });

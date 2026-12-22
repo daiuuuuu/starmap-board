@@ -69,6 +69,7 @@
 
 - **启动**：`node server/server.mjs`（或 `server/start-board.cmd`）。Node 22.13+（本机用 Node 24），无需安装依赖；首次启动会在 `server/data/` 生成 SQLite 数据库、可编辑密钥 `access-key.txt` 和只读密钥 `view-key.txt`。
 - **一键上线**：`start-shared-workday.cmd` 会启动后端 + `cloudflared` 临时隧道，用当前登录的 GitHub 凭据推送 `config.js` 的新 `apiBase`，等 GitHub Pages 生效后打印两条共享链接（并保存到 `server/data/edit-link.txt` / `view-link.txt`）。Cloudflare 临时隧道每次启动地址会变，所以每天/每次重启要跑这个脚本；它只接受本机请求，不需要 Cloudflare 账号，也不开路由器端口。首次运行会把 `cloudflared.exe` 下载到 gitignored 的 `server/data/`。
+- **隧道自愈**：workday 脚本运行期间每 15 秒检查一次公网 `/api/health`。Cloudflare Quick Tunnel 不是长期保证的隧道：约一天后可能被回收（cloudflared 报 `Tunnel not found`）或进程退出；脚本会立即/连续两次检查失败后自动新建一条 Quick Tunnel，再把新地址写进 `config.js`、提交推送并等待 GitHub Pages 生效，分享链接保持不变（刷新页面即可恢复）。只有关闭窗口、关机、电脑休眠或本机服务退出时才需要重新双击启动脚本。
 - **访问控制**：密钥只放在分享链接的 `#key=…` 里，前端通过 `X-Board-Key` 请求头发给本机后端；`config.js` 只填 HTTPS 隧道的 `apiBase`。可编辑链接拿到即可看和改；只读链接只可看，服务端按角色（`role: "edit" | "view"`）拒绝用只读密钥写入（403 `read_only`）。两条链接都要求查看看板；这不是登录账号，只是链接级权限。
 - **日常**：上班保持电脑唤醒、服务和隧道在线；下班直接关机。晚上/周末或服务停掉时，页面显示“共享看板暂时离线”，不读取旧数据，也不能编辑。不做只读快照。
 - **数据**：看板内容、拖动位置、归档、历史版本都在 `server/data/board.sqlite`。每次保存生成一个新版本（保留最近 2000 个），可用 `node server/restore.mjs --list` / `--to <版本号>` 恢复。`server/data/` 已在 `.gitignore`，**不要提交**。
@@ -204,5 +205,5 @@ node --test server/tests/server.test.mjs
 
 1. **已完成**：仓库已推送、Pages 已开启；登录后自启动快捷方式与桌面快捷方式已创建；`start-shared-workday.cmd` 自动换隧道并更新 Pages。
 2. **备份习惯**：定期复制 `server/data/`；可用 `node server/restore.mjs --list/--to` 回滚最近 2000 个版本。
-3. **稳定性升级（可选）**：当前一键脚本用的是无需账号的 Cloudflare Quick Tunnel，隧道地址每次启动都可能变化，脚本会自动提交到 `config.js` 并等待 Pages 部署；如要永久固定地址，可后续配 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。GitHub 凭据目前来自这台电脑已登录的 `gh`；不要在未登录的电脑上双击脚本后期待自动推送。
+3. **稳定性说明**：当前一键脚本用的是无需账号的 Cloudflare Quick Tunnel。它的地址每次启动都可能变化，且临时隧道可能在约一天后被 Cloudflare 回收（2026-12-22 早上发生过一次）；现在 workday 有看门狗，会自动重建隧道、更新 `config.js` 并等 Pages 生效，分享链接不变，期间可能短暂离线 1–3 分钟。需要刷新页面让已打开的标签重新读取 `config.js`。如要永久固定地址，可后续配 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。GitHub 凭据目前来自这台电脑已登录的 `gh`；不要在未登录的电脑上双击脚本后期待自动推送。
 4. **后续可以再加**：个人账号/成员级权限、在线用户、云端备份。这些不在当前约定范围内。

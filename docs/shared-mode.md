@@ -98,6 +98,8 @@ node server/workday.mjs
 注意：
 
 - Quick Tunnel 的地址**每次重启都可能变化**；这是不用注册账号的代价。脚本自动更新 `config.js` 并推送，但 GitHub Pages 部署需要几十秒到几分钟；之后等它打印“已上线”再发链接。浏览器如果刚打开过旧配置，刷新一次即可。
+- **自动自愈**：Quick Tunnel 是临时隧道，Cloudflare 可能在约一天后回收（日志出现 `Tunnel not found`），或 cloudflared 进程退出。workday 脚本每 15 秒检查公网 `/api/health`：日志出现 `Tunnel not found`（或进程退出）会立即重建；连续两次健康检查失败（约 30 秒）也会重建。重建后脚本重新写 `config.js`、`git push` 并等 GitHub Pages 生效；分享链接的 `#key=` 两把密钥不变，但已打开的标签页需要刷新才会读新的 `apiBase`。期间会短暂离线 1–3 分钟。
+- 如果 `Tunnel not found` 后脚本的输出显示“自动重建隧道第 N 次失败”，通常是本机到 GitHub/Cloudflare 的网络暂时断了；脚本会在网络恢复后继续重试，不需要重新发链接。
 - 自动推送依赖这台电脑上 `gh auth login` 的 Git 凭据（当前已登录 `daiuuuuu`）以及仓库 `origin` 的写权限。换电脑、把项目拷走后，需要先 `gh auth login` 或手动配置 Git 凭据。
 - Quick Tunnel 适合我们这种“上班时开着、下班关掉”的个人共享；如果某天 `trycloudflare.com` 网络不稳定，可升级为下面带账号的 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。
 - 这个脚本只负责“上班启动”。下班直接关窗口/关机。下一次上班再双击，它会用新地址重新部署并打印新链接（分享链接的 `#key=` 不变）。

@@ -72,6 +72,7 @@ web
 ### 部署状态与剩余边界
 
 - 已部署：GitHub 仓库 `daiuuuuu/starmap-board`（public）与 GitHub Pages `https://daiuuuuu.github.io/starmap-board/`；工作日启动脚本 `server/workday.mjs` 负责本机后端 + Cloudflare Quick Tunnel，并把每次新的隧道地址自动写入 `config.js` 后推送。登录自启动与桌面快捷方式已在本机创建。具体操作见 `docs/shared-mode.md`。
+- 运行事实（2026-12-22）：Quick Tunnel 可能在约一天后被 Cloudflare 回收（出现 `Tunnel not found`）导致页面离线；workday 已加入看门狗（15 秒健康检查；日志出现失效立即重建、连续两次失败也重建），自动重新创建隧道并推送新的 `config.js`，分享链接密钥不变，期间短暂离线约 1–3 分钟。
 - 个人账号、成员级权限、在线协作光标/通知、云端备份与自动异地容灾未实现（链接级只读已实现，见第十二轮）。
 - 访问密钥按角色分为编辑（`access-key.txt`）与只读（`view-key.txt`），可分别删除并重启实现轮换；没有逐人权限、账号或操作审计。服务端没有内置速率限制，隧道与电脑安全边界由所有者负责。
 - 共享模式不会在下班后提供只读快照；旧浏览器缓存或静态演示数据不应被当作最新看板（共享页有离线门）。
