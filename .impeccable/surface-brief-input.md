@@ -141,3 +141,9 @@
 - 已通过编辑链接 API PUT 新 board（revision 8→9）：7 个组 A–G、42 个任务、每个任务 1 个同名起始节点（全部 todo/未分配/空日期），旧 8 个任务和归档清空。组名、任务名保留编号；组说明取破折号后文字；任务标题原样保留（含 B2 括号说明等）。旧 board JSON 备份在 `server/data/board-backup-before-ag-tasks.json`；SQLite 历史仍保留。
 - `server/seed-board.json` 替换为新数据；旧演示种子移至 `server/tests/fixture-board.json`，Node 测试以 `seedPath`、shared E2E 以 `STARMAP_SEED_PATH` 继续用 fixture，149/9/20 计数不变。`server/app.mjs` 支持 `STARMAP_SEED_PATH`。
 - 共享模式（edit 与 view）隐藏 `.sample-tag`（旧“示例数据 · Sample”），星图角标改为“工作星群 · Work map”；本地 demo 保持示例标签与旧演示节点（149 测试所依赖）。新 board 首屏截图 `docs/preview-new-tasks-board.png`；view 链接仍只读。没有新设计 token/组件；数据变更。
+
+## 十四轮：从会话记录回填任务过程（数据整理，无 UI/设计变更）
+- 用户问能否看到其他会话并希望把“没有过程”的任务补齐。可读取本机 `~/.dsh/sessions`（541 份日志；重点 91 个业务主会话，并补读 default-workspace 零散会话）和 WorkBuddy `.workbuddy/extract/` 24 份萃取摘要；未读本机之外的聊天/邮箱。
+- 通过可编辑密钥 PUT：revision 9→10（初版叠加）→11（5 节点内缩布局）→12（只修证据路径）；42 任务由 42 个同名起始节点扩展为 182 个过程节点，3–5 个/任务；141 done / 15 doing / 7 blocked / 19 todo。所有节点 `createdAt` 取会话/文件日期，`statusChangedAt` 统一 2026-12-22 10:53，owner 周宁。默认选中逻辑（blocked→doing→todo→首个）会自动展示当前待办/卡点；桌面 42 个任务逐一点过无节点重叠/越界。
+- 内容结构：`server/seed-board.json` 更新，新增 `docs/session-process-enrichment-2026-12-22.md`（来源会话、42 行任务过程链、边界说明）；旧看板与单节点版备份在 gitignored `server/data/`。`README.md` 已链接。任务状态、数字与日期为按证据的初步标注，所有内容可在看板直接改。
+- 文档补充：PRODUCT 第十四轮、README、surface brief（本段）。未改 UI/CSS；`docs/preview-new-tasks-board.png` 更新为 4 节点过程版首屏。测试辅助旧演示 fixture 不变，149/9/20 记录沿用（本轮未改代码逻辑，未重跑完整测试）。
