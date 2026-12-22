@@ -648,7 +648,8 @@ const USER = '孔得宇';
     suppressClick: false,
     inlineEdit: null,
     navMenuTrigger: null,
-    groupSummaryEdit: null
+    groupSummaryEdit: null,
+    renameTaskTarget: null
   };
   let lastNarrowMode = isNarrow();
   let stageObserver = null;
@@ -676,6 +677,8 @@ const USER = '孔得宇';
   const nodeForm = $('#nodeForm');
   const taskDialog = $('#taskDialog');
   const taskForm = $('#taskForm');
+  const renameTaskDialog = $('#renameTaskDialog');
+  const renameTaskForm = $('#renameTaskForm');
   const groupDialog = $('#groupDialog');
   const groupForm = $('#groupForm');
   const navMenu = $('#navMenu');
@@ -979,6 +982,12 @@ const USER = '孔得宇';
     return 130 + Math.max(0, task.nodes.length - 1) * 82;
   }
 
+  function taskRenameButton(groupId, taskId, taskName) {
+    return `<button type="button" class="task-rename-btn" data-rename-task data-rename-group-id="${esc(groupId)}" data-rename-task-id="${esc(taskId)}" aria-label="重命名任务：${esc(taskName)}" title="重命名任务">
+      <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+    </button>`;
+  }
+
   function nodePositionStyle(task, node, index) {
     if (isNarrow()) {
       if (node.pos && Array.isArray(node.pos.m) && node.pos.m.length === 2) {
@@ -1009,6 +1018,7 @@ const USER = '孔得宇';
             <h2 class="map-task-name" title="${esc(task.name)}">${esc(task.name)}</h2>
             <span class="map-task-count">已完成 0 / 0</span>
           </div>
+          ${taskRenameButton(group.id, task.id, task.name)}
           <button type="button" class="new-node-btn" data-open-new-node>
             <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建节点
           </button>
@@ -1038,6 +1048,7 @@ const USER = '孔得宇';
           <h2 class="map-task-name" title="${esc(task.name)}">${esc(task.name)}</h2>
           <span class="map-task-count">已完成 ${stats.counts.done} / ${stats.total}</span>
         </div>
+        ${taskRenameButton(group.id, task.id, task.name)}
         ${group.tasks.length ? `<button type="button" class="new-node-btn" data-open-new-node>
           <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建节点
         </button>` : ''}
@@ -1537,6 +1548,7 @@ const USER = '孔得宇';
       const complete = taskIsComplete(task);
       html = `
         <div class="nav-menu-head">任务<strong>${esc(task.name)}</strong></div>
+        ${navMenuButton({ action: 'rename-task', label: '重命名任务', hint: '只改名称，节点与进度不变', groupId, taskId })}
         ${navMenuButton({ action: 'archive-task', label: '归档任务', hint: complete ? '移入「已归档」，可随时恢复' : '', disabled: !complete, groupId, taskId })}
         ${complete ? '' : '<p class="nav-menu-note">所有节点完成后可归档。删除不受状态限制。</p>'}
         ${navMenuButton({ action: 'delete-task', label: '删除任务', hint: '永久删除，无法恢复', danger: true, groupId, taskId })}`;
@@ -1755,6 +1767,7 @@ const USER = '孔得宇';
     if (!action) return;
     closeNavMenu({ restoreFocus: false });
     if (action === 'archive-task') archiveTask(groupId, taskId);
+    else if (action === 'rename-task') openRenameTaskDialog(groupId, taskId);
     else if (action === 'archive-group') archiveGroup(groupId);
     else if (action === 'restore-task') restoreTask(groupId, taskId);
     else if (action === 'restore-group') restoreGroup(groupId);
@@ -2268,6 +2281,79 @@ const USER = '孔得宇';
     showToast('分组已创建 · 在左侧点击「新建任务」开始填充');
   }
 
+  /* ---------- Rename task dialog ---------- */
+  function clearRenameTaskErrors() {
+    $('#renameTaskNameError').textContent = '请填写任务名称。';
+    $('#renameTaskNameError').hidden = true;
+    $('#renameTaskName').removeAttribute('aria-invalid');
+  }
+
+  function openRenameTaskDialog(groupId, taskId) {
+    if (isReadOnlyView()) return;
+    const group = state.groups.find((item) => item.id === groupId);
+    const task = group && group.tasks.find((item) => item.id === taskId);
+    if (!group || !task) return;
+    ephemeral.renameTaskTarget = { groupId: group.id, taskId: task.id };
+    $('#renameTaskName').value = task.name;
+    clearRenameTaskErrors();
+    if (!renameTaskDialog.open) renameTaskDialog.showModal();
+    requestAnimationFrame(() => {
+      const input = $('#renameTaskName');
+      input.focus();
+      input.select();
+    });
+  }
+
+  function handleRenameTaskSubmit(event) {
+    event.preventDefault();
+    clearRenameTaskErrors();
+    const input = $('#renameTaskName');
+    const name = input.value.trim();
+    if (!name) {
+      $('#renameTaskNameError').hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    if (name.length > 100) {
+      $('#renameTaskNameError').textContent = '任务名称最多 100 个字符。';
+      $('#renameTaskNameError').hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    const target = ephemeral.renameTaskTarget;
+    if (!target) {
+      renameTaskDialog.close();
+      return;
+    }
+    const group = state.groups.find((item) => item.id === target.groupId);
+    const task = group && group.tasks.find((item) => item.id === target.taskId);
+    if (!group || !task) {
+      renameTaskDialog.close();
+      return;
+    }
+    if (name === task.name) {
+      renameTaskDialog.close();
+      return;
+    }
+    const sameTask = state.selectedGroupId === group.id && state.selectedTaskId === task.id;
+    task.name = name;
+    touchGroup(group);
+    if (!sameTask) {
+      state.selectedGroupId = group.id;
+      state.selectedTaskId = task.id;
+      state.selectedNodeId = defaultSelectionForTask(task);
+    }
+    ephemeral.inlineEdit = null;
+    ephemeral.renameTaskTarget = null;
+    saveState();
+    renameTaskDialog.close();
+    renderAll();
+    focusCurrentNavSelection();
+    showToast('任务名称已保存');
+  }
+
   /* ---------- Rail ---------- */
   function isMobileRail() {
     return window.matchMedia('(max-width: 980px)').matches;
@@ -2474,7 +2560,7 @@ const USER = '孔得宇';
   function showSharedGate(kind) {
     // Native modal dialogs sit in the top layer above any z-index. A network
     // failure must not leave one interactive while the whole board is locked.
-    for (const dialog of [nodeDialog, taskDialog, groupDialog]) {
+    for (const dialog of [nodeDialog, taskDialog, renameTaskDialog, groupDialog]) {
       if (dialog.open) dialog.close();
     }
     const copy = {
@@ -3004,6 +3090,11 @@ const USER = '孔得宇';
       selectNode(nodeButton.dataset.nodeId, null, 'map');
       return;
     }
+    const renameButton = event.target.closest('[data-rename-task]');
+    if (renameButton) {
+      openRenameTaskDialog(renameButton.dataset.renameGroupId, renameButton.dataset.renameTaskId);
+      return;
+    }
     if (event.target.closest('[data-open-new-node]')) openNodeDialog();
   });
 
@@ -3170,7 +3261,7 @@ const USER = '孔得宇';
   $$('[data-close-dialog]').forEach((button) => {
     button.addEventListener('click', () => button.closest('dialog').close());
   });
-  [nodeDialog, taskDialog, groupDialog].forEach((dialog) => {
+  [nodeDialog, taskDialog, renameTaskDialog, groupDialog].forEach((dialog) => {
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
@@ -3182,7 +3273,17 @@ const USER = '孔得宇';
   });
   $('#nodeForm').addEventListener('submit', handleNodeSubmit);
   $('#taskForm').addEventListener('submit', handleTaskSubmit);
+  $('#renameTaskForm').addEventListener('submit', handleRenameTaskSubmit);
   $('#groupForm').addEventListener('submit', handleGroupSubmit);
+  renameTaskDialog.addEventListener('close', () => {
+    const target = ephemeral.renameTaskTarget;
+    ephemeral.renameTaskTarget = null;
+    if (!target) return;
+    requestAnimationFrame(() => {
+      const navTask = document.querySelector(`.nav-task[data-nav-task-id="${cssEscape(target.taskId)}"]`);
+      if (navTask && navTask.isConnected) navTask.focus({ preventScroll: true });
+    });
+  });
   $('#nodeTitle').addEventListener('input', () => {
     if (!$('#nodeTitleError').hidden) {
       $('#nodeTitleError').hidden = true;
@@ -3193,6 +3294,11 @@ const USER = '孔得宇';
     if (!$('#taskNameError').hidden) {
       $('#taskNameError').hidden = true;
       $('#taskName').removeAttribute('aria-invalid');
+    }
+  });
+  $('#renameTaskName').addEventListener('input', () => {
+    if (!$('#renameTaskNameError').hidden) {
+      clearRenameTaskErrors();
     }
   });
   $('#groupName').addEventListener('input', () => {

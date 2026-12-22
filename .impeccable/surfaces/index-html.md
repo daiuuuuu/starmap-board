@@ -158,3 +158,10 @@ related_targets: []
 - 2026-12-22 用户要求“负责人全部换成孔得宇”：通过编辑链接 API 将 182 个节点 owner 全部由周宁改为孔得宇（revision 13→14），保留用户自己刚改的 A1 末节点 status=blocked 与 group A updated=刚刚；`server/seed-board.json` 同步；预览图重拍显示孔得宇。
 
 - 2026-12-22 用户补充“负责人默认是孔得宇”：`app.js` 的 `USER` 常量改为 `孔得宇`（新建节点表单 `#nodeOwner` 默认值、新建任务模板节点 owner、空负责人回退均走此常量），`index.html` `#nodeOwner` placeholder 同步；回归 149/149、20/20，浏览器实测新建节点默认负责人显示孔得宇。原演示种子里的字面量「周宁 / 数据组」等仍为 demo fixture；线上 182 节点全部已是孔得宇。
+
+## 十五轮：任务名称可重命名
+- 用户：“任务名称也要能重命名”。不新增视觉体系：沿用 native `<dialog>` + `.sheet-dialog` 表单、现有 `btn`/`icon-btn`/`field-error` 与墨色 HUD 风格。
+- 入口两处：① 任务行「⋯」菜单第一项 `navMenuButton({action:'rename-task', label:'重命名任务', hint:'只改名称，节点与进度不变'})`；② 星图标题栏 `.map-head` 中新增 28px `.task-rename-btn` 铅笔按钮（`i-edit` 新 SVG symbol，1.8 描边；`aria-label="重命名任务：<task>"`，`title="重命名任务"`，与“新建节点”并排、`map-task-head` 之后）。空任务标题栏也提供。只读模式 CSS 隐藏 `.task-rename-btn` 并 guard。
+- 弹窗 `#renameTaskDialog`：标题「重命名任务」、说明「只改任务名称，任务里的节点、负责人和进度不受影响。」、`#renameTaskName` 预填并全选（maxlength=100 与 server 上限一致）、取消 / 保存名称；空白校验显示 `#renameTaskNameError` “请填写任务名称。”并 `aria-invalid`，输入即清除；等值保存直接关闭不写。原生 dialog 的 Esc、backdrop、`data-close-dialog` 统一生效；`showSharedGate` 和 backdrop 关闭列表都纳入 `renameTaskDialog`；取消关闭后焦点回到对应 `.nav-task`。
+- 保存：`handleRenameTaskSubmit` → `task.name=name`、`touchGroup(group)`、`saveState()`（shared 时 queue 到 `/api/board`；冲突合并按 task id 保留改名）、`renderAll()`、`focusCurrentNavSelection()`、toast “任务名称已保存”；若从非选中任务菜单改名，会切到该任务并默认选中 blocked/doing/todo 节点。不改节点/状态/负责人/时间。
+- 验证：149/149 demo、20/20 shared 全量回归通过；手动 Playwright 在本地演示和临时共享栈测过：标题栏按钮打开预填弹窗、空值拦截、菜单改名同步左栏+标题+server、再次通过菜单还原、reload 持久化、只读链接无入口；320–768 响应式布局测试仍通过。未改线上 board 数据（用户 14:00 前的编辑保持）。
