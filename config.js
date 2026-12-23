@@ -7,5 +7,5 @@
  * 不需要在这里写访问密钥：秘密放在分享链接的 #key=… 里，不会发送给 GitHub。
  */
 window.STARMAP_CONFIG = {
-  apiBase: "https://thousands-unable-usually-acoustic.trycloudflare.com"
+  apiBase: "https://healthy-interim-alcohol-cleveland.trycloudflare.com"
 };
