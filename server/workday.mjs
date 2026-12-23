@@ -171,14 +171,19 @@ function startTunnel() {
   });
   tunnelProc = proc;
   let firstUrlPrinted = false;
+  let quickTunnelAnnounced = false;
   const consume = (chunk) => {
     const line = cleanLine(chunk.toString('utf8'));
     if (!line) return;
     fs.appendFileSync(logPath, line + '\n');
     if (tunnelProc !== proc) return;
-    if (!tunnelUrl) {
+    // Only the URL in cloudflared's "Your quick Tunnel has been created" block is
+    // the public tunnel. API error messages can contain api.trycloudflare.com too,
+    // which is not a tunnel and must never be published to config.js.
+    if (/Your quick Tunnel has been created!/i.test(line)) quickTunnelAnnounced = true;
+    if (!tunnelUrl && quickTunnelAnnounced) {
       const match = line.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
-      if (match) {
+      if (match && !/^https:\/\/api\./i.test(match[0])) {
         tunnelUrl = match[0];
         resolveTunnelUrl(tunnelUrl);
       }
@@ -195,6 +200,10 @@ function startTunnel() {
   readline.createInterface({ input: proc.stderr }).on('line', consume);
   proc.on('exit', (code) => {
     if (shuttingDown || tunnelProc !== proc) return;
+    if (!tunnelUrl) {
+      if (resolveTunnelUrl) resolveTunnelUrl(null);
+      return;
+    }
     log(`隧道进程已退出（${code}），正在自动重建…`);
     void rotateTunnel('cloudflared 进程退出');
   });
@@ -205,7 +214,11 @@ async function waitForTunnelUrl(timeoutMs = 70000) {
   const timeout = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new Error('等待 cloudflared 分配 HTTPS 地址超时')), timeoutMs);
   });
-  try { return await Promise.race([tunnelUrlPromise, timeout]); } finally { clearTimeout(timer); }
+  try {
+    const url = await Promise.race([tunnelUrlPromise, timeout]);
+    if (!url) throw new Error('cloudflared 在分配隧道地址前退出');
+    return url;
+  } finally { clearTimeout(timer); }
 }
 
 async function waitForPublicHealth(url, timeoutMs = 120000) {
@@ -301,6 +314,7 @@ async function rotateTunnel(reason) {
     try { oldProc.kill(); } catch (error) { /* ignore */ }
   }
   let attempt = 0;
+  let retryDelay = 5000;
   while (!shuttingDown) {
     attempt += 1;
     try {
@@ -319,7 +333,8 @@ async function rotateTunnel(reason) {
       if (failedProc && failedProc.exitCode === null) {
         try { failedProc.kill(); } catch (killError) { /* ignore */ }
       }
-      await sleep(5000);
+      await sleep(retryDelay);
+      retryDelay = Math.min(Math.round(retryDelay * 1.6), 60000);
     }
   }
   rotatingTunnel = false;
