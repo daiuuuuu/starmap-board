@@ -101,6 +101,8 @@ node server/workday.mjs
 - **重复启动自动接管**：如果双击启动时 `127.0.0.1:8787` 已有旧的本机看板服务（例如之前的启动窗口还开着，或旧实例留在后台），脚本会检测到 `starmap-board` 的 `/api/health`，先用 PowerShell 确认占用 8787 的进程是本项目的 `node server.mjs`，停掉旧服务并等端口释放，再启动新的服务和隧道。启动日志会出现“检测到旧的本机看板服务仍在 8787 端口运行，正在先停掉旧实例并重新启动…”。这样不会出现 `listen EADDRINUSE: address already in use 127.0.0.1:8787`；若端口被其他程序占用，仍会失败并提示确认。
 - **自动自愈**：Quick Tunnel 是临时隧道，Cloudflare 可能在约一天后回收（日志出现 `Tunnel not found`），或 cloudflared 进程退出。workday 脚本每 15 秒检查公网 `/api/health`：日志出现 `Tunnel not found`（或进程退出）会立即重建；连续两次健康检查失败（约 30 秒）也会重建。重建后脚本重新写 `config.js`、`git push` 并等 GitHub Pages 生效；分享链接的 `#key=` 两把密钥不变，但已打开的标签页需要刷新才会读新的 `apiBase`。期间会短暂离线 1–3 分钟。
 - **只认公告块里的隧道地址**：cloudflared 在请求 quick Tunnel 失败时，错误信息里会出现 `https://api.trycloudflare.com/tunnel`。脚本现在只在 `Your quick Tunnel has been created!` 区块里取 URL，并排除 `api.`；cloudflared 未拿到地址就退出时立即重试，重建失败按指数退避（5 秒→60 秒封顶），避免在 `api.trycloudflare.com` 上反复 HTTP 405 或向 config.js 写入非隧道地址。
+- **自动发现新隧道地址**：页面因隧道地址变化进入离线状态后，每次重试前会先以缓存破坏方式重读公开 `config.js`（4 秒超时，失败后 10 秒节流；点“重新连接”则立即重读）。读到新 `apiBase` 后立即切换并重新读取看板，待保存修改留在队列里继续提交。这样旧标签页不会永久停在过期隧道上；打开旧版页面的标签仍需手动刷新一次获取前端更新。
+
 - 如果 `Tunnel not found` 后脚本的输出显示“自动重建隧道第 N 次失败”，通常是本机到 GitHub/Cloudflare 的网络暂时断了；脚本会在网络恢复后继续重试，不需要重新发链接。
 - 自动推送依赖这台电脑上 `gh auth login` 的 Git 凭据（当前已登录 `daiuuuuu`）以及仓库 `origin` 的写权限。换电脑、把项目拷走后，需要先 `gh auth login` 或手动配置 Git 凭据。
 - Quick Tunnel 适合我们这种“上班时开着、下班关掉”的个人共享；如果某天 `trycloudflare.com` 网络不稳定，可升级为下面带账号的 Tailscale Funnel 或带自有域名的 Cloudflare 命名隧道。

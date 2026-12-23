@@ -8,6 +8,7 @@
     ? shareApi.resolveConfig(window.STARMAP_CONFIG || {}, window.location)
     : { enabled: false, ready: false, apiBase: '', key: '' };
   let shared = null;
+  let lastSharedConfigCheck = 0;
 const USER = '孔得宇';
   const STATUS_ORDER = ['done', 'doing', 'blocked', 'todo'];
   const STATUS = {
@@ -2817,6 +2818,10 @@ const USER = '孔得宇';
       sharedRetryBtn.textContent = '正在连接…';
     }
     try {
+      // The quick-tunnel hostname changes whenever workday rebuilds its tunnel.
+      // A tab that stayed open on the old hostname must not stay offline forever:
+      // reread the public config.js (cache-busted) and switch to the new API base.
+      await refreshSharedConfigIfChanged(manual);
       if (shared.pendingBoard) {
         await sharedFlush();
       } else {
@@ -2868,6 +2873,32 @@ const USER = '孔得宇';
     } catch (error) {
       if (shared.sending) return;
       sharedMarkFailed(error);
+    }
+  }
+
+  async function refreshSharedConfigIfChanged(force = false) {
+    if (!shared || !shared.ready || !shared.config || !shared.config.apiBase || !shared.config.key) return false;
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (hash.get('api')) return false;
+    const now = Date.now();
+    if (!force && now - lastSharedConfigCheck < 10000) return false;
+    lastSharedConfigCheck = now;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    try {
+      const response = await fetch(`config.js?ts=${now}`, { cache: 'no-store', signal: controller.signal });
+      if (!response.ok) return false;
+      const text = await response.text();
+      const match = text.match(/^\s*apiBase:\s*"([^"]*)"/m);
+      const next = match ? match[1].trim().replace(/\/+$/, '') : '';
+      if (!/^https?:\/\//i.test(next) || next === shared.config.apiBase) return false;
+      shared.config.apiBase = next;
+      if (window.STARMAP_CONFIG) window.STARMAP_CONFIG.apiBase = next;
+      return true;
+    } catch (error) {
+      return false;
+    } finally {
+      clearTimeout(timer);
     }
   }
 

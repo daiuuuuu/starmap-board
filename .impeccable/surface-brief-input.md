@@ -169,3 +169,8 @@
 - 旧 job 输出暴露问题：12-22 17:56 起公网健康检查两次失败后 watchdog 进入重建；cloudflared 请求失败时 stderr 有 `failed to request quick Tunnel: Post "https://api.trycloudflare.com/tunnel": EOF`，旧 URL 正则 `/https:\/\/[a-z0-9-]+\.trycloudflare\.com/` 把 `api.trycloudflare.com` 当成隧道地址，随后 `waitForPublicHealth` 对 api 根报 HTTP 405 直到超时，再重试；多轮无效重建、无隧道时仍保留旧健康判断，产生了 18:05~04:24 多次有效 tunnel URL 轮换并一直运行到用户早上重启。没有把 api.trycloudflare.com 写进 config.js（公开健康检查失败拦住了），但造成大量无效日志/重建。
 - 修复 `server/workday.mjs`：`startTunnel` 的 consume 中先识别 `Your quick Tunnel has been created!` 公告行（`quickTunnelAnnounced`），只在该区块内提取 URL，且拒绝 `https://api.` 开头；cloudflared 未分配 URL 即退出时 `resolveTunnelUrl(null)`，`waitForTunnelUrl` 立即抛错并让调用方重试；`rotateTunnel` 重建失败改为 5s 指数退避到 60s。重启后正常生成 `healthy-interim-alcohol-cleveland.trycloudflare.com`，Pages 已显示，edit/只读链接验证通过。
 - README / docs/shared-mode 已补充“只认公告块里的隧道地址”和“指数退避”。未改用户看板数据（live 任务数 30，用户最新编辑保持）。
+
+## 十六轮：自动发现新隧道地址（旧标签页自愈）
+- 用户问“为什么还是连不上？”排查：公共 tunnel 与 Pages config 在 09:57/09:59 均正常；Playwright 新上下文（含 Edge）能连并已同步。检查用户 Edge 窗口/历史：其标签页最后导航是 09:49:39 的 edit 链接，窗口标题仍是旧的“增长实验 · 星图工作看板”，是 09:49 工作台换隧道前加载的旧页面（旧 config 指向已停隧道），所以停在离线门；不是当前服务故障。提示用户 Ctrl+F5 或关掉重开。
+- 同时为根治“以后隧道换了旧标签还连不上”，`app.js` 增加 `refreshSharedConfigIfChanged(force)`：仅在共享模式 ready、key 存在、且没有 hash `#api=` 覆盖时；在 `sharedRetry` 发起请求前先 `fetch('config.js?ts=' + now, {cache:'no-store', signal: AbortController 4s})`，解析独立行 `apiBase:`，若与 `shared.config.apiBase` 不同则更新并继续本轮重试；失败等待 10 秒节流，手动重试强制立即检查。不会写 pending 数据丢失；只改 API 地址，key 不变。`sharedTick`/visibility 已有逻辑会自动触发重试。
+- 验证：用临时共享栈（`shared_smoke_test.Stack`）+ 路由模拟首个 config 是死地址、之后返回正确地址：页面出现离线门后自动读到新 config、切回并同步，无需刷新（约 1-2 秒）；`node --check app.js`，demo 149/149、shared 20/20 全过。未改 board 数据。README/docs/shared-mode 补充自动发现说明。
