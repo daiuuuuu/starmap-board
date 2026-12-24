@@ -181,3 +181,9 @@ related_targets: []
 - 用户问“为什么还是连不上？”排查：公共 tunnel 与 Pages config 在 09:57/09:59 均正常；Playwright 新上下文（含 Edge）能连并已同步。检查用户 Edge 窗口/历史：其标签页最后导航是 09:49:39 的 edit 链接，窗口标题仍是旧的“增长实验 · 星图工作看板”，是 09:49 工作台换隧道前加载的旧页面（旧 config 指向已停隧道），所以停在离线门；不是当前服务故障。提示用户 Ctrl+F5 或关掉重开。
 - 同时为根治“以后隧道换了旧标签还连不上”，`app.js` 增加 `refreshSharedConfigIfChanged(force)`：仅在共享模式 ready、key 存在、且没有 hash `#api=` 覆盖时；在 `sharedRetry` 发起请求前先 `fetch('config.js?ts=' + now, {cache:'no-store', signal: AbortController 4s})`，解析独立行 `apiBase:`，若与 `shared.config.apiBase` 不同则更新并继续本轮重试；失败等待 10 秒节流，手动重试强制立即检查。不会写 pending 数据丢失；只改 API 地址，key 不变。`sharedTick`/visibility 已有逻辑会自动触发重试。
 - 验证：用临时共享栈（`shared_smoke_test.Stack`）+ 路由模拟首个 config 是死地址、之后返回正确地址：页面出现离线门后自动读到新 config、切回并同步，无需刷新（约 1-2 秒）；`node --check app.js`，demo 149/149、shared 20/20 全过。未改 board 数据。README/docs/shared-mode 补充自动发现说明。
+
+## 十六轮补充：星图节点标题完整显示
+- 用户：“星图里的中文文字有的被压缩掉了，我希望在星图里能够全部显示”。基线审计 30 任务 122 节点，**64 个**节点标题因 `.node-title { max-width:121px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }` 被截断（手机右列更甚）。
+- 修正 `styles.css`：`.node-title` 改为 `white-space:normal; overflow-wrap:anywhere; text-wrap:balance;`，保留 13px/600、121px 最大宽度（手机 12.5px、108px）；允许标题按完整内容换行，不再出现省略号。未改节点位置、拖拽坐标、边线算法或数据（`drawEdges` 仍按实际 DOM rect 测量）。
+- 手机布局补丁（`@media max-width:760px`）：`.map-node { width:max-content; max-width:min(154px, 42vw) }`，`.node-title { max-width:min(108px, calc(42vw - 48px)) }`。原因：绝对定位节点右列原先 shrink-to-fit 时受“left 到容器右缘”剩余宽度限制，390 宽时标题列只剩 ~83px，换成 5–6 行窄柱。显式 `max-content` + 视口上限后，A2 右列 154px / 2 行，所有卡片落在星图内；320–760 保持 42vw 上限防溢出。
+- 验证：2560 视口全量 30 任务 122 节点 = **0 截断 / 0 重叠 / 0 出界**；demo `python tools/smoke_test.py` **149/149**（含 768/390/360/320 布局 clean）；新预览 `docs/preview-star-map-wrapped-titles.png`。视觉：多行标题平衡换行，不破坏星点/边线；移动端右列不再被挤窄。DESIGN.md 节点说明与 README 特性表同步。

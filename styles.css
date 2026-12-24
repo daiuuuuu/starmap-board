@@ -446,7 +446,7 @@ body[data-view="list"] .workspace-grid {
 }
 .node-text { min-width: 0; display: flex; flex-direction: column; }
 .node-title {
-  display: block; max-width: 121px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: block; max-width: 121px; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
   font-size: 13px; font-weight: 600; line-height: 1.38; letter-spacing: .01em; color: #f2f2ed;
 }
 .node-meta { display: block; margin-top: 1px; white-space: nowrap; font-size: 10.5px; line-height: 1.4; color: var(--night-muted); font-variant-numeric: tabular-nums; }
@@ -810,8 +810,8 @@ body[data-view="list"] .workspace-grid {
   .chart-stage { height: var(--mobile-height, 704px); aspect-ratio: auto; flex: none; }
   .plate-label { top: 10px; left: 14px; font-size: 10px; }
   .plate-stats { display: none; }
-  .map-node { padding: 7px 8px 7px 7px; gap: 7px; max-width: 154px; }
-  .node-title { font-size: 12.5px; max-width: 108px; }
+  .map-node { width: max-content; max-width: min(154px, 42vw); padding: 7px 8px 7px 7px; gap: 7px; }
+  .node-title { font-size: 12.5px; max-width: min(108px, calc(42vw - 48px)); }
   .node-meta { font-size: 10px; }
   .star-mark { width: 26px; height: 26px; }
   .star-mark svg { width: 26px; height: 26px; }
