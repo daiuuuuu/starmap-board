@@ -7,5 +7,5 @@
  * 不需要在这里写访问密钥：秘密放在分享链接的 #key=… 里，不会发送给 GitHub。
  */
 window.STARMAP_CONFIG = {
-  apiBase: "https://awareness-pickup-passengers-clearance.trycloudflare.com"
+  apiBase: "https://enforcement-gains-broke-way.trycloudflare.com"
 };
