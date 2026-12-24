@@ -8,108 +8,6 @@
       "summary": "主线的生产支撑",
       "tasks": [
         {
-          "id": "a1",
-          "name": "A1 装修需求库",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-a1-1",
-              "name": "问题分类与需求拆解",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "把「脚本不对」拆到选题层：从客户问题出发按 8 类（预算/方案/质量/健康/进度/关系/售后/省心）逐级拆分；抽象只做目录，落到可拍摄的具体问题。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-20 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\07_需求库\\00_需求库索引.md"
-            },
-            {
-              "id": "n-a1-2",
-              "name": "2446 条需求库合并",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a1-1"
-              ],
-              "desc": "合并 2446 条 / 8 个文件，7 列：编码、需求、用户任务、基本预期、超出预期、数字/证据、依据；每条超出预期必须有数字；约 574 条可对客引用。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-23 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\07_需求库\\家装需求库-2446条-合并.xlsx"
-            },
-            {
-              "id": "n-a1-3",
-              "name": "数字与来源核验",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a1-2"
-              ],
-              "desc": "重算 2446/317/κ 等数字，抽查 86 项国标有 36 项错；标出 14 处数值冲突；区分「可对客引用」与需复核条目。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-28 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\00_项目审查_v1.md"
-            },
-            {
-              "id": "n-a1-4",
-              "name": "真实客户语料补齐",
-              "status": "blocked",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a1-3"
-              ],
-              "desc": "需求库多为行业经验值，仍缺真实客户原话、工艺卡与赔付单据；574 条可对客数字未经实际项目核对。",
-              "next": "向销售/客服收集 30–50 段真实对话与报价单/验收单，回填核验列后再批量用于脚本。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-20 18:00",
-              "statusChangedAt": "2026-12-22 10:57",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\07_需求库"
-            }
-          ]
-        },
-        {
           "id": "a2",
           "name": "A2 脚本解构方法论",
           "goal": "",
@@ -123,8 +21,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  140,
-                  170
+                  117.039911308204,
+                  206.7998080093491
                 ]
               },
               "deps": [],
@@ -145,8 +43,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  300,
-                  330
+                  284.7030903547672,
+                  293.88426302719176
                 ]
               },
               "deps": [
@@ -193,8 +91,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  620,
-                  330
+                  624.5794068736142,
+                  168.8733070389616
                 ]
               },
               "deps": [
@@ -217,8 +115,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  780,
-                  170
+                  794.2824972283814,
+                  247.77562136104677
                 ]
               },
               "deps": [
@@ -232,6 +130,30 @@
               "statusChangedAt": "2026-12-22 10:53",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\脚本解构\\00_后续计划_v1.md"
+            },
+            {
+              "id": "node-mxy5m71p-smdkj",
+              "name": "预期与超出预期",
+              "status": "blocked",
+              "createdAt": "2026-12-22 11:38",
+              "statusChangedAt": "2026-12-22 11:38",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "",
+              "links": "",
+              "next": "先明确“预期与超出预期”的判定标准、交付物和责任人，再确认启动时间。",
+              "waiting": "",
+              "impact": "",
+              "deps": [
+                "n-a2-3"
+              ],
+              "pos": {
+                "w": [
+                  455.48988359201775,
+                  345.2016945261796
+                ]
+              }
             }
           ]
         },
@@ -362,108 +284,6 @@
           ]
         },
         {
-          "id": "a4",
-          "name": "A4 短剧剧本试写",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-a4-1",
-              "name": "《我认房》90 秒多版试写",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "按 15 秒四拍/90 秒结构试写，v3→v5；把 IP 前置与打假演出落成分场，每版都有字数/秒数核算（4 字/秒）。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-23 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\04_剧本"
-            },
-            {
-              "id": "n-a4-2",
-              "name": "《关灯》90 秒 v1",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a4-1"
-              ],
-              "desc": "第二题材试写，验证角色卡与去 AI 味规范可复用；输出《关灯-90秒-v1.md》。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-03 09:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\04_剧本"
-            },
-            {
-              "id": "n-a4-3",
-              "name": "要求清单 23 条与压力测试",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a4-2"
-              ],
-              "desc": "从试写提炼 23 条硬要求 + 4.4 一票否决；删无因果场次，回炉 IP 出场动机、代价与反派五层。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-23 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\19_要求记录\\00_要求清单_v2.md"
-            },
-            {
-              "id": "n-a4-4",
-              "name": "真实拍摄与投放验证",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a4-3"
-              ],
-              "desc": "稿件只有文本层判断：一条都没投过；缺真实客户原话、商家承诺与「四哥」口径确认。",
-              "next": "选《我认房》或《关灯》一条，补商家确认后实拍，测试完播/留资并回写角色卡。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-23 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\脚本解构\\04_剧本"
-            }
-          ]
-        },
-        {
           "id": "a5",
           "name": "A5 视频制作 skill",
           "goal": "",
@@ -499,8 +319,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  300,
-                  330
+                  310.7119595343681,
+                  232.76779565516807
                 ]
               },
               "deps": [
@@ -571,8 +391,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  780,
-                  170
+                  818.7614329268293,
+                  221.38441954130928
                 ]
               },
               "deps": [
@@ -583,8 +403,8 @@
               "waiting": "决定切回旧账号还是在 han 下重建画布；先测 v3 U1 还是修 v5",
               "impact": "真实生成、口型、切镜、音色替换都未验证",
               "createdAt": "2026-12-14 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14",
               "links": "D:\\2_work\\work\\视频制作\\README.md"
             }
           ]
@@ -692,7 +512,7 @@
             {
               "id": "n-a6-5",
               "name": "官方主读取与契约补全",
-              "status": "todo",
+              "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
@@ -709,7 +529,7 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-10-28 18:00",
-              "statusChangedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-22 14:12",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\视频理解\\docs\\读片案例-20261105-飞书.md"
             }
@@ -835,8 +655,8 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-12-08 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14",
               "links": "D:\\2_work\\work\\视频复刻\\苏州四哥-190开头响指空镜-提示词+素材-20261208.zip"
             }
           ]
@@ -937,363 +757,9 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-10-28 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14",
               "links": "D:\\2_work\\work\\音频分析\\.dsh\\skills\\audio-driven-editing\\SKILL.md"
-            }
-          ]
-        },
-        {
-          "id": "a9",
-          "name": "A9 全自动剪辑调研",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-a9-1",
-              "name": "技术路线调研",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "调研业界三条路线（流水线 / 剪映草稿 / Agent）与代表项目；结论：剪映不做无人值守渲染，只做人工精修宿主。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-30 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\视频全自动剪辑\\调研-全自动剪辑技术路线.md"
-            },
-            {
-              "id": "n-a9-2",
-              "name": "定路线：语义决策 + ffmpeg + 混音",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a9-1"
-              ],
-              "desc": "自建语义决策、ffmpeg 确定性执行、semantic-sfx 混音层；音效按戏点定时间、按频段验收，不必躲台词。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-31 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\视频全自动剪辑\\方案-音效语义化.md"
-            },
-            {
-              "id": "n-a9-3",
-              "name": "方案 v0.3 与三次实测推翻",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a9-2"
-              ],
-              "desc": "音效语义标注→声学测量→混音→频段受限验收；用《你信吗》短剧实测并三次推翻；产出方案与测试记录。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-01 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\视频全自动剪辑\\测试记录-01-你信吗短剧.md"
-            },
-            {
-              "id": "n-a9-4",
-              "name": "semantic-sfx 技能与样片",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a9-3"
-              ],
-              "desc": "5 个脚本（analyze/library/build_bed/mix/verify）+ SKILL；《你信吗》75s 成片实测：宽带 +6.5dB 但语音清晰带 -0.3dB 仍合格。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-02 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\视频全自动剪辑\\.dsh\\skills\\semantic-sfx\\SKILL.md"
-            }
-          ]
-        },
-        {
-          "id": "a10",
-          "name": "A10 复刻归档标准化",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-a10-1",
-              "name": "43 篇归档全量下载",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  140,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "飞书云盘 43 个子文件夹 223 个文件（约 457MB）全量下载，0 失败；先分 8 种写法再定规则。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-20 10:50",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\ai视频归档方法\\feishu_download"
-            },
-            {
-              "id": "n-a10-2",
-              "name": "规范四版迭代",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a10-1"
-              ],
-              "desc": "从模板重排退到只改尖括号/方括号：只引用真实存在的文件、生成单元=一次生成、开头绑定正文用名；没图=不需要，不占位。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-20 13:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\ai视频归档方法\\复刻归档提示词规范.md"
-            },
-            {
-              "id": "n-a10-3",
-              "name": "硬校验 + 回写原 docx",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a10-2"
-              ],
-              "desc": "去掉 <> / [] 后与原文逐段一致（43 篇 0 差异，505 段只插括号）；写回原 docx 保排版；云端新建「复刻归档(修改后)」。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-20 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\ai视频归档方法\\审核报告.md"
-            },
-            {
-              "id": "n-a10-4",
-              "name": "过稿包与审核报告",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a10-3"
-              ],
-              "desc": "修订版/ 43 个视频文件夹、221 文件、456.7MB，配修订版清单.csv 与审核报告.md/docx；本地↔云端逐段校验。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-20 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\ai视频归档方法\\修订版 ; D:\\2_work\\work\\ai视频归档方法\\修订版清单.csv"
-            },
-            {
-              "id": "n-a10-5",
-              "name": "残余绑定待确认",
-              "status": "blocked",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a10-4"
-              ],
-              "desc": "42 篇主角 <ip>/[audio] 未统一；6 篇图名对不上；1 处尖括号未闭合；XXXX 账号名未替换。",
-              "next": "确认后按《15天婚房保卫战》写法批量补标并复验。",
-              "waiting": "需确认是否统一按《15天婚房保卫战》的 <ip> / [audio] 写法",
-              "impact": "归档尚未全部可直接交给复刻",
-              "createdAt": "2026-11-20 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\ai视频归档方法\\审核报告.md"
-            }
-          ]
-        },
-        {
-          "id": "a11",
-          "name": "A11 AI 视频内容策略调研",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-a11-1",
-              "name": "AI 视频内容资料盘点",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  140,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "盘点 AI 投流视频适用性、成功案例集、情景演绎方法论、外部信源与片单；先建立可引用案例池。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-01 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\直播留资方法论\\AI视频成功案例集_v1.html ; D:\\2_work\\work\\直播留资方法论\\AI投流视频_适用性与案例_v1.html"
-            },
-            {
-              "id": "n-a11-2",
-              "name": "上限与「从拍片到做图」",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a11-1"
-              ],
-              "desc": "总结 AI 视频上限：哪些镜头做不了、五种图形态、该拍什么类型；提出「从拍片改成做图」，上限只能做标题、内容要落到可拍动作。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-02 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\直播留资方法论\\上限怎么用_AI视频.html ; D:\\2_work\\work\\直播留资方法论\\从拍片改成做图.html"
-            },
-            {
-              "id": "n-a11-3",
-              "name": "家居 AI 视频文本拆解",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a11-2"
-              ],
-              "desc": "拆解 493 条家居 AI 视频文本、跨行业对照，产出《家居AI视频分析结论》与日报；把「为什么这样拍」写成可迁移结论。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-04 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\直播留资方法论\\家居AI视频分析结论_20261204.md"
-            },
-            {
-              "id": "n-a11-4",
-              "name": "一休老王 19 条实操拆解",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-a11-3"
-              ],
-              "desc": "浏览器登录态抓 52 条→按封面筛 19 条线下实操→GPU 转写 39.6 分钟→v3 五步内容思路链；交付《抖音数据联通方法包》。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-21 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\直播留资方法论\\一休老王_内容思路_v3.md ; D:\\2_work\\work\\直播留资方法论\\抖音数据联通方法包_20261221.zip"
-            },
-            {
-              "id": "n-a11-5",
-              "name": "内容策略落地成培训/发布",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
-                  170
-                ]
-              },
-              "deps": [
-                "n-a11-4"
-              ],
-              "desc": "v3 是否取代 v2、六节课培训大纲、剩余 126 条抓取与评论库均未收口；官方接口仍全断，只靠浏览器登录态。",
-              "next": "定稿 v3 做六节课培训大纲，补抓剩余 126 条与评论库；官方搜索内测/第三方采购待决策。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-21 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\直播留资方法论"
             }
           ]
         }
@@ -1304,138 +770,12 @@
       "id": "group-b",
       "name": "B｜审片工作台",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "主线的质检支撑",
       "tasks": [
         {
-          "id": "b1",
-          "name": "B1 审片调研与审核标准",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-b1-1",
-              "name": "调研质检体系与运维原标准",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  140,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "查商业质检/开源方案，确认只能自建单场景；访谈运维收 26 条原标准、约 130 个判断点、判例与会议口径。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-04 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\审片工作台\\criteria"
-            },
-            {
-              "id": "n-b1-2",
-              "name": "三层 174 条标准",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-b1-1"
-              ],
-              "desc": "平台规则 44 + 商家信息 20 + 专业判断 110 = 174 条；结论三档：不能投 / 整改后可投 / 可投；每条带依据等级、判法、置信度。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-12 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\审片工作台\\criteria\\19_审核标准_总纲.md ; D:\\2_work\\work\\审片工作台\\criteria\\22_审核标准_专业判断.md"
-            },
-            {
-              "id": "n-b1-3",
-              "name": "多轮盲测与标准修订",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-b1-2"
-              ],
-              "desc": "四轮盲测 + 第五轮改标准后复测（84 点，接住 44 / 对齐 13 / 没对上 35）；12-15 按 4 人反馈再改 E-13、口播类型、素材字规则。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-16 18:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\审片工作台\\docs\\用户反馈整理-20261215.md"
-            },
-            {
-              "id": "n-b1-4",
-              "name": "把标准落到判片引擎",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-b1-3"
-              ],
-              "desc": "criteria.json / judge 引擎 / auto_boxes / export_docx；引擎 39、商家/投放 26、assemble 51、contracts 30 等合计 231 断言全过。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-15 10:30",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\审片工作台\\engine\\criteria.json ; D:\\2_work\\work\\审片工作台\\docs\\调优计划-20261215.md"
-            },
-            {
-              "id": "n-b1-5",
-              "name": "未覆盖与口径待定",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
-                  170
-                ]
-              },
-              "deps": [
-                "n-b1-4"
-              ],
-              "desc": "7 条反馈未改（速度、OCR 形似字、花字/视觉、相对音量、素材适配、欠曝等）；季节/BGM/口播逐句逻辑归属待定。",
-              "next": "按 P1/P2 排期：欠曝进引擎、硬广专项判据、OCR 置信门槛、速度并行分片；加人工改投放类型入口。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-15 10:30",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\审片工作台\\docs\\用户反馈整理-20261215.md"
-            }
-          ]
-        },
-        {
           "id": "b2",
-          "name": "B2 本地 Web 审片工作台（4 人试用、7 项 P0 已改）",
+          "name": "审片工作台",
           "goal": "",
           "due": "",
           "nodes": [
@@ -1535,8 +875,8 @@
             },
             {
               "id": "n-b2-5",
-              "name": "P0 复核与剩余 7 条反馈",
-              "status": "doing",
+              "name": "交付",
+              "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
@@ -1553,111 +893,135 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-12-15 10:31",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-22 14:11",
+              "updatedAt": "2026-12-22 14:11",
               "links": "D:\\2_work\\work\\审片工作台\\docs\\用户反馈整理-20261215.md"
             }
           ]
         },
         {
-          "id": "b3",
-          "name": "B3 早期防泄漏原型 review-desk",
-          "goal": "",
-          "due": "",
+          "id": "task-mxy5qan8-u1mq7",
+          "name": "审片后续维护",
+          "goal": "接住审片工作台交付后的两轮使用反馈，完成修复与交接。",
+          "due": "2026-12-29",
           "nodes": [
             {
-              "id": "n-b3-1",
-              "name": "技能加密防转发可行性",
+              "id": "node-mxy5qan8-umrew",
+              "name": "交付产品",
               "status": "done",
+              "createdAt": "2026-12-22 11:41",
+              "statusChangedAt": "2026-12-22 11:42",
+              "updatedAt": "2026-12-24 10:14",
               "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
+              "due": "2026-12-29",
+              "desc": "审片工作台产品已交付，进入两轮使用反馈阶段。",
+              "links": "",
+              "next": "",
+              "waiting": "",
+              "impact": "",
               "deps": [],
-              "desc": "拆 app.asar 取回 8131 字节 SKILL.md，证明纯文本 skill、加密、藏 asar 都防不住；转为「审核员机器零文件」的后端方案。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-09 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "C:\\Users\\Windows\\Documents\\deepseek-harness\\default-workspace\\review-desk\\README.md"
-            },
-            {
-              "id": "n-b3-2",
-              "name": "浏览器工作台与防泄漏边界",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
               "pos": {
                 "w": [
-                  330,
-                  330
+                  40.718542128603104,
+                  227.08153342098126
                 ]
-              },
-              "deps": [
-                "n-b3-1"
-              ],
-              "desc": "只留登录/提交/我的任务/只读报告四屏；不给规则库、素材库搜索、历史全量报告与导出；任务 token + 明水印 + 配额。",
+              }
+            },
+            {
+              "id": "node-mxy5r0z8-2g5ki",
+              "name": "拿到第一轮使用反馈",
+              "status": "done",
+              "createdAt": "2026-12-22 11:42",
+              "statusChangedAt": "2026-12-22 11:42",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "收集第一轮使用反馈并归类问题。",
+              "links": "",
               "next": "",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-11-09 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "C:\\Users\\Windows\\Documents\\deepseek-harness\\default-workspace\\review-desk\\README.md"
-            },
-            {
-              "id": "n-b3-3",
-              "name": "review-desk 原型",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
+              "deps": [
+                "node-mxy5qan8-umrew"
+              ],
               "pos": {
                 "w": [
-                  550,
-                  170
+                  144.83370288248338,
+                  230.00062605647028
                 ]
-              },
-              "deps": [
-                "n-b3-2"
-              ],
-              "desc": "server.mjs + db.mjs + public；Node+SQLite、队列+worker、批量上传、Range 播放、水印编码；processJob 仍为 mockReport。",
+              }
+            },
+            {
+              "id": "node-mxy5rar9-zgvj2",
+              "name": "修复第一轮反馈",
+              "status": "done",
+              "createdAt": "2026-12-22 11:42",
+              "statusChangedAt": "2026-12-22 11:42",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "修复第一轮反馈中确认的问题。",
+              "links": "",
               "next": "",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-11-09 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "C:\\Users\\Windows\\Documents\\deepseek-harness\\default-workspace\\review-desk"
+              "deps": [
+                "node-mxy5r0z8-2g5ki"
+              ],
+              "pos": {
+                "w": [
+                  239.57005266075384,
+                  234.78620171539472
+                ]
+              }
             },
             {
-              "id": "n-b3-4",
-              "name": "接真实引擎、授权与发送",
+              "id": "node-mxy5rf64-o9crx",
+              "name": "交接",
+              "status": "done",
+              "createdAt": "2026-12-22 11:42",
+              "statusChangedAt": "2026-12-22 11:42",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "完成审片工作台的使用与维护交接。",
+              "links": "",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "deps": [
+                "node-mxy5rar9-zgvj2"
+              ],
+              "pos": {
+                "w": [
+                  323.0868902439025,
+                  232.77864730065318
+                ]
+              }
+            },
+            {
+              "id": "node-mxy5rxqs-av933",
+              "name": "拿到第二轮使用反馈",
               "status": "todo",
+              "createdAt": "2026-12-22 11:42",
+              "statusChangedAt": "2026-12-22 11:42",
+              "updatedAt": "2026-12-24 10:14",
               "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-b3-3"
-              ],
-              "desc": "审核引擎未接、授权激活/吊销未实现、发送通道未接、二级复核与版本链未做、报告无关键帧缩略图、界面未实机验证。",
-              "next": "先接真实审核引擎，再补授权/发送/复核；用真引擎跑 1/3/6/10 并发定 WORKERS。",
+              "due": "2026-12-29",
+              "desc": "跟进第二轮使用反馈，确认是否还有遗留问题。",
+              "links": "",
+              "next": "收集第二轮使用反馈并记录问题。",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-11-09 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "C:\\Users\\Windows\\Documents\\deepseek-harness\\default-workspace\\review-desk\\README.md"
+              "deps": [
+                "node-mxy5rf64-o9crx"
+              ],
+              "pos": {
+                "w": [
+                  455.19505266075384,
+                  282.0125628665039
+                ]
+              }
             }
           ]
         }
@@ -1668,12 +1032,12 @@
       "id": "group-c",
       "name": "C｜投流数据与经营分析",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "唯一主线",
       "tasks": [
         {
           "id": "c1",
-          "name": "C1 千川本地推数据接入",
+          "name": "千川本地推数据接入",
           "goal": "",
           "due": "",
           "nodes": [
@@ -1749,14 +1113,14 @@
             },
             {
               "id": "n-c1-4",
-              "name": "封装 local-push-data-pull skill 交运维",
+              "name": "封装",
               "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
-                  620,
-                  330
+                  599.0805155210643,
+                  229.2952690999395
                 ]
               },
               "deps": [
@@ -1768,13 +1132,13 @@
               "impact": "",
               "createdAt": "2026-12-21 17:00",
               "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "updatedAt": "2026-12-24 10:04",
               "links": "D:\\2_work\\work\\投流数据拉取\\reports\\local-push-data-pull_skill_2026-12-21.zip"
             },
             {
               "id": "n-c1-5",
               "name": "运维跑通回传与 OAuth",
-              "status": "doing",
+              "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
@@ -1791,7 +1155,7 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-12-21 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-22 14:24",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\投流数据拉取\\reports\\给运维_WorkBuddy提示词_2026-12-21.txt"
             }
@@ -1799,13 +1163,13 @@
         },
         {
           "id": "c2",
-          "name": "C2 18_SZ 三篇诊断",
-          "goal": "",
+          "name": "视频流量分析",
+          "goal": "用投流数据判断素材与内容表现，沉淀可指导 AI / 实拍视频内容的方法与节奏。",
           "due": "",
           "nodes": [
             {
               "id": "n-c2-1",
-              "name": "18_SZ 成本与回传口径",
+              "name": "成本与回传口径",
               "status": "done",
               "owner": "孔得宇",
               "due": "",
@@ -1822,19 +1186,19 @@
               "impact": "",
               "createdAt": "2026-12-18 12:29",
               "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "updatedAt": "2026-12-24 09:50",
               "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-diagnosis\\18_SZ\\01_账户诊断_18_SZ_成本与口径_2026-12-18.md"
             },
             {
               "id": "n-c2-2",
-              "name": "项目结构 / 预算与样本",
+              "name": "预算与样本",
               "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
-                  300,
-                  330
+                  272.4476856984479,
+                  215.39431123353995
                 ]
               },
               "deps": [
@@ -1846,7 +1210,7 @@
               "impact": "",
               "createdAt": "2026-12-18 12:29",
               "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "updatedAt": "2026-12-24 09:51",
               "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-diagnosis\\18_SZ\\02_项目结构诊断_18_SZ_预算与样本_2026-12-18.md"
             },
             {
@@ -1857,8 +1221,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  460,
-                  170
+                  433.48115299334813,
+                  207.48346167490973
                 ]
               },
               "deps": [
@@ -1874,413 +1238,35 @@
               "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-diagnosis\\18_SZ\\03_素材诊断_18_SZ_判停与同源测试_2026-12-18.md"
             },
             {
-              "id": "n-c2-4",
-              "name": "三篇报告交付",
-              "status": "done",
+              "id": "node-mxygsn51-jz68e",
+              "name": "整理分析方法与固定分析行为",
+              "status": "blocked",
+              "createdAt": "2026-12-22 16:51",
+              "statusChangedAt": "2026-12-22 16:51",
+              "updatedAt": "2026-12-24 10:14",
               "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
+              "due": "2026-12-29",
+              "desc": "12-23 已调研视频好坏与消耗关系，提出“能起量 + 成本达标 + 可持续”三关，并建议内容分析按周更新；正式目标成本与周更节奏仍待确认。",
+              "links": "D:\\2_work\\work\\投流数据相关分析\\docs\\调研_视频好坏与投放消耗_2026-12-23.md",
+              "next": "先确认目标成本口径与内容分析更新节奏，再固化周度分析。",
+              "waiting": "确认正式目标成本（确认意向 / 转化数）与内容分析更新节奏",
+              "impact": "未确认前，不发布正式内容好坏结论与周更结论",
               "deps": [
                 "n-c2-3"
               ],
-              "desc": "01 成本口径 / 02 项目结构 / 03 素材诊断三篇成稿；18_SZ 作为加量户的诊断链路可复用到其他账号。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 12:30",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-diagnosis\\18_SZ"
-            },
-            {
-              "id": "n-c2-5",
-              "name": "建议落地与 7 天复测",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
               "pos": {
                 "w": [
-                  780,
-                  170
+                  731.4835088691796,
+                  166.75723616936915
                 ]
-              },
-              "deps": [
-                "n-c2-4"
-              ],
-              "desc": "三篇诊断已交付，尚未记录按建议调预算/停素材/同源测试后的数据变化。",
-              "next": "按三篇建议执行一轮调整；7 天后用同一口径复看 CPL 与意向成本。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 12:30",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-diagnosis\\18_SZ"
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "name": "C3 苏州四哥专项",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-c3-1",
-              "name": "苏州四哥账号盘点与 30 天拉数",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  140,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "按「苏州盛世四哥」筛出 42 个账号，其中 30 个有数据；30 天账户汇总 + 错误记录。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-17 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\data\\suzhou-sige"
-            },
-            {
-              "id": "n-c3-2",
-              "name": "留资榜与高留资内容共性",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c3-1"
-              ],
-              "desc": "539 条素材按留资量/效率排序；7 条双达标素材、3 条可下载高留资视频；总结高留资视频内容共性。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-17 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\苏州四哥_留资榜与为什么能留资_2026-12-17.md"
-            },
-            {
-              "id": "n-c3-3",
-              "name": "三户体检与素材拆解样张",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-c3-2"
-              ],
-              "desc": "19_SZ 消耗 220,759/留资 316；18_SZ 152,856/197；11_SZ 82,593/104；生成 9 页《三户账号体检与素材内容拆解》样张。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\account-report-sample-2026-12-18\\苏州四哥三户_账号体检与素材内容拆解_2026-12-18.pdf"
-            },
-            {
-              "id": "n-c3-4",
-              "name": "单条视频归因与低成本检查",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c3-3"
-              ],
-              "desc": "4.16 四哥(3) 近期 0 留资日粒度拆解；低成本视频近 3 天是否续投；跨 6 账号单条视频分析；单条视频数据字典。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\7493815906834202678_近期0留资原因分析_2026-12-18.md"
-            },
-            {
-              "id": "n-c3-5",
-              "name": "剩余 27 户体检与长期复盘",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
-                  170
-                ]
-              },
-              "deps": [
-                "n-c3-4"
-              ],
-              "desc": "三户只是结构样张；剩余 27 户未做体检，到店/签约与素材半衰期口径仍缺，537 意向未回传。",
-              "next": "把三户样张模板扩到剩余 27 户；补到店/签约数据，按周复盘并回看调整结果。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige"
-            }
-          ]
-        },
-        {
-          "id": "c4",
-          "name": "C4 上海猛哥单账号诊断",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-c4-1",
-              "name": "账号体检 v1（素材层预留）",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  140,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "2026-11-15~12-14 单账号 30 天项目明细；v1 完成账号与项目诊断，素材层留待补。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\shanghai-mengge\\上海猛哥_账号体检与项目分析_v1_素材层预留_2026-12-14.pdf"
-            },
-            {
-              "id": "n-c4-2",
-              "name": "补素材层 v2",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c4-1"
-              ],
-              "desc": "61 条素材明细、36 条抖音原生素材、项目分析；素材层补齐后给出指标与问题清单。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\shanghai-mengge\\上海猛哥_账号体检与项目分析_v2_素材层_2026-12-14.pdf"
-            },
-            {
-              "id": "n-c4-3",
-              "name": "时间维度 v3",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-c4-2"
-              ],
-              "desc": "素材活跃天数、首次/末次消耗与时间修正；让素材与项目判断更稳。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\shanghai-mengge\\上海猛哥_账号体检与项目分析_v3_素材层_时间维度_2026-12-14.pdf"
-            },
-            {
-              "id": "n-c4-4",
-              "name": "6 条成片原片试读与视频诊断",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c4-3"
-              ],
-              "desc": "用 video-understanding 试读 6 条上传成片，输出《6条成片_原片试读》《视频诊断》与 6 份单条诊断报告。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-16 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\shanghai-mengge\\上海猛哥_6条成片_视频诊断_2026-12-16.pdf"
-            },
-            {
-              "id": "n-c4-5",
-              "name": "诊断建议执行与复测",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
-                  170
-                ]
-              },
-              "deps": [
-                "n-c4-4"
-              ],
-              "desc": "报告已交付；未记录按建议调整素材/预算后的对照结果。",
-              "next": "选 2 条问题最明确的视频重剪/换开头；7 天后对照消耗与留资。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-16 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\shanghai-mengge"
-            }
-          ]
-        },
-        {
-          "id": "c5",
-          "name": "C5 单条视频数据字典",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-c5-1",
-              "name": "明确单条视频口径",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "以同一素材 ID 跨账号/跨天汇总为主键；示例 7493815906834202678，窗口 2026-11-15~12-14。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 09:58",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\单条视频数据字典_2026-12-18.md"
-            },
-            {
-              "id": "n-c5-2",
-              "name": "字段 / 公式 / 单位 / 示例",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c5-1"
-              ],
-              "desc": "素材库字段 + 投放原始字段 + 派生公式：消耗、展示、点击、播放、3s、完播、留资、意向、CPM/CPC/CPL 等；全部补单位列。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 10:08",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\单条视频数据字典_2026-12-18.md"
-            },
-            {
-              "id": "n-c5-3",
-              "name": "Excel 五页签与限制",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-c5-2"
-              ],
-              "desc": "单条视频数据字典 xlsx：说明 / 字段总表 / 能看出什么 / 当前拿不到 / 数据来源；可筛选冻结；列出素材半衰期、到店等缺失。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 10:08",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\单条视频数据字典_2026-12-18.xlsx"
-            },
-            {
-              "id": "n-c5-4",
-              "name": "口径复核与后续维护",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-c5-3"
-              ],
-              "desc": "字典基于样例数据，部分字段仍拿不到；后续口径/接口变化需回填维护。",
-              "next": "每次新增字段/接口变更时更新字典与单位；把无法获取字段单独维护清单。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 10:08",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\suzhou-sige\\单条视频数据字典_2026-12-18.xlsx"
+              }
             }
           ]
         },
         {
           "id": "c6",
-          "name": "C6 投流分析框架",
-          "goal": "",
+          "name": "投流相关分析",
+          "goal": "把投流分析框架固化成可重复的常规复盘。",
           "due": "",
           "nodes": [
             {
@@ -2313,8 +1299,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  330,
-                  330
+                  317.25401884700665,
+                  223.7392266115737
                 ]
               },
               "deps": [
@@ -2337,8 +1323,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  550,
-                  170
+                  486.25588968957874,
+                  229.71848327385797
                 ]
               },
               "deps": [
@@ -2361,21 +1347,732 @@
               "due": "",
               "pos": {
                 "w": [
-                  800,
-                  330
+                  639.8707732815965,
+                  237.62933283248816
                 ]
               },
               "deps": [
                 "n-c6-3"
               ],
-              "desc": "分析框架/模板已就绪，尚未固化为定期复盘节奏（拉数→诊断→建议→执行回看）。",
-              "next": "用 18_SZ、苏州四哥、上海猛哥三套数据试跑月度复盘模板并定稿。",
+              "desc": "分析框架 / 模板已就绪，尚未固化为定期复盘节奏；12-23 已用“量效双合格”口径完成四名剧本负责人的全量 / 最近十条复评。",
+              "next": "把量效口径并进常规复盘模板，先用 18_SZ、苏州四哥、上海猛哥三套数据试跑并定稿。",
               "waiting": "",
               "impact": "",
               "createdAt": "2026-12-18 11:00",
               "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\投流数据拉取\\reports"
+              "updatedAt": "2026-12-24 10:14",
+              "links": "D:\\2_work\\work\\投流数据拉取\\reports ; D:\\2_work\\work\\投流数据相关分析\\reports\\四人剧本负责人复评_2026-12-23.md"
+            }
+          ]
+        },
+        {
+          "id": "task-mxy564dg-t7ync",
+          "name": "AIGC 视频数据全自动拉取",
+          "goal": "每天 08:30 自动拉取 AIGC 视频投放数据，09:00 前完成飞书表更新与巡检。",
+          "due": "2026-12-29",
+          "nodes": [
+            {
+              "id": "node-mxy564dg-kvkwg",
+              "name": "1.第一次拉取测试",
+              "status": "done",
+              "createdAt": "2026-12-22 11:26",
+              "statusChangedAt": "2026-12-22 14:12",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "首轮按飞书表视频逐条匹配投放数据，验证接口、字段和全量消耗口径；暴露出文件名 / 别名匹配问题。",
+              "links": "",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "deps": [],
+              "pos": {
+                "w": [
+                  270,
+                  250
+                ]
+              }
+            },
+            {
+              "id": "node-mxy570dv-4wqxh",
+              "name": "第二次拉取测试",
+              "status": "done",
+              "createdAt": "2026-12-22 11:26",
+              "statusChangedAt": "2026-12-22 14:12",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "按同 IP、时长和口播逐字稿核对原片 / 改版 / 别名，有数据视频从 128 补到 135 条；剩余 22 条留空。",
+              "links": "",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "deps": [
+                "node-mxy564dg-kvkwg"
+              ],
+              "pos": {
+                "w": [
+                  389.1130820399113,
+                  216.09966819007073
+                ]
+              }
+            },
+            {
+              "id": "node-mxy5crdw-kwg26",
+              "name": "拉取流程落盘",
+              "status": "done",
+              "createdAt": "2026-12-22 11:31",
+              "statusChangedAt": "2026-12-22 17:17",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "自动化脚本、别名登记、状态文件与报错手册落盘到 automation/aigc_daily_update。",
+              "links": "D:\\2_work\\work\\投流数据拉取\\automation\\aigc_daily_update\\README.md",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "deps": [
+                "node-mxy570dv-4wqxh"
+              ],
+              "pos": {
+                "w": [
+                  635.4004988913525,
+                  238.25872827062335
+                ]
+              }
+            },
+            {
+              "id": "node-mxy5d6tn-wu4i4",
+              "name": "设置定时任务",
+              "status": "done",
+              "createdAt": "2026-12-22 11:31",
+              "statusChangedAt": "2026-12-22 17:17",
+              "updatedAt": "2026-12-24 10:14",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "desc": "每天 08:30 更新、09:00 巡检；12-24 运行成功：157 条视频、135 条有数据、数据截至 12-23，总消耗 255,183.99 元。",
+              "links": "D:\\2_work\\work\\投流数据拉取\\reports\\飞书原表_已填AI视频数据_2026-12-24.xlsx",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "deps": [
+                "node-mxy5crdw-kwg26"
+              ],
+              "pos": {
+                "w": [
+                  747.2450110864745,
+                  218.88854107973873
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "task-mxzhp4a3-0jnre",
+          "name": "投流行为管理",
+          "goal": "用数据评价四名剧本负责人的产出表现，明确谁优谁劣并形成管理动作。",
+          "due": "2027-01-22",
+          "nodes": [
+            {
+              "id": "node-tl-manage-1",
+              "name": "明确“好视频”与评价口径",
+              "status": "done",
+              "owner": "孔得宇",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  140,
+                  170
+                ]
+              },
+              "deps": [],
+              "desc": "旧榜只看转化成本不够；改为先看能否起量，再看成本与可持续。量效双合格 = 累计消耗 ≥ 1,000 元且转化成本 ≤ 全盘均值 1,031.04 元（临时参考线）。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流数据相关分析\\docs\\调研_视频好坏与投放消耗_2026-12-23.md",
+              "createdAt": "2026-12-23 15:19",
+              "statusChangedAt": "2026-12-23 15:28",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-manage-2",
+              "name": "四名剧本负责人全量复评",
+              "status": "done",
+              "owner": "孔得宇",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  330,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-manage-1"
+              ],
+              "desc": "按量效双合格率重算 128 条有数据成片：于曦贺 21.2% ＞ 姚天航 19.4% ＞ 马思雨 12.5% ＞ 庄子怡 5.7%；已做固定窗口、IP 标准化和 Bootstrap。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流数据相关分析\\reports\\四人剧本负责人复评_2026-12-23.md",
+              "createdAt": "2026-12-23 15:28",
+              "statusChangedAt": "2026-12-23 16:20",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-manage-3",
+              "name": "最近 10 条复评（弱信号）",
+              "status": "done",
+              "owner": "孔得宇",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  520,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-manage-2"
+              ],
+              "desc": "每人最近 10 条有数据成片共 40 条：姚天航 ＞ 马思雨 ＞ 于曦贺 ＞ 庄子怡；仅 18 个转化、区间重叠，只作近期参考，等数据成熟再评。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流数据相关分析\\reports\\四人剧本负责人_最近十条复评_2026-12-23.md",
+              "createdAt": "2026-12-23 16:29",
+              "statusChangedAt": "2026-12-23 16:35",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-manage-4",
+              "name": "确认正式目标成本",
+              "status": "blocked",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "pos": {
+                "w": [
+                  330,
+                  330
+                ]
+              },
+              "deps": [
+                "node-tl-manage-3"
+              ],
+              "desc": "目前用全盘平均转化成本 1,031.04 元作临时参考；正式考核需确认按“确认意向”还是 convert_cnt、目标成本定多少。",
+              "next": "业务确认目标成本口径与数值。",
+              "waiting": "业务方确认正式目标成本",
+              "impact": "正式排名与管理动作不能定稿",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-manage-5",
+              "name": "等数据成熟后二次复评",
+              "status": "doing",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "pos": {
+                "w": [
+                  520,
+                  330
+                ]
+              },
+              "deps": [
+                "node-tl-manage-3"
+              ],
+              "desc": "12-21 存盘的成片刚 1–3 天，转化样本少；等满 4–7 天再按同一口径复评，先不据此下结论。",
+              "next": "12-29 后重算最近 10 条与全量榜。",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-23 16:35",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-manage-6",
+              "name": "落地管理动作",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-22",
+              "pos": {
+                "w": [
+                  710,
+                  330
+                ]
+              },
+              "deps": [
+                "node-tl-manage-4",
+                "node-tl-manage-5"
+              ],
+              "desc": "基于复评结果形成负责人反馈、改进项与复核节奏，并看下一批数据。",
+              "next": "等目标成本确认、数据成熟复评结束后再定反馈与改进动作。",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            }
+          ]
+        },
+        {
+          "id": "task-touliu-guidance",
+          "name": "投流行为指导",
+          "goal": "把量效结论转成可执行的正确投流行为，指导下一批投放并用数据验证。",
+          "due": "2027-01-22",
+          "nodes": [
+            {
+              "id": "node-tl-guidance-1",
+              "name": "整理正确投流行为",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  140,
+                  170
+                ]
+              },
+              "deps": [],
+              "desc": "把 12-23 量效复评结论转成可执行的行为清单：哪些素材、账户、出价、预算做法应继续、应停、应测试。",
+              "next": "从量效双合格视频里归纳做法，先列 10 条可执行规则。",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流数据相关分析\\docs\\调研_视频好坏与投放消耗_2026-12-23.md",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-guidance-2",
+              "name": "输出投放操作规范",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-09",
+              "pos": {
+                "w": [
+                  330,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-guidance-1"
+              ],
+              "desc": "把行为清单整理成一页可直接照着做的投放操作规范，和投放同事对齐。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-guidance-3",
+              "name": "拿下一批投放做对照验证",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-16",
+              "pos": {
+                "w": [
+                  520,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-guidance-2"
+              ],
+              "desc": "选新素材 / 项目按规范投放，对照旧做法看起量、成本与持续性。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-guidance-4",
+              "name": "复盘并更新规范",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-22",
+              "pos": {
+                "w": [
+                  710,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-guidance-3"
+              ],
+              "desc": "按批次复盘，保留有效做法、淘汰无效动作，更新规范。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            }
+          ]
+        },
+        {
+          "id": "task-mxzssso3-k5bcg",
+          "name": "1.流量数据拉取表格",
+          "goal": "把四大投流后台的流量数据统一拉进一张表：先跑通巨量本地推，再补 AD、千川、小红书、腾讯广告、快手。",
+          "due": "2027-01-22",
+          "nodes": [
+            {
+              "id": "node-tl-flow-1",
+              "name": "平台与字段盘点",
+              "status": "done",
+              "owner": "孔得宇",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  140,
+                  170
+                ]
+              },
+              "deps": [],
+              "desc": "排查四大投流平台：巨量引擎（本地推 / AD / 千川）、小红书聚光、腾讯广告（视频号）、快手磁力；形成 9 份方法文档。抖音来客客资 / 无效客资不属于投流后台。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流信息，客资与来客表格处理\\投流后台数据拉取能力排查_2026-12-23.md",
+              "createdAt": "2026-12-23 15:08",
+              "statusChangedAt": "2026-12-23 17:19",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-flow-2",
+              "name": "巨量本地推跑通",
+              "status": "done",
+              "owner": "孔得宇",
+              "due": "2026-12-23",
+              "pos": {
+                "w": [
+                  330,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-flow-1"
+              ],
+              "desc": "31 个本地推账户 12-20~22 日报全部拉取成功，6 户有消耗，3 天合计 78,840.04 元。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "D:\\2_work\\work\\投流信息，客资与来客表格处理\\代码拉取尝试结果_2026-12-23.md",
+              "createdAt": "2026-12-23 17:17",
+              "statusChangedAt": "2026-12-23 17:19",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-flow-3",
+              "name": "补齐千川 / AD 授权",
+              "status": "blocked",
+              "owner": "孔得宇",
+              "due": "2026-12-29",
+              "pos": {
+                "w": [
+                  520,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-flow-1"
+              ],
+              "desc": "AD 接口已调通，但现有 1,688 个授权户近 90 天 0 消耗（10 个活跃）；千川没有可用授权账户。",
+              "next": "找业务方补一个有近期消耗的 AD 户和千川账户授权。",
+              "waiting": "AD 有效消耗账户；千川账户授权",
+              "impact": "AD 与千川数据不能纳入流量总表",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-flow-4",
+              "name": "开通小红书 / 腾讯广告 / 快手凭证",
+              "status": "blocked",
+              "owner": "孔得宇",
+              "due": "2027-01-08",
+              "pos": {
+                "w": [
+                  710,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-flow-1"
+              ],
+              "desc": "三家都需要开发者应用 + 广告账号管理员 OAuth 授权；目前无凭证。",
+              "next": "申请开发者应用并让管理员授权后再接报表接口。",
+              "waiting": "三家平台应用凭证与账号授权",
+              "impact": "三家数据暂不可拉",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-flow-5",
+              "name": "统一字段并落成流量总表",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-15",
+              "pos": {
+                "w": [
+                  420,
+                  330
+                ]
+              },
+              "deps": [
+                "node-tl-flow-2",
+                "node-tl-flow-3",
+                "node-tl-flow-4"
+              ],
+              "desc": "把已接通平台的账户、项目、素材、消耗、曝光、点击、转化统一字段与口径，写入一张表并标清数据截止日。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-flow-6",
+              "name": "每日更新与校验",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-22",
+              "pos": {
+                "w": [
+                  650,
+                  330
+                ]
+              },
+              "deps": [
+                "node-tl-flow-5"
+              ],
+              "desc": "把本地推已验证的每日更新方式扩展到已接入平台；出错可发现、可重试、可校验。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            }
+          ]
+        },
+        {
+          "id": "task-mxzstabv-i9qv7",
+          "name": "2.客资数据拉取与匹配",
+          "goal": "拉取客资明细并与投放数据对齐，形成可去重、可复盘的客资总表。",
+          "due": "2027-01-22",
+          "nodes": [
+            {
+              "id": "node-tl-leads-1",
+              "name": "明确客资来源与字段",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  140,
+                  170
+                ]
+              },
+              "deps": [],
+              "desc": "盘点客资来源（本地推线索、抖音来客客资查重等）及可拉取字段，明确投流数据与客资数据的边界。",
+              "next": "列出每个来源能看到的数据、导出方式和字段。",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-leads-2",
+              "name": "拉取客资明细",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-08",
+              "pos": {
+                "w": [
+                  330,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-leads-1"
+              ],
+              "desc": "按时间、账户、计划、素材导出客资明细，保留来源、留资时间、手机号 / 脱敏标识等字段。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-leads-3",
+              "name": "与投放数据匹配",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-15",
+              "pos": {
+                "w": [
+                  520,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-leads-2"
+              ],
+              "desc": "用账户 / 计划 / 素材 / 时间 / 客资标识，把客资与流量、消耗、转化对齐，标注匹配键与缺失字段。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-leads-4",
+              "name": "去重与匹配校验",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-22",
+              "pos": {
+                "w": [
+                  710,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-leads-3"
+              ],
+              "desc": "处理跨平台重复客资，抽检匹配率与未匹配明细，形成可复用的匹配规则。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            }
+          ]
+        },
+        {
+          "id": "task-mxzstu90-xkmo6",
+          "name": "3.无效客资处理",
+          "goal": "明确无效客资的判定口径、来源和处理闭环，减少无效线索浪费。",
+          "due": "2027-01-22",
+          "nodes": [
+            {
+              "id": "node-tl-invalid-1",
+              "name": "明确无效客资口径与来源",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2026-12-30",
+              "pos": {
+                "w": [
+                  140,
+                  170
+                ]
+              },
+              "deps": [],
+              "desc": "明确无效客资定义、判定责任人、处理时效与来源；抖音来客的无效客资属于客资侧，不混进投流数据。",
+              "next": "和业务方确认判定标准、处理责任人与时效。",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-invalid-2",
+              "name": "获取无效客资明细",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-08",
+              "pos": {
+                "w": [
+                  330,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-invalid-1"
+              ],
+              "desc": "从抖音来客或人工表取得无效客资明细与字段；接口未开放先用后台导出。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-invalid-3",
+              "name": "归类无效原因",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-15",
+              "pos": {
+                "w": [
+                  520,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-invalid-2"
+              ],
+              "desc": "按空号、重复、无需求、非本地、同行等归类，统计占比与渠道差异。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-tl-invalid-4",
+              "name": "处理与复核闭环",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-22",
+              "pos": {
+                "w": [
+                  710,
+                  170
+                ]
+              },
+              "deps": [
+                "node-tl-invalid-3"
+              ],
+              "desc": "明确标记、申诉 / 退回、回传与复核动作，沉淀可执行流程并验收。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
             }
           ]
         }
@@ -2386,7 +2083,7 @@
       "id": "group-d",
       "name": "D｜GEO / 官网 / 对外内容",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "第二曲线",
       "tasks": [
         {
@@ -2473,8 +2170,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  800,
-                  330
+                  791.326219512195,
+                  219.55049145432918
                 ]
               },
               "deps": [
@@ -2488,186 +2185,6 @@
               "statusChangedAt": "2026-12-22 10:53",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\商业数据分析\\3.具体城市与用户分析\\分析缺口审计.md"
-            }
-          ]
-        },
-        {
-          "id": "d2",
-          "name": "D2 GEO 调研",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d2-1",
-              "name": "GEO 原理 / 边界 / 正常做法",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  180,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "整理 GEO 原理与行业现状、速览、白灰红边界、正常做法与工作内容对比；明确不承诺排名、不批量铺稿、不买软文。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-31 18:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\03_背景"
-            },
-            {
-              "id": "n-d2-2",
-              "name": "服务商 24 份报告尽调",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d2-1"
-              ],
-              "desc": "拆 24 份周报：485 条投喂/950 条收录/437 带链接、85 个问题自带品牌；0 张快照不可核验；结论自建官网+语料+信源。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-17 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\04_服务商"
-            },
-            {
-              "id": "n-d2-3",
-              "name": "调研结论成型",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  730,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d2-2"
-              ],
-              "desc": "30 项计划砍成 20 件事；定 3 大指标（非品牌前三率、自有域名引用占比、AI 引荐线索）与 90 天验收。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-27 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\00_我们的计划.md"
-            }
-          ]
-        },
-        {
-          "id": "d3",
-          "name": "D3 GEO 落地计划",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d3-1",
-              "name": "20 件事与 6 份执行文件",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "00_我们的计划（七块）、01_工作清单（20 件）、02_执行细则（5 份）、03_背景、04_服务商、GEO执行台账。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-27 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\00_我们的计划.md ; D:\\2_work\\work\\geo探索\\GEO项目\\01_工作清单.md"
-            },
-            {
-              "id": "n-d3-2",
-              "name": "官网 / 语料 / 渠道落地路径",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d3-1"
-              ],
-              "desc": "官网改造四步：能抓→能读→能摘→有页面；语料库 30 条、4 个企业号+1 个垂类号、8 个平台；每周测每月报。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-27 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\02_执行细则"
-            },
-            {
-              "id": "n-d3-3",
-              "name": "科奕特克第一轮执行表",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d3-2"
-              ],
-              "desc": "科奕特克_GEO基础表（23 张表：事实/资质/服务/案例/问题/基线/官网体检等）与 05_科奕特克_GEO执行计划。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-03 09:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\科奕特克_GEO基础表.xlsx ; D:\\2_work\\work\\geo探索\\GEO项目\\05_科奕特克_GEO执行计划.md"
-            },
-            {
-              "id": "n-d3-4",
-              "name": "事实手册 / 基线 / owner 缺口",
-              "status": "blocked",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d3-3"
-              ],
-              "desc": "事实手册没填、1.5 个全职当量无人认领、30 问×3 平台×1 次基线未开始；48 页缺本地素材。",
-              "next": "先补事实手册与 owner，再做 30 问×3 平台基线 90 条与官网三查。",
-              "waiting": "需营业执照、资质、报价单、客户原话 20 条，并指定项目 owner",
-              "impact": "计划停在文档，90 天验收指标未启动",
-              "createdAt": "2026-12-03 09:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\00_我们的计划.md"
             }
           ]
         },
@@ -2726,7 +2243,7 @@
             {
               "id": "n-d4-3",
               "name": "VI 与对外物料 / 官网统一",
-              "status": "doing",
+              "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
@@ -2743,7 +2260,7 @@
               "waiting": "",
               "impact": "",
               "createdAt": "2026-11-30 18:00",
-              "statusChangedAt": "2026-12-22 10:53",
+              "statusChangedAt": "2026-12-22 16:19",
               "updatedAt": "2026-12-22 10:53",
               "links": "D:\\2_work\\work\\geo探索\\GEO项目\\VI手册\\preview.png"
             }
@@ -2852,288 +2369,6 @@
           ]
         },
         {
-          "id": "d6",
-          "name": "D6 11 月家装行业报告",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d6-1",
-              "name": "11 月市场数据核验",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "成都/苏州二手成交、价格、库存逐项标来源与等级；成都二手两口径 18,611 vs 22,269 明确二选一，不混用。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-09 13:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\2026-11月报_内容蓝图.html"
-            },
-            {
-              "id": "n-d6-2",
-              "name": "政策与生意影响",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d6-1"
-              ],
-              "desc": "公积金装修提取（广州 800 元/㎡、河南 1500 元/㎡ 上限 15 万）、加梯国债、装配式装修、城市更新“十五五”；提炼 3 个动作。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-09 13:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\2026-11月报_内容蓝图.html"
-            },
-            {
-              "id": "n-d6-3",
-              "name": "月报蓝图（6 节 / 1,800 字）",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d6-2"
-              ],
-              "desc": "2026-11月报_内容蓝图.html：开篇三个数→成交→价格→库存→政策→三个动作→来源卡；数据已到位。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-09 13:24",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\2026-11月报_内容蓝图.html"
-            },
-            {
-              "id": "n-d6-4",
-              "name": "成稿与发布",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d6-3"
-              ],
-              "desc": "当前只有内容蓝图，尚未按蓝图成文、排版并发公众号；数据源带 A/B/C/D 等级需随文保留。",
-              "next": "确认蓝图后成文、配图，校对后发公众号；保留固定来源卡与已知边界。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-09 13:24",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\2026-11月报_内容蓝图.html"
-            }
-          ]
-        },
-        {
-          "id": "d7",
-          "name": "D7 30 省 + 11 城地域调研",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d7-1",
-              "name": "省级分析模板与 30 省",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "8 板块（人口/住房/交易/支付/政策/气候/供给/省内分化）；30 省横切报告与 31 省排期；全国省级市场总报告。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 10:30",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\全国_省级市场总报告.html ; D:\\2_work\\work\\商业数据分析\\5.公众号内容\\全国省份_进度与排期.html"
-            },
-            {
-              "id": "n-d7-2",
-              "name": "11 城投放优先级",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d7-1"
-              ],
-              "desc": "11 城横切：公积金 10 种设计、区县极差 1.53–7.43 倍；11城_投放优先级地图 + 11 份城市分析。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 14:50",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\11城_投放优先级地图.html"
-            },
-            {
-              "id": "n-d7-3",
-              "name": "41 篇地域调研报道体",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d7-2"
-              ],
-              "desc": "30 省 + 11 城转成报道体，每篇约 1,000–1,300 字；存于 GEO项目/地域调研_报道体/。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 15:42",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\地域调研_报道体"
-            },
-            {
-              "id": "n-d7-4",
-              "name": "入草稿箱 / 发布",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d7-3"
-              ],
-              "desc": "41 篇只存本地，未入公众号草稿箱；需逐篇配图、排期与事实复核。",
-              "next": "按发布计划排期，先挑 3–5 城入草稿并配封面。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 15:42",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\地域调研_报道体"
-            }
-          ]
-        },
-        {
-          "id": "d8",
-          "name": "D8 商家库地区归位",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d8-1",
-              "name": "商家库底表清洗",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  180,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "商家库地区分布_2026-12.json、商家库城市分布_2026-12.json；把商家地区字段统一口径（286 个商家）。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 14:24",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\1.数据来源规定\\商家库地区分布_2026-12.json"
-            },
-            {
-              "id": "n-d8-2",
-              "name": "省 / 市 / 县归位与全覆盖清单",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d8-1"
-              ],
-              "desc": "281 家归位到 26 省 / 105 市 / 40 县，5 家待核；输出商家库地区全覆盖清单（含覆盖率门槛与大市拆分）。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 16:26",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\商家库地区全覆盖清单.html"
-            },
-            {
-              "id": "n-d8-3",
-              "name": "商家库与投放口径核对",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  730,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d8-2"
-              ],
-              "desc": "本地推 API 无城市字段，不能用后台证实「80+ 城市」；商家库 286 家与 400+ 账号 / 80+ 城市口径需对齐。",
-              "next": "核对外部常说的 400+ 账号 / 80+ 城市来源与定义，形成一页口径说明。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 16:26",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\1.数据来源规定\\商家库城市分布_2026-12.json"
-            }
-          ]
-        },
-        {
           "id": "d9",
           "name": "D9 公众号接入与发布",
           "goal": "",
@@ -3217,8 +2452,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  800,
-                  330
+                  798.4738774944568,
+                  280.67781047183786
                 ]
               },
               "deps": [
@@ -3229,111 +2464,9 @@
               "waiting": "服务号未认证、API 权限未开；本机出口 IP 变动；系统文件框无法自动化",
               "impact": "发布必须人工、封面需手动拖；41 篇地域稿未入草稿箱",
               "createdAt": "2026-12-21 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\公众号素材\\封面_线索成本怎么算_2026-12-21.png"
-            }
-          ]
-        },
-        {
-          "id": "d10",
-          "name": "D10 对外宣传物料",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-d10-1",
-              "name": "AI 视频产品说明 / 对客版",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "8 节 4 表：五种产品、五步流程、标题公式、真实产能成本；对客版逐类写透，并明确「我们不承诺什么」。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-11 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\AI故事硬广_产品说明.html ; D:\\2_work\\work\\商业数据分析\\5.公众号内容\\AI故事硬广_产品介绍.html"
-            },
-            {
-              "id": "n-d10-2",
-              "name": "产品手册与演示稿",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d10-1"
-              ],
-              "desc": "8 页《飓风推流 AI 视频产品手册》新封面；16:9 10 页品牌宣传演示稿飓风推流_AI视频产品宣传.pdf。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 09:26",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\飓风推流_AI视频产品手册.pdf ; D:\\2_work\\work\\商业数据分析\\5.公众号内容\\飓风推流_AI视频产品宣传.pdf"
-            },
-            {
-              "id": "n-d10-3",
-              "name": "20 页案例册定稿",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-d10-2"
-              ],
-              "desc": "20 页：四 Part + 内容展示四页 24 帧 + 六 IP 案例 + 封末；白 85/黑 8/蓝 7/黄 0；案例封面改为每个 IP 自家成片第一帧。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 14:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\飓风推流_AI视频产品宣传.pdf"
-            },
-            {
-              "id": "n-d10-4",
-              "name": "对外使用前补齐",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-d10-3"
-              ],
-              "desc": "案例册封末无联系方式；老甘妈替换超哥后 96→88 条/70→64%；VI 黄色冲突、创始人页与 logo 墙未做；需补授权与口径。",
-              "next": "定稿对外版：补联系方式/授权、创始人页与 logo 墙；确认 88 条案例数字后发布。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-14 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\商业数据分析\\5.公众号内容\\飓风推流_AI视频产品宣传.pdf"
+              "statusChangedAt": "2026-12-23 10:27",
+              "updatedAt": "2026-12-23 10:28",
+              "links": "D:\\2_work\\work\\geo探索\\GEO项目\\公众号素材\\封面_线索成本怎么算_2026-12-21.png\napi无法联动，现在是半手动进行"
             }
           ]
         }
@@ -3344,7 +2477,7 @@
       "id": "group-e",
       "name": "E｜运营自动化",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "储备",
       "tasks": [
         {
@@ -3455,8 +2588,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  780,
-                  170
+                  816.2115437915743,
+                  204.0217867651662
                 ]
               },
               "deps": [
@@ -3475,7 +2608,7 @@
         },
         {
           "id": "e2",
-          "name": "E2 商家档案归档 skill",
+          "name": "商家档案库",
           "goal": "",
           "due": "",
           "nodes": [
@@ -3702,108 +2835,6 @@
           ]
         },
         {
-          "id": "e4",
-          "name": "E4 设计师派单",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-e4-1",
-              "name": "派单业务与企微能力调研",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "群机器人只能发卡片、收不到点击回调；会话存档仅留 5 天且未开通；点对点消息未开通；表当按钮+轮询是可行路径。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-20 15:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\设计师派单\\02_业务调研"
-            },
-            {
-              "id": "n-e4-2",
-              "name": "三张核心表定稿",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-e4-1"
-              ],
-              "desc": "8 轮打回：13 页签→56 列大表→12 页签→三张独立表；设计师信息、客户派单（26 列，U 列经理确认）、设计师状态（12-14~12-27 上午/下午）。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-17 16:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\设计师派单\\03_表格"
-            },
-            {
-              "id": "n-e4-3",
-              "name": "经理确认→轮询→群卡片 实测",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-e4-2"
-              ],
-              "desc": "P001→张伟、P002→李娜；每 8 秒扫客户派单表 U 列，检测经理确认后改状态并发群；不部署 H5/自建应用/服务器。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-17 17:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\设计师派单\\04_测试数据"
-            },
-            {
-              "id": "n-e4-4",
-              "name": "派单值守服务化",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-e4-3"
-              ],
-              "desc": "SKILL.md 仍草稿；监听脚本非常驻、只处理第一条即退出；幂等、状态库、30 条真实聊天、在线表与回流（改派/量房/成交）未开始。",
-              "next": "落常驻派单值守：SQLite 幂等状态、2–5 分钟轮询、SKILL 与 30–50 单真实盲评；再排 P0–P4。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-18 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\设计师派单\\01_方案设计\\执行形态与阶段计划-2026-12-18.md"
-            }
-          ]
-        },
-        {
           "id": "e5",
           "name": "E5 客服评分系统",
           "goal": "",
@@ -3912,114 +2943,12 @@
       "id": "group-f",
       "name": "F｜代码科普 / 数据视频",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "试做",
       "tasks": [
         {
-          "id": "f1",
-          "name": "F1 《二手吃掉新房》",
-          "goal": "",
-          "due": "",
-          "nodes": [
-            {
-              "id": "n-f1-1",
-              "name": "代码视频路线与《二手吃掉新房》开工",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  110,
-                  170
-                ]
-              },
-              "deps": [],
-              "desc": "开工指南、台词 docx 与 reel-secondhand 工程：HTML/JS 动画 + 旁白 + 字幕 + 配乐，本地代码渲染；首版选题《二手吃掉新房》。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-10 10:44",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\开工指南.md ; D:\\2_work\\work\\代码视频制作\\reel-secondhand"
-            },
-            {
-              "id": "n-f1-2",
-              "name": "v1 → v7 制作迭代",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  330,
-                  330
-                ]
-              },
-              "deps": [
-                "n-f1-1"
-              ],
-              "desc": "分镜/动效/配音/混音多轮修改；产出二手吃掉新房-成片-v7.mp4、brief-v7.md、台词 docx。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-11 09:52",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\交付\\二手吃掉新房-成片-v7.mp4 ; D:\\2_work\\work\\代码视频制作\\交付\\brief-v7.md"
-            },
-            {
-              "id": "n-f1-3",
-              "name": "系列化：苏州 / 宁夏调查片",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  550,
-                  170
-                ]
-              },
-              "deps": [
-                "n-f1-2"
-              ],
-              "desc": "把流程升级为调查片方法论：苏州家装市场调查 → 宁夏家装市场调查；正式新闻调查体，先稿后配音再动画，必须看渲染。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-15 09:59",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\给DeepSeek的苏州调查片制作说明.md"
-            },
-            {
-              "id": "n-f1-4",
-              "name": "发布与数据回看",
-              "status": "todo",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  800,
-                  330
-                ]
-              },
-              "deps": [
-                "n-f1-3"
-              ],
-              "desc": "成片 v7 已交付，未见发布与数据回收；是否继续系列化/投流待定。",
-              "next": "发布 v7 并记录完播/互动，决定是否按调查片路线批量做城市。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-11 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\README.md"
-            }
-          ]
-        },
-        {
           "id": "f2",
-          "name": "F2 《宁夏家装市场调查》",
+          "name": "代码视频制作",
           "goal": "",
           "due": "",
           "nodes": [
@@ -4031,8 +2960,8 @@
               "due": "",
               "pos": {
                 "w": [
-                  140,
-                  170
+                  75.22172949002217,
+                  185.96464867797744
                 ]
               },
               "deps": [],
@@ -4047,14 +2976,14 @@
             },
             {
               "id": "n-f2-2",
-              "name": "11 段播报 + 76 字幕 + 宁夏重画",
+              "name": "remotion环境搭建",
               "status": "done",
               "owner": "孔得宇",
               "due": "",
               "pos": {
                 "w": [
-                  300,
-                  330
+                  308.1620703991131,
+                  257.76998685281416
                 ]
               },
               "deps": [
@@ -4066,7 +2995,7 @@
               "impact": "",
               "createdAt": "2026-12-15 09:49",
               "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
+              "updatedAt": "2026-12-22 14:25",
               "links": "D:\\2_work\\work\\代码视频制作\\reel-ningxia"
             },
             {
@@ -4094,52 +3023,28 @@
               "links": "D:\\2_work\\work\\代码视频制作\\交付\\宁夏家装市场调查"
             },
             {
-              "id": "n-f2-4",
-              "name": "子代理 402 中断与接手",
+              "id": "node-mxyblmdp-rfeda",
+              "name": "skill流程整理",
               "status": "done",
+              "createdAt": "2026-12-22 14:26",
+              "statusChangedAt": "2026-12-23 10:19",
+              "updatedAt": "2026-12-24 10:14",
               "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-f2-3"
-              ],
-              "desc": "subagent 在验收汇报阶段 402 ACCOUNT_QUOTA 中断；根代理接手验收交付；实际成本 ¥5.65（含 72 万 token 缓存失效）。",
+              "due": "2026-12-29",
+              "desc": "把《宁夏家装市场调查》的代码视频制作流程整理成可复用 skill。",
+              "links": "",
               "next": "",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-12-15 09:59",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\README.md"
-            },
-            {
-              "id": "n-f2-5",
-              "name": "观感与发布回看",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
+              "deps": [
+                "n-f2-3"
+              ],
               "pos": {
                 "w": [
-                  780,
-                  170
+                  700.6776607538802,
+                  199.39898578851813
                 ]
-              },
-              "deps": [
-                "n-f2-4"
-              ],
-              "desc": "静止 91% 偏高、配乐偏薄、尾帧静音待判断；未见发布与数据回收；motion-showreel 新 skill 只装未用。",
-              "next": "找人实看定稿；补配乐/尾帧；发布后记完播，必要时用 motion-showreel 试一条。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-12-15 10:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "D:\\2_work\\work\\代码视频制作\\交付\\宁夏家装市场调查"
+              }
             }
           ]
         }
@@ -4150,7 +3055,7 @@
       "id": "group-g",
       "name": "G｜工具与支撑",
       "period": "",
-      "updated": "12月22日 10:53",
+      "updated": "刚刚",
       "summary": "不算业务成果",
       "tasks": [
         {
@@ -4560,130 +3465,92 @@
               "links": "D:\\2_work\\work\\app逆向\\qihao-uniapp"
             }
           ]
-        },
+        }
+      ],
+      "archivedTasks": []
+    },
+    {
+      "id": "group-mxybm8zx-zlvfx",
+      "name": "H｜外部问题解决",
+      "period": "",
+      "updated": "刚刚",
+      "summary": "设计师派单等外部协作事项。",
+      "tasks": [
         {
-          "id": "g5",
-          "name": "G5 一次性事务",
-          "goal": "",
-          "due": "",
+          "id": "task-mxybn1wt-emyli",
+          "name": "设计师派单",
+          "goal": "把设计师派单需求从提出到验收串成可跟踪流程。",
+          "due": "2027-01-21",
           "nodes": [
             {
-              "id": "n-g5-1",
-              "name": "飞书自动打卡与远程控制调研",
-              "status": "done",
+              "id": "node-designer-1",
+              "name": "确认派单需求与交付标准",
+              "status": "todo",
               "owner": "孔得宇",
-              "due": "",
+              "due": "2026-12-29",
               "pos": {
                 "w": [
-                  140,
+                  160,
                   170
                 ]
               },
               "deps": [],
-              "desc": "对比安卓远控软件，明确需求是每天两人飞书打卡、不虚拟定位；无 root、被控端无操作；给了方案评估但未落脚本。",
-              "next": "",
+              "desc": "收集设计需求，确认用途、尺寸、交付时间和验收人。",
+              "next": "向需求方确认用途、尺寸、交付时间与验收标准。",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-10-20 16:35",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "会话：session-75241161-0e88-4dd8-bb5f-ae5703a6e0d4"
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
             },
             {
-              "id": "n-g5-2",
-              "name": "剧情类硬广属性冲突探讨",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  300,
-                  330
-                ]
-              },
-              "deps": [
-                "n-g5-1"
-              ],
-              "desc": "查事实与成功案例：剧情与硬广属性并非绝对冲突，而是适配问题；产出给老板的论据，结论停在讨论。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-11-02 09:08",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "会话：session-ad8ce6d0-3e82-40bb-947d-8ac39eb0fa4a"
-            },
-            {
-              "id": "n-g5-3",
-              "name": "员工手册、C 盘清理、Bot 咨询",
-              "status": "done",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  460,
-                  170
-                ]
-              },
-              "deps": [
-                "n-g5-2"
-              ],
-              "desc": "零散事务：整理员工手册并总结内容（10-12）、DeepSeek Harness 官方 Bot 咨询（11-04）、清理 C 盘空间（11-16）。",
-              "next": "",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-12 11:00",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "default-workspace 会话"
-            },
-            {
-              "id": "n-g5-4",
-              "name": "两人飞书自动打卡脚本",
+              "id": "node-designer-2",
+              "name": "匹配设计师并排期",
               "status": "todo",
               "owner": "孔得宇",
-              "due": "",
+              "due": "2027-01-09",
               "pos": {
                 "w": [
-                  620,
-                  330
-                ]
-              },
-              "deps": [
-                "n-g5-3"
-              ],
-              "desc": "只做了调研，脚本与多账号登录均未实现；该链路从「远程控制」改口为「打卡脚本」后没有后续会话。",
-              "next": "确认是否需要落地；若做，先验证飞书多账号登录与合规边界，再写脚本。",
-              "waiting": "",
-              "impact": "",
-              "createdAt": "2026-10-20 16:35",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": "会话：session-75241161-0e88-4dd8-bb5f-ae5703a6e0d4"
-            },
-            {
-              "id": "n-g5-5",
-              "name": "日常零散咨询继续随手归档",
-              "status": "doing",
-              "owner": "孔得宇",
-              "due": "",
-              "pos": {
-                "w": [
-                  780,
+                  400,
                   170
                 ]
               },
               "deps": [
-                "n-g5-4"
+                "node-designer-1"
               ],
-              "desc": "这类一次性事务没有固定 owner，未纳入日常看板；后续再有咨询可归到 G5 并补结果。",
-              "next": "有新的一次性事务时，在 G5 里记一行：问题、结论、是否落地。",
+              "desc": "按类型与档期匹配设计师，确认排期与交付物。",
+              "next": "",
               "waiting": "",
               "impact": "",
-              "createdAt": "2026-12-22 10:53",
-              "statusChangedAt": "2026-12-22 10:53",
-              "updatedAt": "2026-12-22 10:53",
-              "links": ""
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
+            },
+            {
+              "id": "node-designer-3",
+              "name": "跟进交付与验收",
+              "status": "todo",
+              "owner": "孔得宇",
+              "due": "2027-01-21",
+              "pos": {
+                "w": [
+                  640,
+                  170
+                ]
+              },
+              "deps": [
+                "node-designer-2"
+              ],
+              "desc": "跟进设计产出，按标准验收并记录反馈。",
+              "next": "",
+              "waiting": "",
+              "impact": "",
+              "links": "",
+              "createdAt": "2026-12-24 10:14",
+              "statusChangedAt": "2026-12-24 10:14",
+              "updatedAt": "2026-12-24 10:14"
             }
           ]
         }
