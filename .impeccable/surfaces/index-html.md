@@ -187,3 +187,5 @@ related_targets: []
 - 修正 `styles.css`：`.node-title` 改为 `white-space:normal; overflow-wrap:anywhere; text-wrap:balance;`，保留 13px/600、121px 最大宽度（手机 12.5px、108px）；允许标题按完整内容换行，不再出现省略号。未改节点位置、拖拽坐标、边线算法或数据（`drawEdges` 仍按实际 DOM rect 测量）。
 - 手机布局补丁（`@media max-width:760px`）：`.map-node { width:max-content; max-width:min(154px, 42vw) }`，`.node-title { max-width:min(108px, calc(42vw - 48px)) }`。原因：绝对定位节点右列原先 shrink-to-fit 时受“left 到容器右缘”剩余宽度限制，390 宽时标题列只剩 ~83px，换成 5–6 行窄柱。显式 `max-content` + 视口上限后，A2 右列 154px / 2 行，所有卡片落在星图内；320–760 保持 42vw 上限防溢出。
 - 验证：2560 视口全量 30 任务 122 节点 = **0 截断 / 0 重叠 / 0 出界**；demo `python tools/smoke_test.py` **149/149**（含 768/390/360/320 布局 clean）；新预览 `docs/preview-star-map-wrapped-titles.png`。视觉：多行标题平衡换行，不破坏星点/边线；移动端右列不再被挤窄。DESIGN.md 节点说明与 README 特性表同步。
+
+- 发现 Edge 已打开标签普通刷新后仍可能读到 GitHub Pages 缓存的旧 `styles.css`（max-age 600），导致只能看到旧截断样式；将 `index.html` 中的样式表改为 `styles.css?v=20261224-wrap-titles`，下次刷新 HTML 即可强制新样式。用户当前已打开的旧页面仍需手动刷新一次（Edge 窗口被 Windows 拒绝前台激活，不能由助手触发硬刷新）。
